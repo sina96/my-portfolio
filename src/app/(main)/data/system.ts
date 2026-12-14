@@ -107,7 +107,7 @@ export const INFRA_SETTINGS: Readonly<Record<InfraSettingKey, InfraSetting>> = {
   alwaysHttps: { label: "Always use HTTPS (proxied hosts)", value: "On" },
   tls13: { label: "TLS 1.3", value: "On" },
   dnssec: { label: "DNSSEC", value: "On" },
-  dmarcPolicy: { label: "DMARC policy", value: "none" },
+  dmarcPolicy: { label: "DMARC policy", value: "quarantine" },
   spfAll: { label: "SPF default", value: "~all" },
 };
 

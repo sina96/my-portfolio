@@ -89,12 +89,12 @@ resource "cloudflare_dns_record" "dkim" {
   ttl     = 1
 }
 
-# Monitoring only for now; tighten to quarantine, then reject (spec 02).
+# Quarantine since 2026-12; reject after ~1 clean week of reports.
 resource "cloudflare_dns_record" "dmarc" {
   zone_id = var.zone_id
   name    = "_dmarc.sinabastani.dev"
   type    = "TXT"
-  content = "\"v=DMARC1; p=none; rua=mailto:1ea9569adbed48f991a608e5e9724a10@dmarc-reports.cloudflare.net\""
+  content = "\"v=DMARC1; p=quarantine; rua=mailto:1ea9569adbed48f991a608e5e9724a10@dmarc-reports.cloudflare.net\""
   proxied = false
   ttl     = 1
 }

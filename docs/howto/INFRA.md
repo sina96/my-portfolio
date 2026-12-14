@@ -1,7 +1,8 @@
 # Infrastructure (Cloudflare via OpenTofu)
 
 Cloudflare for `sinabastani.dev` is described in [`infra/`](../../infra) and changed through pull
-requests. Hosting stays on Vercel; the registrar is Squarespace. Neither is managed here.
+requests. Hosting stays on Vercel. The domain is registered with Cloudflare Registrar (since 2026-12-11; auto-renew
+and registrar lock in the dashboard). Neither is managed here.
 
 | File | Manages |
 |---|---|
@@ -146,7 +147,7 @@ Learn more:
 | Piece | What it does for this site | Learn more |
 |---|---|---|
 | **DNS + proxy** | Cloudflare answers DNS for the domain. Grey cloud = DNS only (apex → Vercel). Orange cloud = traffic goes through Cloudflare (`www`, `admin`), which adds its certificate, redirects and Access. | [DNS](https://developers.cloudflare.com/dns/) · [Proxy status](https://developers.cloudflare.com/dns/proxy-status/) |
-| **DNSSEC** | Signs DNS answers so resolvers can detect forged ones. The DS record at Squarespace links the chain of trust. | [DNSSEC](https://developers.cloudflare.com/dns/dnssec/) · [DNSViz](https://dnsviz.net/) (visual check) |
+| **DNSSEC** | Signs DNS answers so resolvers can detect forged ones. Cloudflare Registrar publishes the DS record at the registry, which links the chain of trust. | [DNSSEC](https://developers.cloudflare.com/dns/dnssec/) · [DNSViz](https://dnsviz.net/) (visual check) |
 | **SSL/TLS Full (strict)** | Cloudflare → Vercel is encrypted and Vercel's certificate is validated. | [Full (strict)](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/) |
 | **CAA** | Lists which certificate authorities may issue for the domain (Let's Encrypt for Vercel, Google for Cloudflare). | [CAA records](https://developers.cloudflare.com/ssl/edge-certificates/caa-records/) |
 | **Redirect rule** | `www` → apex with a 301, done at Cloudflare's edge. | [Single Redirects](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/) |

@@ -1,2 +1,0 @@
-/* Keep this reset scoped to the XP shell. */
-body:has(.xp-desktop) { margin: 0; }

@@ -28,7 +28,6 @@ bun run dev
 
 Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-Edit `.env.local` with private calendar ICS URLs or local `.ics` file paths if you want live availability data.
 Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` to access the `/admin` CMS password gate locally (used when `ADMIN_HOST` is unset). Restart the dev server after changing env files.
 
 ## Routes
@@ -37,7 +36,7 @@ Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` to access the `/admin` CMS password ga
 - `/blog`, `/blog/[slug]`, `/feed.xml` — archive, articles, and RSS.
 - `/notes`, `/notes/feed.xml` — short notes and their own RSS.
 - `/about`, `/cv.pdf`, `/cv.md` — about page and the CV as PDF or Markdown. `/cv` redirects to `/about`.
-- `/contact` — contact links and a waving pixel Sina; `/availability` — calendar availability.
+- `/contact` — contact links and a waving pixel Sina.
 - `/system` — how the site is built and run: stack, request paths, security grades and deploy automation (snapshot at build time).
 - `/admin` — protected Sveltia CMS.
 
@@ -80,7 +79,6 @@ Project docs are organized by purpose:
 
 Deploy on [Vercel](https://vercel.com) or your preferred platform. Vercel automatically detects Bun via the `bun.lock` file and uses it for builds. The site builds as a standard Next.js application with Turbopack.
 
-For availability in production, add `AVAILABILITY_ICS_URLS_JSON` and any optional availability env vars in the deployment platform as server-side environment variables.
 For Sveltia CMS in production, set `ADMIN_HOST`, `CF_ACCESS_TEAM_DOMAIN` and `CF_ACCESS_AUD` in Vercel: `/admin` then lives on the admin host behind Cloudflare Access (GitHub login, no password). Prerequisites:
 
 - A Cloudflare Access self-hosted application for the admin hostname (its AUD tag is `CF_ACCESS_AUD`), plus a Bypass application for `/.well-known/acme-challenge/` so Vercel can renew the certificate.

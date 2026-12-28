@@ -2,13 +2,13 @@
 
 Guidance for coding agents working on this repo: Sina Bastani's personal site. It's a Next.js App Router
 site styled as a Windows XP desktop over procedural pixel-art hills ("XP Hills"), with a blog, CV,
-contact/availability page, and a password-protected Sveltia CMS.
+contact page, and a password-protected Sveltia CMS.
 
 **Read before UI work:** [`docs/specs/xp-hills/SPEC.md`](docs/specs/xp-hills/SPEC.md) is the source of
 truth for the design and behaviour. Keep it in sync when you change behaviour.
 
-The site is moving from the XP desktop to a quieter editorial frame, one page at a time. `(main)` holds the
-XP pages, `(site)` the new ones (so far `/`, `/blog`, `/blog/[slug]`, `/notes`, `/about`, `/contact` and `/system`, plus the 404). Rules for the new frame are under "Editorial frame".
+The site is moving from the XP desktop to a quieter editorial frame, one page at a time. `(main)` holds what is
+left of the XP desktop (no pages any more, but shared modules), `(site)` the new ones (so far `/`, `/blog`, `/blog/[slug]`, `/notes`, `/about`, `/contact` and `/system`, plus the 404). Rules for the new frame are under "Editorial frame".
 
 ## Commands
 
@@ -42,7 +42,6 @@ src/
     layout.tsx                # root: fonts, pre-paint theme script, ALL (main) CSS imports
     not-found.tsx             # editorial 404 with pixel Sina
     sitemap.ts, robots.ts, opengraph-image.tsx, feed.xml/route.ts, cv.pdf/route.ts, cv.md/route.ts
-    api/availability/         # route.ts + ics.ts (server-only calendar parsing)
     admin/[[...path]]/route.ts# Sveltia CMS (HTML, config, editor components) behind adminAccessFailure
     anita/                    # private page, Tailwind, must stay visually unchanged
     (site)/                   # the editorial frame (new pages)
@@ -57,17 +56,17 @@ src/
       blog/[slug]/            # article page, ArticleActions, articleHtml, imageSize, share image
     (main)/                   # the XP desktop
       XpShell.tsx, layout.tsx # shell + window manager for all public pages
-      blog/ (unused inbox), contact/ (unused ContactWindows), availability/
+      blog/ (unused inbox)
       components/             # HillScene, XpWindow(+Manager), Taskbar, TaskPane, DesktopNavigation,
-                              # HomeHero, DesktopIcon, XpNavLink, TrayBalloon, PixelDesk (parked), BlogList, AvailabilityWidget, navPlaces, returnPath
+                              # HomeHero, DesktopIcon, XpNavLink, TrayBalloon, PixelDesk (parked), BlogList, navPlaces, returnPath
       hooks/                  # useLandingGlide, useLandingVisit, useWallpaperScroll, useReadingTaskbar, useTheme, useReturnPath
       utils/                  # hillScene.ts, pixelDesk.ts (pure, seeded generators), sanitizeHtml.ts
-      data/                   # blogPosts.ts, notes.ts, cv.ts, availability.ts, system.ts (server-side data)
-      *.css                   # site (tokens), hills, scenery, hero, navigation, panels, blog, pixelDesk
+      data/                   # blogPosts.ts, notes.ts, cv.ts, system.ts (server-side data)
+      *.css                   # site (tokens), hills, scenery, hero, navigation, blog, pixelDesk
   content/blog/*.md           # posts (CMS writes here)
   content/notes/*.md          # notes (CMS writes here)
   content/cv/                 # sina-cv.md (source) + sina-cv-pdf.pdf
-tests/                        # content, notes, article, cv, hillScene, pixelDesk, blogMail, basicAuth, availabilityCache, system
+tests/                        # content, notes, article, cv, hillScene, pixelDesk, blogMail, basicAuth, system
 docs/specs/xp-hills/          # SPEC.md (current design) + sketch.html (scene technique reference)
 docs/howto/, docs/changelogs/, docs/archive/   # how-tos, dated change notes, history
 infra/                        # OpenTofu: Cloudflare DNS, email, TLS, Access (state in R2; CI: .github/workflows/infra.yml)
@@ -183,19 +182,11 @@ These cost time during the redesign. Don't regress them.
 - **Phone numbers must never reach the web page or the public Markdown** (tests cover this). The PDF
   (`/cv.pdf`) is served unchanged. HTML comments are removed from the Markdown.
 
-**Availability**
-- `/api/availability` → `ics.ts` reads `AVAILABILITY_ICS_URLS_JSON` (remote feeds) and/or
-  `AVAILABILITY_ICS_FILE_PATHS_JSON` (files under the gitignored `private/availability/`). Missing or
-  all failed sources fall back to mock data; failed loads are logged once per retry window. The API
-  deduplicates source fetches across weeks. Healthy CDN responses cache for five minutes; partial or
-  mock responses cache for at most one minute.
-- `/availability` shows the widget. Nothing links there any more, and `/contact` never requests the API.
-
 ## Security rules
 
 - HTML from Markdown/CMS goes through `sanitizeHtml()` before `dangerouslySetInnerHTML`. No exceptions.
 - Validate slugs (`/^[a-zA-Z0-9_-]+$/`) and verify resolved paths stay inside their directory (blog
-  loader, ICS files).
+  and notes loader).
 - `/admin` is protected twice: by `proxy.ts` and inside the route handler, both via
   `adminAccessFailure` (`lib/adminAccess.ts`). Two modes:
   - **Cloudflare Access** (production, `ADMIN_HOST` set): other hosts 308 to `ADMIN_HOST`; there a valid

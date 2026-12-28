@@ -9,7 +9,6 @@ import "xp.css/dist/XP.css";
 import "./(main)/site.css";
 import "./(main)/hills.css";
 import "./(main)/blog.css";
-import "./(main)/panels.css";
 import "./(main)/navigation.css";
 import "./(main)/hero.css";
 import "./(main)/scenery.css";

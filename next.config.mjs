@@ -22,7 +22,10 @@ const publicCsp = [
 const nextConfig = {
   poweredByHeader: false,
   async redirects() {
-    return [{ source: "/cv", destination: "/about", permanent: true }];
+    return [
+      { source: "/cv", destination: "/about", permanent: true },
+      { source: "/availability", destination: "/contact", permanent: true },
+    ];
   },
   async headers() {
     return [{
@@ -39,7 +42,6 @@ const nextConfig = {
       headers: [{ key: dev ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy", value: publicCsp }],
     }];
   },
-  serverExternalPackages: ["node-ical"],
   turbopack: {
     root: rootDir,
   },

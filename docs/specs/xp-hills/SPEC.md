@@ -82,7 +82,7 @@ keep native scroll restoration.
 
 ## 3. Navigation
 
-**XP pages** (Availability):
+**XP pages** (none left; this describes the desktop until it is removed):
 - **Primary taskbar** is pinned at the bottom on desktop and mobile. Start lists Home, Blog, About,
   Contact, System, RSS, LinkedIn, GitHub, Restore all windows (when needed), and ©. The tray has the theme
   toggle and clock; the taskbar and the content padding account for the safe area.
@@ -134,7 +134,7 @@ tray hint points to Start → Restore all windows; Home also restores all window
 | `/blog/[slug]` | Editorial frame, not an XP window: hill strip, navigation, title, date, article, then reply, copy link, newer/older |
 | `/contact` | Editorial frame: title with pixel Sina, one sentence, Email, LinkedIn and GitHub |
 | `/about` | Editorial frame: introduction, CV as PDF or Markdown, experience, Now, Off the clock. `/cv` redirects here |
-| `/availability` | Availability calendar window; ← Contact · Home |
+| `/availability` | Removed; redirects to `/contact` |
 | `/system` | Editorial frame: Overview, Network, Security and Updates tabs |
 | 404 | Editorial frame: pixel Sina, links to Home and Blog |
 
@@ -193,7 +193,7 @@ grades with links and dates, then what is in place and what is not yet. Updates:
   respected (scene, glide, hint, ping, balloons, reveal), no hydration warnings or theme flash.
 - Security: security headers and an enforced CSP on public pages (`next.config.mjs`), `/admin` on
   `admin.sinabastani.dev` behind Cloudflare Access with an app-side JWT check (Basic Auth only locally /
-  break-glass), cached availability API, sanitized Markdown.
+  break-glass), sanitized Markdown.
 - `bun run lint && bun run typecheck && bun run test && bun run build` pass; `/anita` unchanged.
 
 ## 8. Open items and follow-ups

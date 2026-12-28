@@ -132,7 +132,6 @@
 }
 .xp-actions { display: flex; flex-wrap: wrap; gap: 8px 12px; }
 .xp-actions { margin-top: 20px; justify-content: center; }
-#contact-availability { scroll-margin-top: 12px; }
 .xp-sr-only {
   position: absolute;
   width: 1px;

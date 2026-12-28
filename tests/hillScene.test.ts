@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { themeFrameAt } from "@/lib/theme";
-import { generateHillScene, generateSun, getCelestialPosition, getTwilightFrame, getViewportHillGrid } from "@/app/(main)/utils/hillScene";
+import { generateHillScene, generateSun, getTwilightFrame, getViewportHillGrid } from "@/app/(main)/utils/hillScene";
 
 test("the seeded sun has a solid core and a transparent, dithered edge", () => {
   const sun = generateSun();
@@ -58,17 +58,6 @@ test.each(VIEWPORTS)("%i × %i viewport is seeded and keeps the moon inside the 
   expect(width / grid.width).toBeCloseTo(width < 760 ? 7 : 5, 0);
   expect(scene.land.width).toBe(grid.width);
   expect(scene.moon?.width).toBe(25);
-  const frames = Array.from({ length: 10 }, (_, i) => getTwilightFrame(i));
-  const dayToNight = frames.map(({ sun }) => getCelestialPosition(grid, sun));
-  const nightToDay = [...frames].reverse().map(({ sun }) => getCelestialPosition(grid, sun));
-  expect(dayToNight[0]).toEqual(grid.moonBox);
-  expect(nightToDay.at(-1)).toEqual(grid.moonBox);
-  expect(getCelestialPosition(grid, frames[9].moon)).toEqual(grid.moonBox);
-  for (const { sun, moon } of frames) for (const descent of [sun, moon]) {
-    const box = getCelestialPosition(grid, descent);
-    expect(box.x).toBeGreaterThanOrEqual(scene.width / 2);
-    expect(box.x * width / scene.width >= 120 || box.y * width / scene.width >= 130).toBe(true);
-  }
   const scale = width / scene.width;
   const { x, y, size } = scene.moonBox;
   expect(y * scale).toBeGreaterThanOrEqual(.06 * height);

@@ -1,6 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { previousXpPath, recordXpPath, restoreXpPath } from "@/app/(main)/components/returnPath";
+import { describe, expect, it, vi } from "vitest";
 import { getBuildInfo, INFRA_SETTINGS, SECURITY_CHECKS } from "@/app/(main)/data/system";
 import type { SecurityCheckId } from "@/app/(main)/data/system";
 
@@ -24,7 +23,7 @@ function expectCheck(id: SecurityCheckId, actual: boolean, file: string) {
   expect(done, `data/system.ts check “${id}” is ${done} but ${file} implies ${actual}; update SECURITY_CHECKS in data/system.ts`).toBe(actual);
 }
 
-describe("System Properties snapshot", () => {
+describe("System snapshot", () => {
   it("matches Cloudflare TLS and DNSSEC settings", () => {
     const file = "infra/security.tf";
     const infra = readFileSync(file, "utf8");
@@ -84,56 +83,5 @@ describe("getBuildInfo", () => {
     } finally {
       warn.mockRestore();
     }
-  });
-});
-
-describe("System Properties return path", () => {
-  function fakeStorage(initial: Record<string, string> = {}) {
-    const store = new Map(Object.entries(initial));
-    vi.stubGlobal("window", {
-      sessionStorage: {
-        getItem: (key: string) => store.get(key) ?? null,
-        setItem: (key: string, value: string) => void store.set(key, value),
-      },
-    });
-  }
-  afterEach(() => { vi.unstubAllGlobals(); });
-
-  it("returns to the XP page visited before the dialog", () => {
-    fakeStorage();
-    recordXpPath("/blog/hello");
-    recordXpPath("/system");
-    expect(previousXpPath("/system")).toBe("/blog/hello");
-  });
-
-  it("keeps the previous page across a reload of the dialog", () => {
-    fakeStorage();
-    recordXpPath("/cv");
-    recordXpPath("/system");
-    recordXpPath("/system");
-    expect(previousXpPath("/system")).toBe("/cv");
-  });
-
-  it("restores the return path a back/forward-cached page had when shown", () => {
-    fakeStorage();
-    recordXpPath("/blog");
-    recordXpPath("/system");
-    // A new document (typed URL) for /cv overwrites storage; this document's snapshot is untouched.
-    window.sessionStorage.setItem("xp:path:previous", "/system");
-    window.sessionStorage.setItem("xp:path:current", "/cv");
-    restoreXpPath();
-    expect(previousXpPath("/system")).toBe("/blog");
-    expect(window.sessionStorage.getItem("xp:path:current")).toBe("/system");
-  });
-
-  it("falls back to the desktop for a first visit, foreign values or blocked storage", () => {
-    fakeStorage();
-    recordXpPath("/system");
-    expect(previousXpPath("/system")).toBe("/");
-    fakeStorage({ "xp:path:previous": "//evil.example" });
-    expect(previousXpPath("/system")).toBe("/");
-    vi.stubGlobal("window", { get sessionStorage(): Storage { throw new Error("blocked"); } });
-    expect(() => recordXpPath("/cv")).not.toThrow();
-    expect(previousXpPath("/system")).toBe("/");
   });
 });

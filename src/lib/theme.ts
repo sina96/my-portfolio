@@ -14,11 +14,11 @@ export function themeFrameAt({ started, from, to }: ThemeTransition, now: number
 let transition: ThemeTransition | null = null;
 let midpoint: number | undefined;
 let end: number | undefined;
-// The frame HillScene last painted. It can lag the clock by up to one frame, and a reversal must start
+// The frame HillStrip last painted. It can lag the clock by up to one frame, and a reversal must start
 // from what's on screen, not from where the clock says the sequence is.
 let drawn: { started: number; step: number } | null = null;
 
-/** Called by the landing scene after it paints a dusk/dawn frame of the current transition. */
+/** Called by the hill strip after it paints a dusk/dawn frame of the current transition. */
 export function reportThemeFrame(started: number, step: number): void {
   drawn = { started, step };
 }

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useReturnPath } from "@/app/(main)/hooks/useReturnPath";
 import { useTheme } from "@/app/(main)/hooks/useTheme";
 import { SITE_NAME } from "@/lib/site";
 import { navCurrent, SITE_NAV } from "../siteNav";
@@ -11,7 +10,6 @@ import { navCurrent, SITE_NAV } from "../siteNav";
 export function SiteNav() {
   const pathname = usePathname();
   const { toggleDarkMode } = useTheme();
-  useReturnPath();
 
   return (
     <nav className="site-nav" aria-label="Main">

@@ -337,22 +337,6 @@ export function generateSun(seed = 1987, frame: 0 | 1 = 0): Raster {
   });
 }
 
-/** Position a body on the right-hand arc; zero is exactly the shared resting box. */
-export function getCelestialPosition(grid: ViewportHillGrid, descent: number) {
-  const { moonBox: box, width, height, cellPx } = grid;
-  const worldWidth = width * S;
-  const worldHeight = height * S;
-  const phonePortrait = grid.compact && height > width;
-  const snap = (offset: number) => Math.round(offset / S) * S;
-  // On narrow portraits, move toward the outer edge while still above the hero.
-  const sideways = phonePortrait ? Math.max(0, worldWidth - 12 * S / cellPx - box.x) : worldWidth * .055;
-  return {
-    ...box,
-    x: box.x + snap(sideways * Math.min(1, descent * (phonePortrait ? 5 : 1))),
-    y: box.y + snap(worldHeight * .83 * descent ** (phonePortrait ? 2.15 : 1.7)),
-  };
-}
-
 const TWILIGHT = [
   ["#ffc27d", 0], ["#ffc079", .37], ["#ff995e", .63], ["#ec7688", .71], ["#bc699e", .67],
   ["#8264b5", .58], ["#524b9e", .48], ["#343877", .30], ["#292e64", .15], ["#151c42", 0],

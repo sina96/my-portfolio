@@ -1,13 +1,3 @@
-import Link from "next/link";
-
-interface DesktopIconProps {
-  href: string;
-  label: string;
-  icon: DesktopIconName;
-  external?: boolean;
-  variant?: "desktop" | "window";
-}
-
 export type DesktopIconName = keyof typeof PIXEL_ART;
 
 const PIXEL_ART = {
@@ -17,31 +7,11 @@ const PIXEL_ART = {
     <path fill="#6280ae" d="M6 3h4v1H6zm0 2h4v1H6z" />
     <path fill="#5ca9e5" d="M1 10h5v2h4v-2h5v4H1z" />
   </>,
-  folder: <>
-    <path fill="#794b22" d="M0 3h6v2h10v9H0z" />
-    <path fill="#f9cb5e" d="M1 4h4v2h10v7H1z" />
-    <path fill="#ffe6a5" d="M1 7h14v1H1z" />
-  </>,
-  "mail-open": <>
-    <path fill="#172f62" d="M7 1h2v1h2v2h2v2h2v2h1v7H0V8h1V6h2V4h2V2h2z" />
-    <path fill="#fff9dc" d="M3 5h10v7H3z" />
-    <path fill="#8dbafa" d="M1 9h2v1h2v1h2v1h2v-1h2v-1h2V9h2v5H1z" />
-  </>,
-  copy: <>
-    <path fill="#17386e" d="M1 1h10v3h4v11H5v-3H1z" />
-    <path fill="#9ac4f4" d="M2 2h8v2H5v7H2z" />
-    <path fill="#fff9dc" d="M6 5h8v9H6z" />
-    <path fill="#427ec7" d="M8 7h4v1H8zm0 2h4v1H8zm0 2h3v1H8z" />
-  </>,
   home: <>
     <path fill="#263b64" d="M7 1h2v1h1v1h1v1h1v1h1v1h1v1h1v2h-2v6H3V9H1V7h1V6h1V5h1V4h1V3h1V2h1z" />
     <path fill="#d96545" d="M8 2l6 6H2z" />
     <path fill="#fff1c1" d="M4 9h8v5H4z" />
     <path fill="#427ec7" d="M7 10h3v4H7z" />
-  </>,
-  back: <>
-    <path fill="#17386e" d="M5 2h3v3h6v6H8v3H5v-1H4v-1H3v-1H2v-1H1V6h1V5h1V4h1V3h1z" />
-    <path fill="#91c5ff" d="M6 3h1v3h6v4H7v3H6v-1H5v-1H4v-1H3V9H2V7h1V6h1V5h1V4h1z" />
   </>,
   linkedin: <>
     <path fill="#143667" d="M1 0h14v1h1v14h-1v1H1v-1H0V1h1z" />
@@ -84,18 +54,6 @@ const PIXEL_ART = {
     <path fill="#99cef8" d="M4 5h4v1H4zm0 2h6v1H4z" />
     <path fill="#7fa240" d="M12 10h2v1h-2z" />
   </>,
-  about: <>
-    <path fill="#19376d" d="M0 2h16v12H0z" />
-    <path fill="#ece9d8" d="M1 3h14v10H1z" />
-    <path fill="#ffc784" d="M4 5h3v3H4z" />
-    <path fill="#387ad4" d="M3 9h5v3H3zm7-4h4v1h-4zm0 2h4v1h-4zm0 2h3v1h-3z" />
-  </>,
-  cv: <>
-    <path fill="#172f62" d="M2 0h8v1h1v1h1v1h1v1h1v12H2z" />
-    <path fill="#fff9dc" d="M3 1h6v5h4v9H3z" />
-    <path fill="#91bdf4" d="M10 2h1v1h1v1h1v1h-3z" />
-    <path fill="#376dad" d="M5 7h6v1H5zm0 2h6v1H5zm0 2h4v1H5z" />
-  </>,
   contact: <>
     <path fill="#172f62" d="M0 3h16v11H0z" />
     <path fill="#9bc4fa" d="M1 4h14v9H1z" />
@@ -116,17 +74,4 @@ export function DesktopGlyph({ icon, size }: Readonly<{ icon: DesktopIconName; s
   return <svg viewBox="0 0 16 16" width={size} height={size} shapeRendering="crispEdges" aria-hidden="true">
     {PIXEL_ART[icon]}
   </svg>;
-}
-
-/** An XP-style shortcut with an original 16×16 pixel glyph. */
-export function DesktopIcon({ href, label, icon, external, variant = "desktop" }: Readonly<DesktopIconProps>) {
-  const contents = <>
-    <DesktopGlyph icon={icon} size={32} />
-    <span>{label}</span>
-  </>;
-
-  const className = `xp-desktop-shortcut xp-shortcut-${variant}`;
-  if (external) return <a className={className} href={href} target="_blank" rel="noopener noreferrer">{contents}</a>;
-  if (href.startsWith("mailto:")) return <a className={className} href={href}>{contents}</a>;
-  return <Link className={className} href={href}>{contents}</Link>;
 }

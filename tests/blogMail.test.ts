@@ -1,18 +1,7 @@
 import { afterEach, expect, test, vi } from "vitest";
-import { addBlogRead, groupBlogYears, markBlogRead, parseBlogRead, readBlogSnapshot } from "@/app/(main)/blog/mailState";
-
-const post = (slug: string, date: string) => ({ slug, date, title: slug, excerpt: "Message preview" });
+import { addBlogRead, markBlogRead, parseBlogRead, readBlogSnapshot } from "@/app/(main)/blog/mailState";
 
 afterEach(() => vi.unstubAllGlobals());
-
-test("groups newest years and messages first without mutating the source", () => {
-  const messages = [post("old", "2025-02-08"), post("early", "2026-01-09"), post("late", "2026-05-01")];
-  expect(groupBlogYears(messages)).toEqual([
-    { year: "2026", posts: [messages[2], messages[1]] }, { year: "2025", posts: [messages[0]] },
-  ]);
-  expect(messages.map(({ slug }) => slug)).toEqual(["old", "early", "late"]);
-  expect(groupBlogYears([])).toEqual([]);
-});
 
 test("read history ignores malformed entries, keeps newest first and caps at 200", () => {
   expect(parseBlogRead("{!")).toEqual([]);

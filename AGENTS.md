@@ -8,7 +8,7 @@ contact/availability page, and a password-protected Sveltia CMS.
 truth for the design and behaviour. Keep it in sync when you change behaviour.
 
 The site is moving from the XP desktop to a quieter editorial frame, one page at a time. `(main)` holds the
-XP pages, `(site)` the new ones (so far `/blog/[slug]`). Rules for the new frame are under "Editorial frame".
+XP pages, `(site)` the new ones (so far `/blog` and `/blog/[slug]`). Rules for the new frame are under "Editorial frame".
 
 ## Commands
 
@@ -48,11 +48,12 @@ src/
     (site)/                   # the editorial frame (new pages)
       layout.tsx, siteNav.ts, frame.css   # hill strip, navigation, footer; `.site-` styles and tokens
       components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter
+      blog/page.tsx           # Blog: posts by year
       blog/[slug]/            # article page, ArticleActions, articleHtml, imageSize, share image
     (main)/                   # the XP desktop
       XpShell.tsx, layout.tsx # shell + window manager for all public pages
       page.tsx                # landing: sina.exe over the hill, Latest posts, About me
-      blog/, cv/, contact/ (CardTable mascot and slots), availability/
+      blog/ (unused inbox), cv/, contact/ (CardTable mascot and slots), availability/
       system/                 # page, SystemDialog, SystemTabs, NetworkDiagram, SystemGlyph, SystemMark
       components/             # HillScene, XpWindow(+Manager), Taskbar, TaskPane, DesktopNavigation,
                               # HomeHero, DesktopIcon, XpNavLink, TrayBalloon, PixelDesk (parked), BlogList, AvailabilityWidget, navPlaces, returnPath
@@ -140,10 +141,10 @@ These cost time during the redesign. Don't regress them.
 - `decorateArticleHtml()` adds focusable code and tables, full-size image links and image dimensions **after**
   sanitizing, on the page only. Don't allow those attributes in author content; RSS keeps the plain HTML.
 - Posts sort by date, then slug, so same-day posts have a stable order for older/newer links.
-- Posts and the `inbox.exe` archive are static (`generateStaticParams`, `dynamicParams = false`).
-  `blog/mailState.ts` groups published dates into years and keeps up to 200 read slugs in browser
-  storage after hydration. No frontmatter changes. Keep article styles scoped independently of
-  inbox/message chrome; RSS stays static.
+- Posts and the `/blog` archive are static (`generateStaticParams`, `dynamicParams = false`) and need no
+  JavaScript. `groupBlogYears()` groups published dates into years. RSS stays static.
+- `(main)/blog/` (inbox, toolbar, `mailState.ts`) is unused and waits for removal. Nothing writes `blog-read`
+  any more; leave what visitors already have stored.
 - Authoring and CMS guide: `docs/howto/ADDING_BLOG_POSTS.md`. Uploaded images go to `public/images/blog/`.
 - Showcase posts exist for manual validation. Don't treat them as product content.
 

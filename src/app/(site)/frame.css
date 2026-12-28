@@ -73,6 +73,21 @@ body:has(.site-frame) { margin: 0; }
 .site-main h1 { margin: 0 0 10px; font-size: clamp(29px, 4.8vw, 44px); font-weight: 400; line-height: 1.14; text-wrap: balance; }
 .site-date { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .site-article-date { margin: 0 0 30px; color: var(--muted); font-style: italic; }
+
+.site-lede { margin: 0; color: var(--muted); }
+.site-title-row { display: flex; align-items: center; gap: 4px; margin-bottom: 10px; }
+.site-title-row h1 { margin: 0; }
+/* The tap area may be taller than the title without moving the text below. */
+.site-title-row a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-block: -8px; }
+.site-title-row svg { width: 20px; height: 20px; }
+.site-archive h2 { margin: 30px 0 0; color: var(--muted); font-size: 22px; font-weight: 400; }
+.site-archive ul { list-style: none; margin: 0; padding: 0; }
+/* The date hangs in the margin column, or sits above the title when there is none. */
+.site-archive li { display: grid; grid-template-columns: calc(var(--margin-column) - var(--gutter)) minmax(0, 1fr); gap: 0 var(--gutter); margin-inline-start: calc(-1 * var(--margin-column)); padding-bottom: 8px; }
+.site-archive li a { display: inline-block; max-width: 100%; padding-block: 13px 4px; font-size: 20px; line-height: 1.35; }
+.site-archive li p { margin: 0; }
+.site-archive .site-date { padding-top: 13px; color: var(--muted); font-size: 15px; font-style: italic; line-height: 1.9; text-align: end; }
+
 .site-article-actions { margin-top: 40px; color: var(--muted); }
 .site-article-share { display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; }
 .site-article-actions :is(a, button) { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
@@ -85,6 +100,10 @@ body:has(.site-frame) { margin: 0; }
 
 @media (width < 900px) {
   .site-frame { --margin-column: 0px; }
+  .site-archive li { display: block; margin-inline-start: 0; padding-bottom: 14px; }
+  .site-archive .site-date { display: block; padding-top: 8px; line-height: 1.5; text-align: start; }
+  /* The date above already separates the rows, so the link's tap area reaches up behind it. */
+  .site-archive li a { margin-top: -10px; }
 }
 @media (width < 760px) {
   .site-frame { --gutter: 20px; font-size: 17px; }

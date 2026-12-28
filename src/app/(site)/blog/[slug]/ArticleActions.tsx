@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { markBlogRead } from "@/app/(main)/blog/mailState";
 import type { BlogPost } from "@/app/(main)/types/blog";
 import { SITE_EMAIL, SITE_URL } from "@/lib/site";
 
@@ -19,8 +18,6 @@ export function ArticleActions({ post, older, newer }: Readonly<ArticleActionsPr
   const { slug, title } = post;
   const [feedback, setFeedback] = useState("");
 
-  // The inbox still shows read marks until it is replaced.
-  useEffect(() => markBlogRead(slug), [slug]);
   useEffect(() => {
     if (!feedback) return;
     const timer = window.setTimeout(() => setFeedback(""), 2200);
@@ -43,11 +40,11 @@ export function ArticleActions({ post, older, newer }: Readonly<ArticleActionsPr
         <button type="button" className="site-text-button" onClick={() => void copyLink()}>Copy link</button>
         <span role="status">{feedback}</span>
       </div>
-      <nav aria-label="More writing">
+      <nav aria-label="More posts">
         <ul>
           {newer && <li><Link href={`/blog/${newer.slug}`}>{`Newer: ${newer.title}`}</Link></li>}
           {older && <li><Link href={`/blog/${older.slug}`}>{`Older: ${older.title}`}</Link></li>}
-          <li><Link href="/blog">All writing</Link></li>
+          <li><Link href="/blog">All posts</Link></li>
           <li><a href="/feed.xml">RSS</a></li>
         </ul>
       </nav>

@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { decorateArticleHtml } from "@/app/(site)/blog/[slug]/articleHtml";
 import { blogImageSize, readImageSize } from "@/app/(site)/blog/[slug]/imageSize";
 import { navCurrent } from "@/app/(site)/siteNav";
-import { getBlogNeighbours, renderBlogMarkdown, sortBlogPosts } from "@/app/(main)/data/blogPosts";
+import { getBlogNeighbours, groupBlogYears, renderBlogMarkdown, sortBlogPosts } from "@/app/(main)/data/blogPosts";
 
 const post = (slug: string, date: string) => ({ slug, date, title: slug, excerpt: "Excerpt" });
 
@@ -12,6 +12,15 @@ test("sorts newest first and same-day posts by slug, whatever the file order", (
   expect(slugs(posts)).toEqual(["new", "a", "b", "old"]);
   expect(slugs([...posts].reverse())).toEqual(["new", "a", "b", "old"]);
   expect(posts[0].slug).toBe("b");
+});
+
+test("groups newest years and posts first without mutating the source", () => {
+  const posts = [post("old", "2025-02-08"), post("early", "2026-01-09"), post("late", "2026-05-01")];
+  expect(groupBlogYears(posts)).toEqual([
+    { year: "2026", posts: [posts[2], posts[1]] }, { year: "2025", posts: [posts[0]] },
+  ]);
+  expect(posts.map(({ slug }) => slug)).toEqual(["old", "early", "late"]);
+  expect(groupBlogYears([])).toEqual([]);
 });
 
 test("finds older and newer posts, with nothing past either end", () => {

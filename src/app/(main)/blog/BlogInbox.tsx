@@ -7,9 +7,10 @@ import { useRouter } from "next/navigation";
 import { SITE_NAME } from "@/lib/site";
 import { BlogDate } from "../components/BlogDate";
 import { DesktopGlyph } from "../components/DesktopIcon";
+import { groupBlogYears } from "../data/blogPosts";
 import type { BlogPost } from "../types/blog";
 import { MailToolbar } from "./MailToolbar";
-import { groupBlogYears, parseBlogRead, readBlogServerSnapshot, readBlogSnapshot, subscribeToBlogRead } from "./mailState";
+import { parseBlogRead, readBlogServerSnapshot, readBlogSnapshot, subscribeToBlogRead } from "./mailState";
 
 const INBOX = "inbox";
 const DESKTOP = "(min-width: 760px)";

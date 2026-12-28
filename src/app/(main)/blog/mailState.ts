@@ -1,19 +1,5 @@
-import type { BlogPost } from "../types/blog";
-
 export const BLOG_READ_KEY = "blog-read";
 const READ_LIMIT = 200;
-
-/** Group published posts by their ISO year, with newest years and messages first. */
-export function groupBlogYears(posts: readonly BlogPost[]) {
-  const groups = new Map<string, BlogPost[]>();
-  for (const post of [...posts].sort((a, b) => b.date.localeCompare(a.date))) {
-    const year = post.date.slice(0, 4);
-    const entries = groups.get(year) ?? [];
-    entries.push(post);
-    groups.set(year, entries);
-  }
-  return [...groups].map(([year, entries]) => ({ year, posts: entries }));
-}
 
 /** Treat malformed storage as empty; accept only unique, valid slugs. */
 export function parseBlogRead(raw: string): string[] {

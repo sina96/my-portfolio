@@ -82,7 +82,7 @@ keep native scroll restoration.
 
 ## 3. Navigation
 
-**XP pages** (landing, blog, posts, CV, Contact, System, Availability and 404):
+**XP pages** (landing, CV, Contact, System, Availability and 404):
 - **Primary taskbar** is pinned at the bottom on desktop and mobile. Start lists Home, Blog, CV,
   Contact, System, RSS, LinkedIn, GitHub, Restore all windows (when needed), and ©. The tray has the theme
   toggle and clock; the taskbar and the content padding account for the safe area.
@@ -129,7 +129,7 @@ tray hint points to Start → Restore all windows; Home also restores all window
 | Route | Content |
 |---|---|
 | `/` | `sina.exe` glass window over the hill; content view: Latest posts, then About me |
-| `/blog` | `inbox.exe`: year folders, scrollable message list, pinned desktop preview, Home / RSS |
+| `/blog` | Editorial frame, not an XP window: Blog, all posts by year, RSS |
 | `/blog/[slug]` | Editorial frame, not an XP window: hill strip, navigation, title, date, article, then reply, copy link, newer/older |
 | `/contact` | `klondike.exe` card table and contact shortcuts; availability behind a toggle |
 | `/cv` | WordPad document |
@@ -151,14 +151,11 @@ list text is smaller, dates sit below titles, and excerpts display on one ellips
 green available dot, no ping under reduced motion), and the `SITE_NOW` definition list from
 `src/lib/site.ts`. Entries with no value are omitted; the CV shortcut lives in the hero.
 
-**Blog mail client**: Inbox and year folders derive from published dates without a new content field.
-On desktop, the bounded list scrolls independently with a sticky column header and a pinned preview.
-The inbox uses toolbar-only Home and fits above the taskbar when the viewport allows.
-Click or focus selects; Arrow Up/Down and Home/End move selection; Enter, double-click or Open message
-opens the post. Mobile uses scrollable folder tabs and full-row sender/date, subject and excerpt links
-without a preview. Read marks are local, bounded and only shown after hydration; blocked storage keeps
-the list neutral. The inbox toolbar has Home and icon-only RSS. Posts open in the editorial frame, with
-Reply (mailto), Copy link (canonical URL) and newer/older posts after the article.
+**Blog**: every published post in one list, grouped by year (newest first) from the published dates.
+Each row has the date (in the margin on wide screens, above the title below 900px), the linked title
+and the excerpt. The page itself scrolls; there are no folders, preview or read marks, and it works
+without JavaScript. An RSS icon sits beside the title. Posts end with Reply (mailto), Copy link (canonical
+URL) and newer/older posts.
 
 **Contact**: the `klondike.exe` body uses the same green felt in both themes, with a decorative
 Deal · Options · Help menu. The slot groups contain a mix of outlined empties and original cream

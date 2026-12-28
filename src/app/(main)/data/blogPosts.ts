@@ -231,6 +231,18 @@ export function sortBlogPosts(posts: readonly BlogPost[]): BlogPost[] {
   return [...posts].sort((a, b) => b.date.localeCompare(a.date) || (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
 }
 
+/** Group published posts by their ISO year, with the newest years and posts first. */
+export function groupBlogYears(posts: readonly BlogPost[]): { year: string; posts: BlogPost[] }[] {
+  const groups = new Map<string, BlogPost[]>();
+  for (const post of sortBlogPosts(posts)) {
+    const year = post.date.slice(0, 4);
+    const entries = groups.get(year) ?? [];
+    entries.push(post);
+    groups.set(year, entries);
+  }
+  return [...groups].map(([year, entries]) => ({ year, posts: entries }));
+}
+
 /** The posts published just before and after `slug` in a newest-first list. */
 export function getBlogNeighbours(posts: readonly BlogPost[], slug: string): { older?: BlogPost; newer?: BlogPost } {
   const index = posts.findIndex((post) => post.slug === slug);

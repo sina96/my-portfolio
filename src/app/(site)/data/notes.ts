@@ -11,6 +11,8 @@ export const NOTE_LABELS: Readonly<Record<NoteType, string>> = {
   learned: "Learned",
   liked: "Liked",
   thought: "Thought",
+  tool: "Tool",
+  wish: "Wishlist",
 };
 
 function isNoteType(value: unknown): value is NoteType {

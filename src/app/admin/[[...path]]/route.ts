@@ -60,7 +60,7 @@ collections:
     summary: "{{date}}: {{title}}"
     fields:
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Type", name: "type", widget: "select", default: "read", options: [{ label: "Read", value: "read" }, { label: "Watch", value: "watch" }, { label: "Learned", value: "learned" }, { label: "Liked", value: "liked" }, { label: "Thought", value: "thought" }] }
+      - { label: "Type", name: "type", widget: "select", default: "read", options: [{ label: "Read", value: "read" }, { label: "Watch", value: "watch" }, { label: "Learned", value: "learned" }, { label: "Liked", value: "liked" }, { label: "Thought", value: "thought" }, { label: "Tool", value: "tool" }, { label: "Wishlist", value: "wish" }] }
       - { label: "Link", name: "url", widget: "string", required: false, pattern: ["^https?://.+", "Must start with http:// or https://"], hint: "Needed for Read and Watch, optional for the rest." }
       - { label: "Text", name: "body", widget: "markdown", required: false, hint: "Needed for Learned and Thought, optional for the rest." }
       - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}" }

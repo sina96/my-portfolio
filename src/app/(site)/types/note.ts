@@ -1,4 +1,4 @@
-export type NoteType = "read" | "watch" | "learned" | "liked" | "thought";
+export type NoteType = "read" | "watch" | "learned" | "liked" | "thought" | "tool" | "wish";
 
 export interface Note {
   slug: string;

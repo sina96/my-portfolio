@@ -6,7 +6,7 @@ A note is something short: a thing you learned, a link worth sharing, or a thoug
 
 1. Open `/admin/`, choose **Notes**, then create a new one.
 2. Fill in a title, and a sentence or two about it. The type is already "Read" and the date is today.
-3. Add the link. "Learned", "Liked" and "Thought" can do without one.
+3. Add the link. Only "Read" and "Watch" need one.
 4. Save. If the link or text is missing, the CMS says so and saves nothing. The note is public after the deployment.
 
 | Type | Shown as | Needs |
@@ -16,6 +16,8 @@ A note is something short: a thing you learned, a link worth sharing, or a thoug
 | `learned` | Learned | Text; a link is optional |
 | `liked` | Liked | A link, text, or both |
 | `thought` | Thought | Text; a link is optional |
+| `tool` | Tool | A link, text, or both. Something you use |
+| `wish` | Wishlist | A link, text, or both. Something you want |
 
 Turn on **Hidden** to save a note without publishing it.
 

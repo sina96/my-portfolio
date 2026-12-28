@@ -34,7 +34,7 @@ The rule that holds it together: **every page uses the same frame, with pixel il
   updated. A section with nothing to show is left out and the other takes the full width; without both, the page ends after the buttons.
 - **Post:** the article reads normally without JavaScript. Long code and tables scroll inside themselves and work by keyboard.
   Printing gives title, date and article in black on white.
-- **Notes:** five types: Read, Watch, Learned, Liked and Thought. `/notes#<filename>` brings that note into view. An empty page
+- **Notes:** seven types: Read, Watch, Learned, Liked, Thought, Tool and Wishlist. `/notes#<filename>` brings that note into view. An empty page
   says so in one sentence and the feed stays valid.
 - **System:** a snapshot from build time, not live monitoring; `tests/system.test.ts` checks it against the repo's configuration.
   Tabs work by keyboard and by hash link (`#general` is Overview). The request highlight on Network runs once when the tab opens.

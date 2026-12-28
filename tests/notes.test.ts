@@ -24,6 +24,10 @@ test("reads every type, with and without a link", () => {
   expect(parseNote("a", note({ type: "watch", url: "https://example.com/v" }, ""))?.type).toBe("watch");
   expect(parseNote("a", note({ type: "liked", url: "https://example.com/v" }, ""))?.type).toBe("liked");
   expect(parseNote("a", note({ type: "liked" }))?.type).toBe("liked");
+  for (const type of ["tool", "wish"]) {
+    expect(parseNote("a", note({ type, url: "https://example.com/t" }, ""))?.type).toBe(type);
+    expect(parseNote("a", note({ type }))?.type).toBe(type);
+  }
   expect(warn).not.toHaveBeenCalled();
 });
 
@@ -34,6 +38,8 @@ test.each([
   ["read without an address", note({ type: "read" })],
   ["watch without an address", note({ type: "watch" })],
   ["liked without anything", note({ type: "liked" }, "")],
+  ["tool without anything", note({ type: "tool" }, "")],
+  ["wish without anything", note({ type: "wish" }, "")],
   ["javascript address", note({ type: "read", url: "javascript:alert(1)" })],
   ["unsafe address on another type", note({ url: "ftp://example.com" })],
   ["empty text", note({}, "")],

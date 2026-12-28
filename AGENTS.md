@@ -123,8 +123,8 @@ These cost time during the redesign. Don't regress them.
 - Showcase posts exist for manual validation. Don't treat them as product content.
 
 **Notes** (`src/content/notes/*.md`, loader `data/notes.ts`)
-- Frontmatter: `title`, `date`, `type` (`read`, `watch`, `learned`, `liked` or `thought`), optional `url` (http(s); required for
-  `read` and `watch`) and `hidden`. `learned` and `thought` need text, `liked` needs one of the two. A note with a mistake is skipped with a warning and never fails the build.
+- Frontmatter: `title`, `date`, `type` (`read`, `watch`, `learned`, `liked`, `thought`, `tool` or `wish`), optional `url` (http(s); required for
+  `read` and `watch`) and `hidden`. `learned` and `thought` need text, `liked`, `tool` and `wish` need one of the two. A note with a mistake is skipped with a warning and never fails the build.
 - The permalink and the feed ID are `/notes#<filename>`, so never rename a published file. A new title changes nothing.
 - `/notes` and `/notes/feed.xml` read `getAllNotes()`. `/feed.xml` has blog posts only. Notes are not on the homepage.
 - The types are also listed in the CMS config; `tests/notes.test.ts` fails when they differ. A `preSave` hook in the admin

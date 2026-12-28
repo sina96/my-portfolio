@@ -35,6 +35,7 @@ Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` to access the `/admin` CMS password ga
 
 - `/` — introduction, newest post and projects; the pixel hills play a sunset when you switch themes.
 - `/blog`, `/blog/[slug]`, `/feed.xml` — archive, articles, and RSS.
+- `/notes`, `/notes/feed.xml` — short notes and their own RSS.
 - `/about`, `/cv.pdf`, `/cv.md` — about page and the CV as PDF or Markdown. `/cv` redirects to `/about`.
 - `/contact` — contact links and a waving pixel Sina; `/availability` — calendar availability.
 - `/system` — how the site is built and run: stack, request paths, security grades and deploy automation (snapshot at build time).
@@ -57,6 +58,7 @@ Project docs are organized by purpose:
 
 - [XP Hills design spec](./docs/specs/xp-hills/SPEC.md) - how the site looks and behaves
 - [How to add blog posts](./docs/howto/ADDING_BLOG_POSTS.md)
+- [How to add notes](./docs/howto/ADDING_NOTES.md)
 - [Infrastructure (Cloudflare via OpenTofu)](./docs/howto/INFRA.md)
 - [XP Hills changelog](./docs/changelogs/2026-11-20-xp-hills.md)
 - [Landing v2 changelog](./docs/changelogs/2026-11-21-landing-v2.md)
@@ -71,7 +73,7 @@ Project docs are organized by purpose:
 - **Bundler:** [Turbopack](https://turbo.build/pack) (Next.js's Rust-based bundler)
 - **Package Manager:** [Bun](https://bun.sh)
 - **Styling:** [xp.css](https://botoxparty.github.io/XP.css/) and theme tokens; Tailwind CSS only for `/anita`
-- **Content:** Markdown files in `src/content/blog/`
+- **Content:** Markdown files in `src/content/blog/` and `src/content/notes/`
 - **Language:** TypeScript
 
 ## Deploy

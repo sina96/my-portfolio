@@ -50,6 +50,20 @@ collections:
       - { label: "Excerpt", name: "excerpt", widget: "text" }
       - { label: "Hidden", name: "hidden", widget: "boolean", default: false, required: false }
       - { label: "Body", name: "body", widget: "markdown", editor_components: ["code-block", "image", "table-template"] }
+  - name: "notes"
+    label: "Notes"
+    label_singular: "Note"
+    folder: "src/content/notes"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{date}}: {{title}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Type", name: "type", widget: "select", default: "read", options: [{ label: "Read", value: "read" }, { label: "Watch", value: "watch" }, { label: "Learned", value: "learned" }, { label: "Liked", value: "liked" }, { label: "Thought", value: "thought" }] }
+      - { label: "Link", name: "url", widget: "string", required: false, pattern: ["^https?://.+", "Must start with http:// or https://"], hint: "Needed for Read and Watch, optional for the rest." }
+      - { label: "Text", name: "body", widget: "markdown", required: false, hint: "Needed for Learned and Thought, optional for the rest." }
+      - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}" }
+      - { label: "Hidden", name: "hidden", widget: "boolean", default: false, required: false }
 `;
 
 const ADMIN_EDITOR_COMPONENTS_JS = `(function () {
@@ -86,7 +100,24 @@ const ADMIN_EDITOR_COMPONENTS_JS = `(function () {
     ].concat(rows.map(normalizeRow)).join("\\n");
   }
 
+  // The site leaves incomplete notes out, so stop them here. An error thrown in preSave cancels the save and is shown.
+  function checkNote(entry) {
+    if (entry.get("collection") !== "notes") return;
+    var type = entry.getIn(["data", "type"]);
+    var hasLink = Boolean(String(entry.getIn(["data", "url"]) || "").trim());
+    var hasText = Boolean(String(entry.getIn(["data", "body"]) || "").trim());
+    if ((type === "read" || type === "watch") && !hasLink) throw new Error("Add a link. Read and Watch notes need one.");
+    if ((type === "learned" || type === "thought") && !hasText) throw new Error("Add some text. Learned and Thought notes need it.");
+    if (!hasLink && !hasText) throw new Error("Add a link or some text.");
+  }
+
   window.registerSveltiaEditorComponents = function (CMS) {
+    CMS.registerEventListener({
+      name: "preSave",
+      handler: function (event) {
+        checkNote(event.entry);
+      },
+    });
     CMS.registerEditorComponent({
       id: "table-template",
       label: "Table",

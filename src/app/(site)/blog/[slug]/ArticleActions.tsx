@@ -1,9 +1,7 @@
-"use client";
-
 import Link from "next/link";
 import type { BlogPost } from "@/app/(main)/types/blog";
 import { SITE_EMAIL, SITE_URL } from "@/lib/site";
-import { useFeedback } from "../../components/useFeedback";
+import { CopyLink } from "../../components/CopyLink";
 
 type PostLink = Pick<BlogPost, "slug" | "title">;
 
@@ -16,23 +14,12 @@ interface ArticleActionsProps {
 /** What to do after reading: reply, share, or read something else. */
 export function ArticleActions({ post, older, newer }: Readonly<ArticleActionsProps>) {
   const { slug, title } = post;
-  const [feedback, setFeedback] = useFeedback(2200);
-
-  async function copyLink(): Promise<void> {
-    try {
-      await navigator.clipboard.writeText(`${SITE_URL}/blog/${slug}`);
-      setFeedback("link copied");
-    } catch {
-      setFeedback("couldn’t copy link");
-    }
-  }
 
   return (
     <div className="site-article-actions">
       <div className="site-article-share">
         <a href={`mailto:${SITE_EMAIL}?subject=${encodeURIComponent(`Re: ${title}`)}`}>Reply by email</a>
-        <button type="button" className="site-text-button" onClick={() => void copyLink()}>Copy link</button>
-        <span role="status">{feedback}</span>
+        <CopyLink url={`${SITE_URL}/blog/${slug}`} />
       </div>
       <nav aria-label="More posts">
         <ul>

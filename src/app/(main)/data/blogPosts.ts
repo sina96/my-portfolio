@@ -139,9 +139,8 @@ interface FrontmatterData {
   hidden?: unknown;
 }
 
-function isHiddenPost(data: FrontmatterData, filename: string): boolean {
-  const { hidden } = data;
-
+/** Whether `hidden` in the frontmatter keeps an entry off the site. A value we can't read counts as hidden. */
+export function isHidden(hidden: unknown, filename: string, collection = "Blog"): boolean {
   if (hidden === undefined || hidden === null || hidden === false) {
     return false;
   }
@@ -150,8 +149,13 @@ function isHiddenPost(data: FrontmatterData, filename: string): boolean {
     return true;
   }
 
-  console.warn(`[Blog] Invalid frontmatter in ${filename}: "hidden" must be a boolean`);
-  return false;
+  console.warn(`[${collection}] Invalid frontmatter in ${filename}: "hidden" must be true or false, so it stays hidden`);
+  return true;
+}
+
+/** Split Markdown into frontmatter and text. Throws when the frontmatter isn't valid YAML. */
+export function parseMarkdown(markdown: string) {
+  return matter(markdown, matterOptions);
 }
 
 // Validate slug to prevent path traversal and ensure consistency
@@ -159,6 +163,26 @@ export function isValidSlug(slug: string): boolean {
   // Only allow alphanumeric characters, hyphens, and underscores
   // Reject any path separators or traversal patterns
   return /^[a-zA-Z0-9_-]+$/.test(slug);
+}
+
+/** Read a frontmatter date as YYYY-MM-DD, or warn and return undefined. */
+export function readDate(date: unknown, filename: string, collection = "Blog"): string | undefined {
+  const warn = (problem: string) => console.warn(`[${collection}] Invalid frontmatter in ${filename}: ${problem}`);
+
+  // Unquoted YAML dates can arrive as Date objects; an impossible one has a NaN timestamp.
+  if (date instanceof Date) {
+    if (!isNaN(date.getTime())) return date.toISOString().split("T")[0];
+    warn('invalid "date" value');
+  } else if (typeof date === "string") {
+    const normalizedDate = normalizeDateString(date);
+    if (normalizedDate) return normalizedDate;
+    warn('"date" must use valid YYYY-MM-DD format');
+  } else if (date === undefined || date === null) {
+    warn('missing "date" field');
+  } else {
+    warn('"date" must be a string or Date');
+  }
+  return undefined;
 }
 
 export function isValidFrontmatter(
@@ -179,32 +203,8 @@ export function isValidFrontmatter(
     return { valid: false };
   }
 
-  // Validate and normalize date
-  // gray-matter parses unquoted YAML dates as Date objects
-  let dateStr: string;
-  if (date instanceof Date) {
-    // Check if Date object is valid before calling toISOString()
-    // Invalid dates (e.g., from "2026-13-01") have NaN timestamp
-    if (isNaN(date.getTime())) {
-      console.warn(`[Blog] Invalid frontmatter in ${filename}: invalid "date" value`);
-      return { valid: false };
-    }
-    // Format valid Date object to YYYY-MM-DD
-    dateStr = date.toISOString().split("T")[0];
-  } else if (typeof date === "string") {
-    const normalizedDate = normalizeDateString(date);
-    if (!normalizedDate) {
-      console.warn(`[Blog] Invalid frontmatter in ${filename}: "date" must use valid YYYY-MM-DD format`);
-      return { valid: false };
-    }
-    dateStr = normalizedDate;
-  } else if (date === undefined || date === null) {
-    console.warn(`[Blog] Invalid frontmatter in ${filename}: missing "date" field`);
-    return { valid: false };
-  } else {
-    console.warn(`[Blog] Invalid frontmatter in ${filename}: "date" must be a string or Date`);
-    return { valid: false };
-  }
+  const dateStr = readDate(date, filename);
+  if (!dateStr) return { valid: false };
 
   return {
     valid: true,
@@ -218,17 +218,21 @@ export function isValidFrontmatter(
 export function parsePublicBlogPost(slug: string, markdown: string) {
   if (!isValidSlug(slug)) return undefined;
   const filename = `${slug}.md`;
-  const { data, content } = matter(markdown, matterOptions);
-  if (isHiddenPost(data, filename)) return undefined;
+  const { data, content } = parseMarkdown(markdown);
+  if (isHidden(data.hidden, filename)) return undefined;
   const validation = isValidFrontmatter(data, filename);
   if (!validation.valid) return undefined;
   const { title, date, excerpt } = validation;
   return { post: { slug, title, date, excerpt }, content };
 }
 
-/** Newest first. Posts from the same day sort by slug, so their order never depends on the file system. */
+/** Newest first. Entries from the same day sort by slug, so their order never depends on the file system. */
+export function sortByDate<T extends { slug: string; date: string }>(entries: readonly T[]): T[] {
+  return [...entries].sort((a, b) => b.date.localeCompare(a.date) || (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
+}
+
 export function sortBlogPosts(posts: readonly BlogPost[]): BlogPost[] {
-  return [...posts].sort((a, b) => b.date.localeCompare(a.date) || (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
+  return sortByDate(posts);
 }
 
 /** Group published posts by their ISO year, with the newest years and posts first. */
@@ -249,21 +253,20 @@ export function getBlogNeighbours(posts: readonly BlogPost[], slug: string): { o
   return index < 0 ? {} : { older: posts[index + 1], newer: posts[index - 1] };
 }
 
+/** The Markdown files in a content folder whose names are safe slugs. */
+export function readMarkdownFolder(directory: string, collection = "Blog"): { slug: string; markdown: string }[] {
+  if (!fs.existsSync(directory)) return [];
+  return fs.readdirSync(directory).filter((file) => file.endsWith(".md")).flatMap((file) => {
+    const slug = file.slice(0, -3);
+    if (isValidSlug(slug)) return { slug, markdown: fs.readFileSync(path.join(directory, file), "utf8") };
+    console.warn(`[${collection}] Invalid filename "${file}": only letters, numbers, hyphens, and underscores allowed`);
+    return [];
+  });
+}
+
 /** List public posts from the repository's blog directory. */
 export function getAllBlogPosts(): BlogPost[] {
-  if (!fs.existsSync(postsDirectory)) return [];
-  const posts: BlogPost[] = [];
-  for (const file of fs.readdirSync(postsDirectory)) {
-    if (!file.endsWith(".md")) continue;
-    const slug = file.slice(0, -3);
-    if (!isValidSlug(slug)) {
-      console.warn(`[Blog] Invalid filename "${file}": only letters, numbers, hyphens, and underscores allowed`);
-      continue;
-    }
-    const parsed = parsePublicBlogPost(slug, fs.readFileSync(path.join(postsDirectory, file), "utf8"));
-    if (parsed) posts.push(parsed.post);
-  }
-  return sortBlogPosts(posts);
+  return sortBlogPosts(readMarkdownFolder(postsDirectory).flatMap(({ slug, markdown }) => parsePublicBlogPost(slug, markdown)?.post ?? []));
 }
 
 /** Get one published post by slug from the fixed blog directory. */

@@ -31,6 +31,16 @@ test("parses only public posts with valid dates and rejects traversal slugs", ()
   }
 });
 
+test.each(["\"true\"", "yes please", "1", "[true]"])("keeps a post with an unreadable hidden value off the site: %s", (hidden) => {
+  const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    expect(parsePublicBlogPost("post", `---\ntitle: T\ndate: 2026-02-28\nexcerpt: E\nhidden: ${hidden}\n---\nBody`)).toBeUndefined();
+    expect(warning).toHaveBeenCalledOnce();
+  } finally {
+    warning.mockRestore();
+  }
+});
+
 test("does not expand shortcodes inside backtick or tilde fences", () => {
   for (const marker of ["`", "~"]) {
     const fence = marker.repeat(4);

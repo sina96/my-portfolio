@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { BlogDate } from "@/app/(main)/components/BlogDate";
 import { getAllBlogPosts } from "@/app/(main)/data/blogPosts";
+import { getAllNotes, NOTE_LABELS, notePath } from "@/app/(main)/data/notes";
 import { JsonLd } from "@/lib/jsonLd";
 import { SHARE_IMAGE_SIZE } from "@/lib/shareImage";
-import { CONTACT_URL, SITE_DESCRIPTION, SITE_NAME, SITE_ROLE_LINE, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS, siteAlternates } from "@/lib/site";
+import { CONTACT_URL, NOTES_LINE, SITE_DESCRIPTION, SITE_NAME, SITE_ROLE_LINE, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS, siteAlternates } from "@/lib/site";
 import { PixelSina } from "./components/PixelSina";
 import { HOME_GREETINGS, HOME_INTRO, PROJECTS } from "./home";
 
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   const posts = getAllBlogPosts();
   const latest = posts.at(0);
+  const latestNote = getAllNotes().at(0);
 
   return (
     <>
@@ -52,15 +54,26 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-        {latest && <section aria-labelledby="blog">
-          <h2 id="blog">Blog</h2>
-          <p className="site-lede">Opinions, mostly on software and AI.</p>
-          <div className="site-latest">
-            <Link href={`/blog/${latest.slug}`}>{latest.title}</Link>
-            <p>Latest, <BlogDate date={latest.date} className="site-date" /></p>
-          </div>
-          <Link className="site-more" href="/blog">{posts.length === 1 ? "The blog" : `All ${posts.length} posts`}</Link>
-        </section>}
+        <div className="site-doors">
+          {latest && <section aria-labelledby="blog">
+            <h2 id="blog">Blog</h2>
+            <p className="site-lede">Opinions, mostly on software and AI.</p>
+            <div className="site-latest">
+              <Link href={`/blog/${latest.slug}`}>{latest.title}</Link>
+              <p>Latest, <BlogDate date={latest.date} className="site-date" /></p>
+            </div>
+            <Link className="site-more" href="/blog">{posts.length === 1 ? "The blog" : `All ${posts.length} posts`}</Link>
+          </section>}
+          {latestNote && <section aria-labelledby="notes">
+            <h2 id="notes">Notes</h2>
+            <p className="site-lede">{NOTES_LINE}</p>
+            <div className="site-latest">
+              <Link href={notePath(latestNote.slug)}>{latestNote.title}</Link>
+              <p>{NOTE_LABELS[latestNote.type]}, <BlogDate date={latestNote.date} className="site-date" /></p>
+            </div>
+            <Link className="site-more" href="/notes">All notes</Link>
+          </section>}
+        </div>
         <section id="projects" aria-labelledby="projects-title">
           <h2 id="projects-title">Projects</h2>
           <ul className="site-projects">

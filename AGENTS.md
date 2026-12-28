@@ -8,7 +8,7 @@ contact/availability page, and a password-protected Sveltia CMS.
 truth for the design and behaviour. Keep it in sync when you change behaviour.
 
 The site is moving from the XP desktop to a quieter editorial frame, one page at a time. `(main)` holds the
-XP pages, `(site)` the new ones (so far `/`, `/blog`, `/blog/[slug]`, `/about`, `/contact` and `/system`, plus the 404). Rules for the new frame are under "Editorial frame".
+XP pages, `(site)` the new ones (so far `/`, `/blog`, `/blog/[slug]`, `/notes`, `/about`, `/contact` and `/system`, plus the 404). Rules for the new frame are under "Editorial frame".
 
 ## Commands
 
@@ -37,7 +37,7 @@ src/
     adminAccess.ts            # /admin gate: Cloudflare Access JWT on ADMIN_HOST, Basic Auth fallback
     cfAccess.ts               # Cloudflare Access JWT verification (Web Crypto, cached team keys)
     basicAuth.ts              # constant-time admin credential check
-    jsonLd.tsx, shareImage.tsx, xml.ts
+    jsonLd.tsx, shareImage.tsx, xml.ts, rss.ts (buildRss, shared by both feeds)
   app/
     layout.tsx                # root: fonts, pre-paint theme script, ALL (main) CSS imports
     not-found.tsx             # editorial 404 with pixel Sina
@@ -47,11 +47,12 @@ src/
     anita/                    # private page, Tailwind, must stay visually unchanged
     (site)/                   # the editorial frame (new pages)
       layout.tsx, siteNav.ts, frame.css   # hill strip, navigation, footer; `.site-` styles and tokens
-      components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter, SkipLink, IconLinks, PixelSina (clickable mascot), useFeedback
+      components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter, SkipLink, IconLinks, PixelSina (clickable mascot), CopyLink, FeedLink, HashHistory, useFeedback
       page.tsx, home.ts       # homepage: introduction, newest post, projects (draft copy and links)
       about/                  # page, CVActions, about.ts (draft copy and personal links)
       contact/                # page
       system/                 # page, SystemTabs, NetworkDiagram, SystemGlyph, system.css
+      notes/                  # page, feed.xml/route.ts, noteFeedItem.ts
       blog/page.tsx           # Blog: posts by year
       blog/[slug]/            # article page, ArticleActions, articleHtml, imageSize, share image
     (main)/                   # the XP desktop
@@ -61,11 +62,12 @@ src/
                               # HomeHero, DesktopIcon, XpNavLink, TrayBalloon, PixelDesk (parked), BlogList, AvailabilityWidget, navPlaces, returnPath
       hooks/                  # useLandingGlide, useLandingVisit, useWallpaperScroll, useReadingTaskbar, useTheme, useReturnPath
       utils/                  # hillScene.ts, pixelDesk.ts (pure, seeded generators), sanitizeHtml.ts
-      data/                   # blogPosts.ts, cv.ts, availability.ts, system.ts (server-side data)
+      data/                   # blogPosts.ts, notes.ts, cv.ts, availability.ts, system.ts (server-side data)
       *.css                   # site (tokens), hills, scenery, hero, navigation, panels, blog, pixelDesk
   content/blog/*.md           # posts (CMS writes here)
+  content/notes/*.md          # notes (CMS writes here)
   content/cv/                 # sina-cv.md (source) + sina-cv-pdf.pdf
-tests/                        # content, article, cv, hillScene, pixelDesk, blogMail, basicAuth, availabilityCache, system
+tests/                        # content, notes, article, cv, hillScene, pixelDesk, blogMail, basicAuth, availabilityCache, system
 docs/specs/xp-hills/          # SPEC.md (current design) + sketch.html (scene technique reference)
 docs/howto/, docs/changelogs/, docs/archive/   # how-tos, dated change notes, history
 infra/                        # OpenTofu: Cloudflare DNS, email, TLS, Access (state in R2; CI: .github/workflows/infra.yml)
@@ -122,7 +124,8 @@ These cost time during the redesign. Don't regress them.
 - `frame.css` is imported last in `src/app/layout.tsx`, because it undoes `xp.css`'s bare element styles
   (buttons, scrollbars). Links and buttons keep a tap area of at least 44x44px; rows may wrap at 320px.
 - Don't use plain `<a href="#section">` links. The browser adds a history entry that Next.js ignores, so Back then
-  changes the address but not the page. Use `next/link`, or move focus like `SkipLink`.
+  changes the address but not the page. Use `next/link`, or move focus like `SkipLink`. `HashHistory` in the layout repairs
+  entries made from the address bar.
 - `SITE_NAV` lists only pages that exist. `useReturnPath()` and `returnPath.ts` have no reader any more and wait for removal.
 - `/` is taller at the top (`:has(.site-home)`) and the only page where a theme change plays the ten-frame sunset. `HillStrip` sets
   `data-theme-ready` when it can, and finishes a running one before another page is painted.
@@ -145,7 +148,7 @@ These cost time during the redesign. Don't regress them.
 
 **Blog** (`src/content/blog/*.md`, loader `data/blogPosts.ts`)
 - Frontmatter: `title`, `date` (`YYYY-MM-DD`), `excerpt` required, optional `hidden: true`. Posts with an
-  invalid date or `hidden: true` are excluded everywhere (lists, routes, static params, RSS, sitemap).
+  invalid date or `hidden: true` are excluded everywhere, and so is any `hidden` value that isn't a boolean (lists, routes, static params, RSS, sitemap).
 - Rendering goes through `renderBlogMarkdown()`: sanitized HTML, highlight.js, tables wrapped in
   `.blog-table-scroll`, CMS spacer markers. Keep typography scoped to `.blog-post-content` (`blog.css`).
 - `decorateArticleHtml()` adds focusable code and tables, full-size image links and image dimensions **after**
@@ -157,6 +160,15 @@ These cost time during the redesign. Don't regress them.
   any more; leave what visitors already have stored.
 - Authoring and CMS guide: `docs/howto/ADDING_BLOG_POSTS.md`. Uploaded images go to `public/images/blog/`.
 - Showcase posts exist for manual validation. Don't treat them as product content.
+
+**Notes** (`src/content/notes/*.md`, loader `data/notes.ts`)
+- Frontmatter: `title`, `date`, `type` (`read`, `watch`, `learned`, `liked` or `thought`), optional `url` (http(s); required for
+  `read` and `watch`) and `hidden`. `learned` and `thought` need text, `liked` needs one of the two. A note with a mistake is skipped with a warning and never fails the build.
+- The permalink and the feed ID are `/notes#<filename>`, so never rename a published file. A new title changes nothing.
+- The homepage entry, `/notes` and `/notes/feed.xml` read `getAllNotes()`. `/feed.xml` has blog posts only. With no notes
+  the homepage entry disappears and Blog takes the full width.
+- The types are also listed in the CMS config; `tests/notes.test.ts` fails when they differ. A `preSave` hook in the admin
+  route repeats the link and text rules, so the CMS refuses an incomplete note. Guide: `docs/howto/ADDING_NOTES.md`.
 
 **About and CV** (`/about`; `/cv` redirects there permanently)
 - The page has its own short copy in `(site)/about/about.ts`, plus employers and assignments read from the CV. It never

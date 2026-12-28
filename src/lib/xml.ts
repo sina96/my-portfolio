@@ -20,6 +20,19 @@ export function absolutizeUrls(html: string, base: string): string {
   });
 }
 
+/** Plain text from sanitized HTML, which only escapes these characters. Decode `&amp;` last, or `&amp;lt;` becomes `<`. */
+export function htmlToText(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 /** Wraps verbatim XML text, splitting any embedded CDATA terminators. */
 export function xmlCdata(value: string): string {
   return `<![CDATA[${value.replaceAll("]]>", "]]]]><![CDATA[>")}]]>`;

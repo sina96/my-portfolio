@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BlogDate } from "@/app/(main)/components/BlogDate";
 import { getAllBlogPosts, groupBlogYears } from "@/app/(main)/data/blogPosts";
 import { siteAlternates } from "@/lib/site";
+import { FeedLink } from "../components/FeedLink";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -17,12 +18,7 @@ export default function BlogPage() {
     <main id="main" className="site-main site-archive" tabIndex={-1}>
       <div className="site-title-row">
         <h1>Blog</h1>
-        <a href="/feed.xml" aria-label="RSS feed" title="RSS feed">
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <circle cx="3.5" cy="12.5" r="1.8" fill="currentColor" />
-            <path fill="none" stroke="currentColor" strokeWidth="2.2" d="M1.7 6.9a7.4 7.4 0 0 1 7.4 7.4M1.7 2.3a12 12 0 0 1 12 12" />
-          </svg>
-        </a>
+        <FeedLink href="/feed.xml" label="RSS feed" />
       </div>
       <p className="site-lede">Opinions, mostly on software and AI.</p>
       {years.length === 0 && <p>There are no posts yet.</p>}

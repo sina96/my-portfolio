@@ -25,6 +25,10 @@ export const RSS_ALTERNATE = {
   "application/rss+xml": [{ url: "/feed.xml", title: `${SITE_NAME} - Blog` }],
 };
 
+export const NOTES_FEED = { url: "/notes/feed.xml", title: `${SITE_NAME} - Notes` };
+/** Draft copy. */
+export const NOTES_LINE = "Short things I learned, liked or thought.";
+
 /** Pairs a page canonical with the site-wide RSS discovery link. */
 export function siteAlternates(canonical: string) {
   return { canonical, types: RSS_ALTERNATE };

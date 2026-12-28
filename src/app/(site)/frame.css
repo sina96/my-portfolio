@@ -93,6 +93,14 @@ body:has(.site-frame) { margin: 0; }
 .site-archive li p { margin: 0; }
 .site-archive .site-date { padding-top: 13px; color: var(--muted); font-size: 15px; font-style: italic; line-height: 1.9; text-align: end; }
 
+.site-note { display: grid; grid-template-columns: calc(var(--margin-column) - var(--gutter)) minmax(0, 1fr); gap: 0 var(--gutter); margin-inline-start: calc(-1 * var(--margin-column)); padding-top: 26px; scroll-margin-top: 8px; }
+.site-note h2 { margin: 0; font-size: 21px; line-height: 1.35; text-wrap: balance; }
+.site-note-date { display: flex; align-self: start; justify-content: flex-end; align-items: center; min-height: 44px; margin-top: -8px; font-size: 15px; font-style: italic; }
+.site-note-type { margin: 2px 0 6px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.site-note .blog-post-content > :last-child { margin-bottom: 0; }
+.site-note-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; color: var(--muted); font-size: 15px; }
+.site-note-actions :is(a, button) { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+
 .site-frame .site-button {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px;
   border: 1px solid var(--link); color: var(--link); text-decoration: none;
@@ -131,7 +139,7 @@ body:has(.site-frame) { margin: 0; }
 .site-icon-links li span { display: block; color: var(--muted); font-size: 15px; line-height: 1.4; }
 
 .site-frame:has(.site-home) .site-hills { height: 144px; }
-.site-home > section + section { margin-top: 52px; scroll-margin-top: 24px; }
+.site-home > * + * { margin-top: 52px; scroll-margin-top: 24px; }
 .site-home h2 { margin: 0 0 4px; font-size: 27px; font-weight: 400; line-height: 1.2; }
 :is(.site-home, .site-text-links) a:not(.site-button) { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 .site-hello { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px 24px; margin-inline-start: -136px; }
@@ -146,8 +154,10 @@ body:has(.site-frame) { margin: 0; }
 .site-portrait .site-sina-greeting:not(:empty)::before { display: block; top: auto; bottom: -5px; left: calc(50% - 4px); transform: rotate(-45deg); }
 .site-quip { margin: 0; color: var(--muted); font-style: italic; }
 :is(.site-home .site-actions, .site-text-links) { gap: 4px 24px; margin-top: 18px; }
-.site-latest { margin-top: 16px; padding-top: 8px; border-top: 1px solid var(--line); }
-.site-latest a { font-size: 20px; line-height: 1.35; }
+/* Blog and Notes side by side; alone, Blog takes the full width. */
+.site-doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 40px; }
+.site-latest { margin-top: 16px; padding-top: 4px; border-top: 1px solid var(--line); }
+.site-latest a:not(.site-button) { align-items: flex-start; padding-block: 8px; font-size: 20px; line-height: 1.35; }
 .site-latest p { margin: 0; color: var(--muted); font-size: 15px; font-style: italic; }
 .site-more { margin-top: 4px; }
 .site-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; list-style: none; margin: 14px 0 0; padding: 0; }
@@ -207,6 +217,8 @@ body:has(.site-frame) { margin: 0; }
   .site-archive .site-date { display: block; padding-top: 8px; line-height: 1.5; text-align: start; }
   /* The date above already separates the rows, so the link's tap area reaches up behind it. */
   .site-archive li a { margin-top: -10px; }
+  .site-note { display: block; margin-inline-start: 0; padding-top: 18px; }
+  .site-note-date { display: inline-flex; margin: 0; }
   .site-job { display: block; margin-inline-start: 0; }
   .site-job-years { display: block; line-height: 1.5; text-align: start; }
 }
@@ -230,7 +242,7 @@ body:has(.site-frame) { margin: 0; }
   .site-portrait .site-sina-greeting:not(:empty) { left: 6px; transform: none; }
   .site-portrait .site-sina-greeting:not(:empty)::before { left: 22px; }
   .site-home .site-portrait .site-sina svg { width: 72px; height: 72px; }
-  .site-home > section + section { margin-top: 36px; }
+  .site-home > * + * { margin-top: 36px; }
   .site-projects { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .site-mascot-title { gap: 10px; margin-bottom: 10px; }
   .site-sina svg { width: 48px; height: 48px; }
@@ -255,7 +267,7 @@ body:has(.site-frame) { margin: 0; }
   /* A dark color scheme would also darken the paper's margins. */
   html:has(.site-frame) { color-scheme: light !important; }
   .site-frame { min-height: 0; font-size: 11pt; }
-  .site-header, .site-skip-link, .site-footer, .site-article-actions, .site-actions, .site-sina, .blog-shot span { display: none !important; }
+  .site-header, .site-skip-link, .site-footer, .site-article-actions, .site-note-actions, .site-actions, .site-sina, .blog-shot span { display: none !important; }
   .site-main { max-width: none; padding: 0; }
   html:has(.site-frame), .site-frame, .site-frame .site-main * { background: #fff !important; color: #000 !important; }
   .site-main :is(h1, h2, h3, h4, h5, h6) { break-after: avoid; }

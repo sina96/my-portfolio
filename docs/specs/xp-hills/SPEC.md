@@ -130,6 +130,7 @@ tray hint points to Start → Restore all windows; Home also restores all window
 |---|---|
 | `/` | Editorial frame: pixel Sina, introduction, newest post, Projects |
 | `/blog` | Editorial frame, not an XP window: Blog, all posts by year, RSS |
+| `/notes` | Editorial frame: short notes in one stream, newest first, each with its date as permalink, type, text, source link and Copy link; own RSS |
 | `/blog/[slug]` | Editorial frame, not an XP window: hill strip, navigation, title, date, article, then reply, copy link, newer/older |
 | `/contact` | Editorial frame: title with pixel Sina, one sentence, Email, LinkedIn and GitHub |
 | `/about` | Editorial frame: introduction, CV as PDF or Markdown, experience, Now, Off the clock. `/cv` redirects here |

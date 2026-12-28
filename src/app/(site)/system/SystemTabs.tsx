@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 
@@ -14,24 +13,16 @@ interface SystemTabsProps {
 export function SystemTabs({ tabs }: Readonly<SystemTabsProps>) {
   const [selected, setSelected] = useState<SystemTabId>("general");
   const strip = useRef<HTMLDivElement>(null);
-  const router = useRouter();
 
   useEffect(() => {
     function readHash() {
       const hash = window.location.hash.slice(1);
       setSelected(tabs.find(({ id }) => id === hash)?.id ?? "general");
     }
-    function onHashChange() {
-      readHash();
-      // The browser adds this history entry itself, and Next.js ignores entries without its own state:
-      // coming back to it later would change the address but not the page.
-      if (!window.history.state) router.replace(`${window.location.pathname}${window.location.hash}`, { scroll: false });
-    }
-
     readHash();
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
-  }, [tabs, router]);
+    window.addEventListener("hashchange", readHash);
+    return () => window.removeEventListener("hashchange", readHash);
+  }, [tabs]);
 
   function select(id: SystemTabId) {
     if (id === selected) return;

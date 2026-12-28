@@ -12,7 +12,7 @@ Fomo is a real thing, because for me it hasn't been the number of the new things
 
 [The syntax yt video](https://www.youtube.com/watch?v=iPUn1Fnfn0k) came at the perfect time and i needed to hear this. I was feeling the same way without knowing it and the rush of excitement had me blind to it. From now on, i will try to keep my excitement in a jar and take a healthy dose of it from time to time. But i'm not sure if the industry feels the same. At least the charts are telling the same story about devs. You should really check them out [https://ai-health.syntax.fm/](https://ai-health.syntax.fm/)
 
-[![Chart from ai-health.syntax.fm](/images/blog/dev-health-ai-aug19.png)](ai-health.syntax.fm)
+[![Chart from ai-health.syntax.fm](/images/blog/dev-health-ai-aug19.png)](https://ai-health.syntax.fm/)
 
 How should we balance it all? well I can talk only about myself. Previously i talk about [saying no more often](https://sinabastani.dev/blog/slow-the-fuck-down) but i didn't say no to myself. So i need to practice that more and try to organize my time in a way that I can work on my learning and skills in a healthy pace even if it is easier than ever nowadays. And most definitely learn how to leave everything behind. Spending time with family and loved ones should come first, if it is not happening, something is wrong.
 

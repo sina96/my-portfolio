@@ -1,13 +1,6 @@
 import Link from "next/link";
 import type { BlogPost } from "../types/blog";
-
-const POST_DATE = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
-});
-
-export function BlogDate({ date }: Readonly<{ date: string }>) {
-  return <time className="xp-meta" dateTime={date}>{POST_DATE.format(new Date(`${date}T00:00:00Z`))}</time>;
-}
+import { BlogDate } from "./BlogDate";
 
 export function BlogList({ posts }: Readonly<{ posts: readonly BlogPost[] }>) {
   if (!posts.length) return <p>No blog posts yet.</p>;

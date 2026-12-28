@@ -5,7 +5,7 @@ import type { KeyboardEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { SITE_NAME } from "@/lib/site";
-import { BlogDate } from "../components/BlogList";
+import { BlogDate } from "../components/BlogDate";
 import { DesktopGlyph } from "../components/DesktopIcon";
 import type { BlogPost } from "../types/blog";
 import { MailToolbar } from "./MailToolbar";

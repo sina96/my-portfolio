@@ -226,6 +226,17 @@ export function parsePublicBlogPost(slug: string, markdown: string) {
   return { post: { slug, title, date, excerpt }, content };
 }
 
+/** Newest first. Posts from the same day sort by slug, so their order never depends on the file system. */
+export function sortBlogPosts(posts: readonly BlogPost[]): BlogPost[] {
+  return [...posts].sort((a, b) => b.date.localeCompare(a.date) || (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
+}
+
+/** The posts published just before and after `slug` in a newest-first list. */
+export function getBlogNeighbours(posts: readonly BlogPost[], slug: string): { older?: BlogPost; newer?: BlogPost } {
+  const index = posts.findIndex((post) => post.slug === slug);
+  return index < 0 ? {} : { older: posts[index + 1], newer: posts[index - 1] };
+}
+
 /** List public posts from the repository's blog directory. */
 export function getAllBlogPosts(): BlogPost[] {
   if (!fs.existsSync(postsDirectory)) return [];
@@ -240,7 +251,7 @@ export function getAllBlogPosts(): BlogPost[] {
     const parsed = parsePublicBlogPost(slug, fs.readFileSync(path.join(postsDirectory, file), "utf8"));
     if (parsed) posts.push(parsed.post);
   }
-  return posts.sort((a, b) => b.date.localeCompare(a.date));
+  return sortBlogPosts(posts);
 }
 
 /** Get one published post by slug from the fixed blog directory. */

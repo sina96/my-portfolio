@@ -3,9 +3,9 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { useReturnPath } from "../hooks/useReturnPath";
 import type { DesktopIconName } from "./DesktopIcon";
 import { DesktopNavigation } from "./DesktopNavigation";
-import { recordXpPath, restoreXpPath } from "./returnPath";
 import { Taskbar } from "./Taskbar";
 
 export type WindowState = "open" | "minimized" | "closed";
@@ -50,13 +50,7 @@ export function XpWindowManager({ children, year }: Readonly<XpWindowManagerProp
   const pathname = usePathname();
   const [visit, setVisit] = useState(0);
 
-  useEffect(() => recordXpPath(pathname), [pathname]);
-
-  useEffect(() => {
-    const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) restoreXpPath(); };
-    window.addEventListener("pageshow", onPageShow);
-    return () => window.removeEventListener("pageshow", onPageShow);
-  }, []);
+  useReturnPath();
 
   useEffect(() => {
     if (pathname !== "/") return;

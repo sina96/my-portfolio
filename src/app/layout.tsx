@@ -16,6 +16,8 @@ import "./(main)/scenery.css";
 import "./(main)/pixelDesk.css";
 import "./(main)/cv/wordpad.css";
 import "./(main)/system.css";
+// Last, so the new frame can undo xp.css's bare element styles.
+import "./(site)/frame.css";
 
 const firaSans = Fira_Sans({ weight: "700", subsets: ["latin"], variable: "--font-fira-sans", display: "swap", preload: false });
 const ptSans = PT_Sans({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-pt-sans", display: "swap", preload: false });

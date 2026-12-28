@@ -130,7 +130,7 @@ tray hint points to Start → Restore all windows; Home also restores all window
 |---|---|
 | `/` | `sina.exe` glass window over the hill; content view: Latest posts, then About me |
 | `/blog` | `inbox.exe`: year folders, scrollable message list, pinned desktop preview, Home / RSS |
-| `/blog/[slug]` | Message window with mail header, article, and ← Inbox · Home |
+| `/blog/[slug]` | Editorial frame, not an XP window: hill strip, navigation, title, date, article, then reply, copy link, newer/older |
 | `/contact` | `klondike.exe` card table and contact shortcuts; availability behind a toggle |
 | `/cv` | WordPad document |
 | `/availability` | Availability calendar window; ← Contact · Home |
@@ -157,9 +157,8 @@ The inbox uses toolbar-only Home and fits above the taskbar when the viewport al
 Click or focus selects; Arrow Up/Down and Home/End move selection; Enter, double-click or Open message
 opens the post. Mobile uses scrollable folder tabs and full-row sender/date, subject and excerpt links
 without a preview. Read marks are local, bounded and only shown after hydration; blocked storage keeps
-the list neutral. The inbox toolbar has Home and icon-only RSS; the message toolbar adds Back to Inbox,
-Copy link (canonical URL) and Reply (mailto). Post subjects are
-the `h1` inside a From/To/Date/Subject block; article typography and Markdown sanitization are unchanged.
+the list neutral. The inbox toolbar has Home and icon-only RSS. Posts open in the editorial frame, with
+Reply (mailto), Copy link (canonical URL) and newer/older posts after the article.
 
 **Contact**: the `klondike.exe` body uses the same green felt in both themes, with a decorative
 Deal · Options · Help menu. The slot groups contain a mix of outlined empties and original cream

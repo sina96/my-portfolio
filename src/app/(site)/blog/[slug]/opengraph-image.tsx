@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { SITE_NAME } from "@/lib/site";
 import { SHARE_IMAGE_SIZE, shareImage } from "@/lib/shareImage";
-import { getAllBlogPosts, getBlogPost } from "../../data/blogPosts";
+import { getAllBlogPosts, getBlogPost } from "@/app/(main)/data/blogPosts";
 
 export const alt = `Blog post by ${SITE_NAME}`;
 export const size = SHARE_IMAGE_SIZE;

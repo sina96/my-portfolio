@@ -7,6 +7,9 @@ contact/availability page, and a password-protected Sveltia CMS.
 **Read before UI work:** [`docs/specs/xp-hills/SPEC.md`](docs/specs/xp-hills/SPEC.md) is the source of
 truth for the design and behaviour. Keep it in sync when you change behaviour.
 
+The site is moving from the XP desktop to a quieter editorial frame, one page at a time. `(main)` holds the
+XP pages, `(site)` the new ones (so far `/blog/[slug]`). Rules for the new frame are under "Editorial frame".
+
 ## Commands
 
 ```bash
@@ -42,6 +45,10 @@ src/
     api/availability/         # route.ts + ics.ts (server-only calendar parsing)
     admin/[[...path]]/route.ts# Sveltia CMS (HTML, config, editor components) behind adminAccessFailure
     anita/                    # private page, Tailwind, must stay visually unchanged
+    (site)/                   # the editorial frame (new pages)
+      layout.tsx, siteNav.ts, frame.css   # hill strip, navigation, footer; `.site-` styles and tokens
+      components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter
+      blog/[slug]/            # article page, ArticleActions, articleHtml, imageSize, share image
     (main)/                   # the XP desktop
       XpShell.tsx, layout.tsx # shell + window manager for all public pages
       page.tsx                # landing: sina.exe over the hill, Latest posts, About me
@@ -49,13 +56,13 @@ src/
       system/                 # page, SystemDialog, SystemTabs, NetworkDiagram, SystemGlyph, SystemMark
       components/             # HillScene, XpWindow(+Manager), Taskbar, TaskPane, DesktopNavigation,
                               # HomeHero, DesktopIcon, XpNavLink, TrayBalloon, PixelDesk (parked), BlogList, AvailabilityWidget, navPlaces, returnPath
-      hooks/                  # useLandingGlide, useLandingVisit, useWallpaperScroll, useReadingTaskbar, useTheme
+      hooks/                  # useLandingGlide, useLandingVisit, useWallpaperScroll, useReadingTaskbar, useTheme, useReturnPath
       utils/                  # hillScene.ts, pixelDesk.ts (pure, seeded generators), sanitizeHtml.ts
       data/                   # blogPosts.ts, cv.ts, availability.ts, system.ts (server-side data)
       *.css                   # site (tokens), hills, scenery, hero, navigation, panels, blog, pixelDesk, system.css
   content/blog/*.md           # posts (CMS writes here)
   content/cv/                 # sina-cv.md (source) + sina-cv-pdf.pdf
-tests/                        # content, cv, hillScene, pixelDesk, blogMail, basicAuth, availabilityCache, system
+tests/                        # content, article, cv, hillScene, pixelDesk, blogMail, basicAuth, availabilityCache, system
 docs/specs/xp-hills/          # SPEC.md (current design) + sketch.html (scene technique reference)
 docs/howto/, docs/changelogs/, docs/archive/   # how-tos, dated change notes, history
 infra/                        # OpenTofu: Cloudflare DNS, email, TLS, Access (state in R2; CI: .github/workflows/infra.yml)
@@ -108,6 +115,13 @@ These cost time during the redesign. Don't regress them.
   PT Sans, IBM Plex Mono) that are **not preloaded**.
 - `<html>` has `data-scroll-behavior="smooth"`. Keep it, or Next warns on route changes.
 
+**Editorial frame (`(site)`)**
+- Never mount `XpWindowManager` there, and never serve one URL from both route groups. Shared modules stay in `(main)`.
+- `frame.css` is imported last in `src/app/layout.tsx`, because it undoes `xp.css`'s bare element styles
+  (buttons, scrollbars). Links and buttons keep a tap area of at least 44x44px; rows may wrap at 320px.
+- `SITE_NAV` lists only pages that exist. `useReturnPath()` runs in both shells, so System's OK returns to the last page.
+- `HillStrip` crops the shared generator at the crest. It pauses off screen, in hidden tabs and under reduced motion.
+
 **Hydration and theme**
 - The inline pre-paint script in `layout.tsx` sets `data-theme` before paint. Don't read localStorage
   in render. Use `useTheme()` in client components and `[data-theme]` selectors in CSS.
@@ -123,6 +137,9 @@ These cost time during the redesign. Don't regress them.
   invalid date or `hidden: true` are excluded everywhere (lists, routes, static params, RSS, sitemap).
 - Rendering goes through `renderBlogMarkdown()`: sanitized HTML, highlight.js, tables wrapped in
   `.blog-table-scroll`, CMS spacer markers. Keep typography scoped to `.blog-post-content` (`blog.css`).
+- `decorateArticleHtml()` adds focusable code and tables, full-size image links and image dimensions **after**
+  sanitizing, on the page only. Don't allow those attributes in author content; RSS keeps the plain HTML.
+- Posts sort by date, then slug, so same-day posts have a stable order for older/newer links.
 - Posts and the `inbox.exe` archive are static (`generateStaticParams`, `dynamicParams = false`).
   `blog/mailState.ts` groups published dates into years and keeps up to 200 read slugs in browser
   storage after hydration. No frontmatter changes. Keep article styles scoped independently of

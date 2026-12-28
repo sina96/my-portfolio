@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getCVContent } from "@/app/(main)/data/cv";
+import { getCVContent } from "@/app/(site)/data/cv";
 import { currentNow, SITE_NAME, siteAlternates } from "@/lib/site";
 import { IconLinks } from "../components/IconLinks";
 import { ABOUT_INTRO, OFF_THE_CLOCK } from "./about";

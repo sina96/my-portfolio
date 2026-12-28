@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
-import { getBuildInfo, INFRA_SETTINGS, SECURITY_CHECKS } from "@/app/(main)/data/system";
-import type { SecurityCheckId } from "@/app/(main)/data/system";
+import { getBuildInfo, INFRA_SETTINGS, SECURITY_CHECKS } from "@/app/(site)/data/system";
+import type { SecurityCheckId } from "@/app/(site)/data/system";
 
 function capture(source: string, pattern: RegExp, key: string, file: string): string {
   const value = source.match(pattern)?.[1];

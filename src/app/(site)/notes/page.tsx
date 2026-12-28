@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BlogDate } from "@/app/(main)/components/BlogDate";
-import { getAllNotes, NOTE_LABELS, notePath } from "@/app/(main)/data/notes";
+import { BlogDate } from "@/app/(site)/components/BlogDate";
+import { getAllNotes, NOTE_LABELS, notePath } from "@/app/(site)/data/notes";
 import { NOTES_FEED, NOTES_LINE, RSS_ALTERNATE, SITE_URL } from "@/lib/site";
 import { CopyLink } from "../components/CopyLink";
 import { FeedLink } from "../components/FeedLink";

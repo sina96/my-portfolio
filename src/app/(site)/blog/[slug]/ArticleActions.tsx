@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { BlogPost } from "@/app/(main)/types/blog";
+import type { BlogPost } from "@/app/(site)/types/blog";
 import { SITE_EMAIL, SITE_URL } from "@/lib/site";
 import { CopyLink } from "../../components/CopyLink";
 

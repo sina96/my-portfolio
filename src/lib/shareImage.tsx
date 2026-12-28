@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { PNG } from "pngjs";
-import { generateHillScene } from "@/app/(main)/utils/hillScene";
+import { generateHillScene } from "@/app/(site)/utils/hillScene";
 
 export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
 let background: string | undefined;

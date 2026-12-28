@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { parse as parseYaml } from "yaml";
 import { noteFeedItem } from "@/app/(site)/notes/noteFeedItem";
-import { isValidSlug, readMarkdownFolder, sortByDate } from "@/app/(main)/data/blogPosts";
-import { NOTE_LABELS, notePath, parseNote } from "@/app/(main)/data/notes";
+import { isValidSlug, readMarkdownFolder, sortByDate } from "@/app/(site)/data/blogPosts";
+import { NOTE_LABELS, notePath, parseNote } from "@/app/(site)/data/notes";
 import { buildRss } from "@/lib/rss";
 
 let warn: ReturnType<typeof vi.spyOn>;

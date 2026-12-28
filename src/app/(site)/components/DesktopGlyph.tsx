@@ -1,4 +1,4 @@
-export type DesktopIconName = keyof typeof PIXEL_ART;
+export type DesktopGlyphName = keyof typeof PIXEL_ART;
 
 const PIXEL_ART = {
   inbox: <>
@@ -70,7 +70,7 @@ const PIXEL_ART = {
 };
 
 /** Draw one of the original 16×16 glyphs at the requested display size. */
-export function DesktopGlyph({ icon, size }: Readonly<{ icon: DesktopIconName; size: number }>) {
+export function DesktopGlyph({ icon, size }: Readonly<{ icon: DesktopGlyphName; size: number }>) {
   return <svg viewBox="0 0 16 16" width={size} height={size} shapeRendering="crispEdges" aria-hidden="true">
     {PIXEL_ART[icon]}
   </svg>;

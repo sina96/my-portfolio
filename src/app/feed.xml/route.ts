@@ -1,6 +1,6 @@
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import { rssResponse } from "@/lib/rss";
-import { getAllBlogPosts, getBlogPost } from "../(main)/data/blogPosts";
+import { getAllBlogPosts, getBlogPost } from "../(site)/data/blogPosts";
 
 export const dynamic = "force-static";
 

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
-import { getAllBlogPosts } from "./(main)/data/blogPosts";
+import { getAllBlogPosts } from "./(site)/data/blogPosts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { BlogDate } from "@/app/(main)/components/BlogDate";
-import { getAllBlogPosts } from "@/app/(main)/data/blogPosts";
-import { getAllNotes, NOTE_LABELS, notePath } from "@/app/(main)/data/notes";
+import { BlogDate } from "@/app/(site)/components/BlogDate";
+import { getAllBlogPosts } from "@/app/(site)/data/blogPosts";
+import { getAllNotes, NOTE_LABELS, notePath } from "@/app/(site)/data/notes";
 import { JsonLd } from "@/lib/jsonLd";
 import { SHARE_IMAGE_SIZE } from "@/lib/shareImage";
 import { CONTACT_URL, NOTES_LINE, SITE_DESCRIPTION, SITE_NAME, SITE_ROLE_LINE, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS, siteAlternates } from "@/lib/site";

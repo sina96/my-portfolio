@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { themeFrameAt } from "@/lib/theme";
-import { generateHillScene, generateSun, getTwilightFrame, getViewportHillGrid } from "@/app/(main)/utils/hillScene";
+import { generateHillScene, generateSun, getTwilightFrame, getViewportHillGrid } from "@/app/(site)/utils/hillScene";
 
 test("the seeded sun has a solid core and a transparent, dithered edge", () => {
   const sun = generateSun();

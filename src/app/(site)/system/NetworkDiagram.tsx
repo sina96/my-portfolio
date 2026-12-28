@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { NETWORK } from "@/app/(main)/data/system";
+import { NETWORK } from "@/app/(site)/data/system";
 import { SystemGlyph } from "./SystemGlyph";
 
 /**

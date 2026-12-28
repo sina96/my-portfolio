@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BlogDate } from "@/app/(main)/components/BlogDate";
-import { getAllBlogPosts, groupBlogYears } from "@/app/(main)/data/blogPosts";
+import { BlogDate } from "@/app/(site)/components/BlogDate";
+import { getAllBlogPosts, groupBlogYears } from "@/app/(site)/data/blogPosts";
 import { siteAlternates } from "@/lib/site";
 import { FeedLink } from "../components/FeedLink";
 

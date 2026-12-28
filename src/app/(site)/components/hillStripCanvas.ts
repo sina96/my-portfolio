@@ -1,5 +1,5 @@
-import { generateHillScene, generateSun, getTwilightFrame } from "@/app/(main)/utils/hillScene";
-import type { Raster } from "@/app/(main)/utils/hillScene";
+import { generateHillScene, generateSun, getTwilightFrame } from "@/app/(site)/utils/hillScene";
+import type { Raster } from "@/app/(site)/utils/hillScene";
 import type { Theme } from "@/lib/theme";
 
 /** CSS pixels per art pixel. */

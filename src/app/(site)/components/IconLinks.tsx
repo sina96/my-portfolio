@@ -1,11 +1,11 @@
-import { DesktopGlyph } from "@/app/(main)/components/DesktopIcon";
-import type { DesktopIconName } from "@/app/(main)/components/DesktopIcon";
+import { DesktopGlyph } from "@/app/(site)/components/DesktopGlyph";
+import type { DesktopGlyphName } from "@/app/(site)/components/DesktopGlyph";
 
 export interface IconLink {
   label: string;
   detail: string;
   href: string;
-  icon: DesktopIconName;
+  icon: DesktopGlyphName;
   /** Lets visitors select the description, such as an email address, instead of clicking through it. */
   selectable?: boolean;
 }

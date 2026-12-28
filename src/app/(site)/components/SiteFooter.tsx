@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getAllBlogPosts } from "@/app/(main)/data/blogPosts";
+import { getAllBlogPosts } from "@/app/(site)/data/blogPosts";
 import { CONTACT_URL, SOCIAL_LINKS } from "@/lib/site";
 
 export function SiteFooter() {

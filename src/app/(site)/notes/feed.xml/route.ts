@@ -1,4 +1,4 @@
-import { getAllNotes } from "@/app/(main)/data/notes";
+import { getAllNotes } from "@/app/(site)/data/notes";
 import { rssResponse } from "@/lib/rss";
 import { NOTES_FEED, NOTES_LINE } from "@/lib/site";
 import { noteFeedItem } from "../noteFeedItem";

@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { getCVContent, parseCV } from "@/app/(main)/data/cv";
+import { getCVContent, parseCV } from "@/app/(site)/data/cv";
 import { ABOUT_INTRO, OFF_THE_CLOCK } from "@/app/(site)/about/about";
 import { GET } from "@/app/cv.md/route";
 import { currentNow } from "@/lib/site";

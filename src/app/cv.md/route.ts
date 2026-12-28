@@ -1,4 +1,4 @@
-import { getCVContent } from "../(main)/data/cv";
+import { getCVContent } from "../(site)/data/cv";
 
 export const dynamic = "force-static";
 

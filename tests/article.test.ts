@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { decorateArticleHtml } from "@/app/(site)/blog/[slug]/articleHtml";
 import { blogImageSize, readImageSize } from "@/app/(site)/blog/[slug]/imageSize";
 import { navCurrent } from "@/app/(site)/siteNav";
-import { getBlogNeighbours, groupBlogYears, renderBlogMarkdown, sortBlogPosts } from "@/app/(main)/data/blogPosts";
+import { getBlogNeighbours, groupBlogYears, renderBlogMarkdown, sortBlogPosts } from "@/app/(site)/data/blogPosts";
 
 const post = (slug: string, date: string) => ({ slug, date, title: slug, excerpt: "Excerpt" });
 

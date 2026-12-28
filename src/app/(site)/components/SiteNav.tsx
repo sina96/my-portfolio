@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTheme } from "@/app/(main)/hooks/useTheme";
+import { useTheme } from "@/app/(site)/hooks/useTheme";
 import { SITE_NAME } from "@/lib/site";
 import { navCurrent, SITE_NAV } from "../siteNav";
 

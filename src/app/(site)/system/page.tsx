@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { DesktopGlyph } from "@/app/(main)/components/DesktopIcon";
-import { AUTOMATION, getBuildInfo, SECURITY_CHECKS, SECURITY_SCANS, SYSTEM } from "@/app/(main)/data/system";
-import type { BuildInfo, IconItem, SecurityCheck } from "@/app/(main)/data/system";
+import { DesktopGlyph } from "@/app/(site)/components/DesktopGlyph";
+import { AUTOMATION, getBuildInfo, SECURITY_CHECKS, SECURITY_SCANS, SYSTEM } from "@/app/(site)/data/system";
+import type { BuildInfo, IconItem, SecurityCheck } from "@/app/(site)/data/system";
 import { SHARE_IMAGE_SIZE } from "@/lib/shareImage";
 import { SITE_NAME, SITE_TAGLINE, siteAlternates } from "@/lib/site";
 import { NetworkDiagram } from "./NetworkDiagram";

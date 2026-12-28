@@ -5,8 +5,8 @@ import {
   isValidFrontmatter,
   isValidSlug,
   normalizeDateString,
-} from "@/app/(main)/data/blogPosts";
-import { sanitizeHtml } from "@/app/(main)/utils/sanitizeHtml";
+} from "@/app/(site)/data/blogPosts";
+import { sanitizeHtml } from "@/app/(site)/utils/sanitizeHtml";
 import { absolutizeUrls, escapeXml, xmlCdata } from "@/lib/xml";
 
 test("normalizes dates and rejects impossible calendar dates", () => {

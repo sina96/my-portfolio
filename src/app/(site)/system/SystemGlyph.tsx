@@ -1,5 +1,5 @@
-import { DesktopGlyph } from "@/app/(main)/components/DesktopIcon";
-import type { DesktopIconName } from "@/app/(main)/components/DesktopIcon";
+import { DesktopGlyph } from "@/app/(site)/components/DesktopGlyph";
+import type { DesktopGlyphName } from "@/app/(site)/components/DesktopGlyph";
 
 const OUTLINE = "#18305b";
 const ROUND = "M5 1h6v1h2v2h1v2h1v4h-1v2h-1v2h-2v1H5v-1H3v-2H2v-2H1V6h1V4h1V2h2z";
@@ -45,7 +45,7 @@ const GLYPHS = {
   </>,
 } as const;
 
-export type SystemGlyphName = keyof typeof GLYPHS | DesktopIconName;
+export type SystemGlyphName = keyof typeof GLYPHS | DesktopGlyphName;
 
 /** Draw a System glyph, falling back to the shared desktop glyphs (github, inbox, blog, …). */
 export function SystemGlyph({ icon, size = 16 }: Readonly<{ icon: SystemGlyphName; size?: number }>) {
@@ -54,5 +54,5 @@ export function SystemGlyph({ icon, size = 16 }: Readonly<{ icon: SystemGlyphNam
       {GLYPHS[icon as keyof typeof GLYPHS]}
     </svg>;
   }
-  return <DesktopGlyph icon={icon as DesktopIconName} size={size} />;
+  return <DesktopGlyph icon={icon as DesktopGlyphName} size={size} />;
 }

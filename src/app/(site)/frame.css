@@ -83,6 +83,11 @@ body:has(.site-frame) { margin: 0; }
 /* The tap area may be taller than the title without moving the text below. */
 .site-title-row a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-block: -8px; }
 .site-title-row svg { width: 20px; height: 20px; }
+.site-tags { display: flex; flex-wrap: wrap; margin-inline: -10px; }
+.site-tags a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding-inline: 10px; }
+.site-archive .site-tags { margin-block: 8px -14px; }
+.site-tags a:not(:hover, [aria-current]) { text-decoration: none; }
+.site-tags [aria-current] { color: var(--ink); }
 .site-archive h2 { margin: 30px 0 0; color: var(--muted); font-size: 22px; font-weight: 400; }
 .site-archive ul { list-style: none; margin: 0; padding: 0; }
 /* The date hangs in the margin column, or sits above the title when there is none. */

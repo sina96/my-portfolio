@@ -5,6 +5,7 @@ import { parse as parseYaml } from "yaml";
 import hljs from "highlight.js/lib/common";
 import { marked } from "marked";
 import type { BlogPost } from "../types/blog";
+import { readTags } from "./blogTags";
 import { sanitizeHtml } from "../utils/sanitizeHtml";
 
 const postsDirectory = path.join(process.cwd(), "src/content/blog");
@@ -223,7 +224,7 @@ export function parsePublicBlogPost(slug: string, markdown: string) {
   const validation = isValidFrontmatter(data, filename);
   if (!validation.valid) return undefined;
   const { title, date, excerpt } = validation;
-  return { post: { slug, title, date, excerpt }, content };
+  return { post: { slug, title, date, excerpt, tags: readTags(data.tags, filename) }, content };
 }
 
 /** Newest first. Entries from the same day sort by slug, so their order never depends on the file system. */

@@ -48,6 +48,7 @@ collections:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Publish Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
       - { label: "Excerpt", name: "excerpt", widget: "text" }
+      - { label: "Tags", name: "tags", widget: "select", multiple: true, required: false, options: [{ label: "AI", value: "ai" }, { label: "Engineering", value: "engineering" }, { label: "Career", value: "career" }, { label: "Life", value: "life" }, { label: "Rants", value: "rants" }] }
       - { label: "Hidden", name: "hidden", widget: "boolean", default: false, required: false }
       - { label: "Body", name: "body", widget: "markdown", editor_components: ["code-block", "image", "table-template"] }
   - name: "notes"

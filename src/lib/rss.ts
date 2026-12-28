@@ -8,6 +8,7 @@ export interface FeedItem {
   description: string;
   html: string;
   date: string;
+  categories?: readonly string[];
 }
 
 interface Feed {
@@ -39,7 +40,7 @@ export function buildRss({ title, path, feedPath, description, items }: Feed): s
       <link>${escapeXml(url)}</link>
       <guid isPermaLink="true">${escapeXml(url)}</guid>
       <description>${feedText(item.description)}</description>
-      <dc:creator>${escapeXml(SITE_NAME)}</dc:creator>
+${(item.categories ?? []).map((name) => `      <category>${escapeXml(name)}</category>\n`).join("")}      <dc:creator>${escapeXml(SITE_NAME)}</dc:creator>
       <content:encoded>${xmlCdata(absolutizeUrls(item.html, url))}</content:encoded>
       <pubDate>${formatRssDate(item.date)}</pubDate>
     </item>`;

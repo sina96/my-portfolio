@@ -2,6 +2,7 @@
 title: your health is the skills.md that you should care about
 date: 2026-08-19
 excerpt: rant about mental health in the age of ai and finding balance
+tags: [ai, life]
 hidden: false
 ---
 

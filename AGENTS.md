@@ -49,16 +49,16 @@ src/
       contact/                # page
       system/                 # page, SystemTabs, NetworkDiagram, SystemGlyph, system.css
       notes/                  # page, feed.xml/route.ts, noteFeedItem.ts
-      blog/page.tsx           # Blog: posts by year
+      blog/page.tsx, BlogArchive.tsx, tags/[tag]/page.tsx   # Blog: posts by year, all or by tag
       blog/[slug]/            # article page, ArticleActions, articleHtml, imageSize, share image
       blog/article.css        # article typography and code colours (`.blog-post-content`), also used by notes
       hooks/, types/          # useTheme; blog and note types
       utils/                  # hillScene.ts (pure, seeded generator), sanitizeHtml.ts
-      data/                   # blogPosts.ts, notes.ts, cv.ts, system.ts (server-side data)
+      data/                   # blogPosts.ts, blogTags.ts, notes.ts, cv.ts, system.ts (server-side data)
   content/blog/*.md           # posts (CMS writes here)
   content/notes/*.md          # notes (CMS writes here)
   content/cv/                 # sina-cv.md (source) + sina-cv-pdf.pdf
-tests/                        # content, notes, article, cv, hillScene, theme, basicAuth, cfAccess, system
+tests/                        # content, blogTags, notes, article, cv, hillScene, theme, basicAuth, cfAccess, system
 docs/specs/editorial/         # SPEC.md (current design)
 docs/howto/, docs/changelogs/, docs/archive/   # how-tos, dated change notes, history
 infra/                        # OpenTofu: Cloudflare DNS, email, TLS, Access (state in R2; CI: .github/workflows/infra.yml)
@@ -107,13 +107,15 @@ These cost time during the redesign. Don't regress them.
 ## Content
 
 **Blog** (`src/content/blog/*.md`, loader `data/blogPosts.ts`)
-- Frontmatter: `title`, `date` (`YYYY-MM-DD`), `excerpt` required, optional `hidden: true`. Posts with an
+- Frontmatter: `title`, `date` (`YYYY-MM-DD`), `excerpt` required, optional `tags` and `hidden: true`. Posts with an
   invalid date or `hidden: true` are excluded everywhere, and so is any `hidden` value that isn't a boolean (lists, routes, static params, RSS, sitemap).
 - Rendering goes through `renderBlogMarkdown()`: sanitized HTML, highlight.js, tables wrapped in
   `.blog-table-scroll`, CMS spacer markers. Keep typography scoped to `.blog-post-content` (`article.css`).
 - `decorateArticleHtml()` adds focusable code and tables, full-size image links and image dimensions **after**
   sanitizing, on the page only. Don't allow those attributes in author content; RSS keeps the plain HTML.
 - Posts sort by date, then slug, so same-day posts have a stable order for older/newer links.
+- Tags come from `BLOG_TAGS` in `data/blogTags.ts` and are repeated in the CMS config (tested). An unknown one is skipped with a warning.
+  `/blog` and `/blog/tags/<tag>` share `BlogArchive`; tags without a public post have no link and no page. On a post they sit after the article.
 - Posts and the `/blog` archive are static (`generateStaticParams`, `dynamicParams = false`) and need no
   JavaScript. `groupBlogYears()` groups published dates into years. RSS stays static.
 - Visitors of the old site may still have `blog-read` and `xp:path:*` in their browser storage. Nothing reads them; leave them alone.

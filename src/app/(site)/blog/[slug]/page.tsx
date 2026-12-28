@@ -4,7 +4,6 @@ import { cache } from "react";
 import { JsonLd } from "@/lib/jsonLd";
 import { SITE_NAME, SITE_URL, siteAlternates } from "@/lib/site";
 import { BlogDate } from "@/app/(site)/components/BlogDate";
-import type { BlogPost } from "@/app/(site)/types/blog";
 import { getAllBlogPosts, getBlogNeighbours, getBlogPost } from "@/app/(site)/data/blogPosts";
 import { ArticleActions } from "./ArticleActions";
 import { decorateArticleHtml } from "./articleHtml";
@@ -42,9 +41,6 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   };
 }
 
-/** Send only what the client component shows. */
-const linkTo = (post?: BlogPost) => post && { slug: post.slug, title: post.title };
-
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const post = getPost(slug);
@@ -65,7 +61,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <p className="site-article-date"><BlogDate date={post.date} className="site-date" /></p>
           <div className="blog-post-content" dangerouslySetInnerHTML={{ __html: decorateArticleHtml(post.content, blogImageSize) }} />
         </article>
-        <ArticleActions key={slug} post={{ slug: post.slug, title: post.title }} older={linkTo(older)} newer={linkTo(newer)} />
+        <ArticleActions key={slug} post={post} older={older} newer={newer} />
       </main>
     </>
   );

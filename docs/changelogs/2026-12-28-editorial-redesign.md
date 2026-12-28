@@ -5,7 +5,7 @@
 - The Windows XP desktop is gone. Every page now has the same quiet layout under a strip of the pixel hills.
 - New homepage: a short introduction, the latest posts and what I’m doing now. The sunset still plays when you switch themes.
 - New [Notes](https://sinabastani.dev/notes) page for short things to read, watch, learn, like or think about, with its own RSS feed.
-- The blog is a plain list by year, and posts open without a window around them.
+- The blog is a plain list by year with tags to filter by, and posts open without a window around them.
 - The [CV](https://sinabastani.dev/cv) page is shorter: latest experience, personal projects, and the full CV as PDF or Markdown. Contact is simpler.
 - The footer has This website, Contact, CV and a copyright line. RSS links are on the Blog and Notes pages.
 - System is now called [This website](https://sinabastani.dev/system). It and the 404 page follow the same layout, and all its addresses still work.

@@ -1,6 +1,7 @@
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import { rssResponse } from "@/lib/rss";
 import { getAllBlogPosts, getBlogPost } from "../(site)/data/blogPosts";
+import { BLOG_TAGS } from "../(site)/data/blogTags";
 
 export const dynamic = "force-static";
 
@@ -9,6 +10,6 @@ export function GET(): Response {
   return rssResponse({
     title: SITE_NAME, path: "", feedPath: "/feed.xml", description: SITE_DESCRIPTION,
     items: getAllBlogPosts().flatMap(({ slug }) => getBlogPost(slug) ?? [])
-      .map(({ slug, title, date, excerpt, content }) => ({ title, date, path: `/blog/${slug}`, description: excerpt, html: content })),
+      .map(({ slug, title, date, excerpt, tags, content }) => ({ title, date, categories: tags.map((tag) => BLOG_TAGS[tag]), path: `/blog/${slug}`, description: excerpt, html: content })),
   });
 }

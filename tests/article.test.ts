@@ -4,7 +4,7 @@ import { blogImageSize, readImageSize } from "@/app/(site)/blog/[slug]/imageSize
 import { navCurrent } from "@/app/(site)/siteNav";
 import { getBlogNeighbours, groupBlogYears, renderBlogMarkdown, sortBlogPosts } from "@/app/(site)/data/blogPosts";
 
-const post = (slug: string, date: string) => ({ slug, date, title: slug, excerpt: "Excerpt" });
+const post = (slug: string, date: string) => ({ slug, date, title: slug, excerpt: "Excerpt", tags: [] });
 
 test("sorts newest first and same-day posts by slug, whatever the file order", () => {
   const posts = [post("b", "2026-05-01"), post("old", "2025-01-01"), post("a", "2026-05-01"), post("new", "2026-06-01")];

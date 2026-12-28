@@ -158,10 +158,9 @@ without JavaScript. An RSS icon sits beside the title. Posts end with Reply (mai
 URL) and newer/older posts.
 
 **Contact**: the editorial frame. The title with pixel Sina beside it, one sentence, and "Where to find me": Email,
-LinkedIn and GitHub in one row with pixel icons (on phones the icon sits above the name, without the description). Pixel Sina has
+LinkedIn and GitHub in one row with pixel icons (on phones the icon sits above the name, and only Email keeps its description). The address stands under Email as small selectable text. Pixel Sina has
 no background, waves on activation and shows a short rotating live-region greeting in a speech bubble, beside
-the sprite or above it below 350px. Reduced motion shows only the greeting. No cards, visible address or
-availability. The pixel desk is parked (component, CSS and tests retained).
+the sprite or above it below 350px. Reduced motion shows only the greeting. No cards or availability. The pixel desk is parked (component, CSS and tests retained).
 
 **About**: the editorial frame. A short introduction, then CV as PDF, Download Markdown and Copy Markdown
 near the top. Experience comes from the CV source, grouped by employer: years (in the margin on wide

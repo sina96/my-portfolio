@@ -125,6 +125,8 @@ body:has(.site-frame) { margin: 0; }
 .site-icon-links li a { font-size: 19px; line-height: 1.3; }
 /* The whole row opens the link, icon and description included. */
 .site-icon-links li a::after { content: ""; position: absolute; inset: 0; }
+/* Above the row's click area. */
+.site-icon-links .site-selectable { position: relative; z-index: 1; width: fit-content; cursor: text; }
 .site-icon-links li span { display: block; color: var(--muted); font-size: 15px; line-height: 1.4; }
 
 .site-contact-title { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 14px; }
@@ -195,10 +197,11 @@ body:has(.site-frame) { margin: 0; }
   .site-contact-title { gap: 10px; margin-bottom: 10px; }
   .site-sina svg { width: 48px; height: 48px; }
   .site-sina-greeting:not(:empty) { top: 4px; }
-  /* Still one row: the icon goes above the name, without the description. */
-  .site-contact .site-icon-links { gap: 12px; }
+  /* Still one row: the icon goes above the name, and only the address keeps its description. */
+  .site-contact .site-icon-links { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px; }
   .site-contact .site-icon-links li { flex-direction: column; align-items: flex-start; gap: 6px; }
-  .site-contact .site-icon-links li span { display: none; }
+  .site-contact .site-icon-links li span:not(.site-selectable) { display: none; }
+  .site-contact .site-icon-links li .site-selectable { font-size: 14px; }
   .site-about > section, .site-pair { margin-top: 40px; }
   .site-pair { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 28px; }
 }

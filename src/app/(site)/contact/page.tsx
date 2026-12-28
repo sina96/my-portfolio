@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT_URL, SITE_CONTACT_LINE, SOCIAL_LINKS, siteAlternates } from "@/lib/site";
+import { CONTACT_URL, SITE_CONTACT_LINE, SITE_EMAIL, SOCIAL_LINKS, siteAlternates } from "@/lib/site";
 import { IconLinks } from "../components/IconLinks";
 import type { IconLink } from "../components/IconLinks";
 import { PixelSina } from "./PixelSina";
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const LINKS: readonly IconLink[] = [
-  { label: "Email", detail: "The quickest way", href: CONTACT_URL, icon: "contact" },
+  { label: "Email", detail: SITE_EMAIL, href: CONTACT_URL, icon: "contact", selectable: true },
   { label: "LinkedIn", detail: "Work and career", href: SOCIAL_LINKS.linkedin, icon: "linkedin" },
   { label: "GitHub", detail: "Code and this site", href: SOCIAL_LINKS.github, icon: "github" },
 ];

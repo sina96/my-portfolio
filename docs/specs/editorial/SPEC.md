@@ -20,16 +20,17 @@ The rule that holds it together: **every page uses the same frame, with pixel il
 
 | Route | Content |
 | --- | --- |
-| `/` | Clickable pixel Sina, name, role, introduction and tagline; "Email me" is the one filled button. Then the newest post and the newest note side by side |
+| `/` | Clickable pixel Sina, name, role, introduction and tagline; "Email me" is the one filled button. Then Latest posts (three) and Now side by side; on phones posts come first |
 | `/blog` | Posts by year, newest first: date in the margin, linked title, excerpt. RSS icon beside the title |
 | `/blog/[slug]` | Title, date, article. Then reply by email, copy link, newer and older posts |
 | `/notes` | Short notes in one stream, newest first. Date as permalink, title, type, text, source link, copy link. Own RSS |
-| `/cv` | Short introduction, CV as PDF or Markdown, latest experience (one client), personal projects (`#projects`) with a picture each, Now, Off the clock |
+| `/cv` | Short introduction, CV as PDF or Markdown, latest experience (one client), personal projects (`#projects`) with a picture each, Off the clock |
 | `/contact` | Title with pixel Sina, one sentence, then Email, LinkedIn and GitHub in a row |
 | `/system` | Technical colophon with four text tabs: Overview, Network, Security, Updates |
 | 404 | "Page not found" with pixel Sina and links to Home and the Blog. The status is a real 404 |
 
-- **Home:** nothing lists more than one post or note. Without notes, Blog takes the full width.
+- **Home:** at most three posts, title and date only. Now shows the `SITE_NOW` entries that have a value and the month they were
+  updated. A section with nothing to show is left out and the other takes the full width; without both, the page ends after the buttons.
 - **Post:** the article reads normally without JavaScript. Long code and tables scroll inside themselves and work by keyboard.
   Printing gives title, date and article in black on white.
 - **Notes:** five types: Read, Watch, Learned, Liked and Thought. `/notes#<filename>` brings that note into view. An empty page

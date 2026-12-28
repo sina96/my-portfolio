@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { currentNow, SITE_NAME, siteAlternates } from "@/lib/site";
+import { SITE_NAME, siteAlternates } from "@/lib/site";
 import { IconLinks } from "../components/IconLinks";
 import { CVActions } from "./CVActions";
 import { CV_INTRO, LATEST_EXPERIENCE, OFF_THE_CLOCK, PROJECTS } from "./cvPage";
@@ -16,8 +16,6 @@ export const metadata: Metadata = {
 };
 
 export default function CVPage() {
-  const now = currentNow();
-
   return (
     <main id="main" className="site-main site-cv" tabIndex={-1}>
       <h1>CV</h1>
@@ -54,18 +52,10 @@ export default function CVPage() {
         </ul>
       </section>
 
-      <div className="site-pair">
-        {now.length > 0 && (
-          <section aria-labelledby="now">
-            <h2 id="now">Now</h2>
-            <dl>{now.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-          </section>
-        )}
-        <section aria-labelledby="off-the-clock">
-          <h2 id="off-the-clock">Off the clock</h2>
-          <IconLinks links={OFF_THE_CLOCK} />
-        </section>
-      </div>
+      <section aria-labelledby="off-the-clock">
+        <h2 id="off-the-clock">Off the clock</h2>
+        <IconLinks links={OFF_THE_CLOCK} />
+      </section>
     </main>
   );
 }

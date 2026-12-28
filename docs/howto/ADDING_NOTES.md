@@ -41,4 +41,4 @@ I can switch worktrees and still see the same `git stash list`.
 
 ## Where notes appear
 
-`/notes`, its feed `/notes/feed.xml`, and the newest one on the homepage. The main feed, `/feed.xml`, has blog posts only.
+`/notes` and its feed `/notes/feed.xml`. The main feed, `/feed.xml`, has blog posts only.

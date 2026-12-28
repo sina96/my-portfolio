@@ -29,7 +29,7 @@ Run all four before calling a task done. Renovate opens dependency PRs on Monday
 src/
   proxy.ts                    # Next 16 "middleware": /admin access check + 308s for legacy /?tab=
   lib/
-    site.ts                   # SITE_URL, social links, CONTACT_URL, SITE_ROLE_LINE, SITE_NOW
+    site.ts                   # SITE_URL, social links, CONTACT_URL, SITE_ROLE_LINE, SITE_NOW (homepage "Now"; change SITE_NOW_UPDATED with it)
     theme.ts                  # theme store (useSyncExternalStore) used by useTheme()
     adminAccess.ts            # /admin gate: Cloudflare Access JWT on ADMIN_HOST, Basic Auth fallback
     cfAccess.ts               # Cloudflare Access JWT verification (Web Crypto, cached team keys)
@@ -44,7 +44,7 @@ src/
     (site)/                   # every public page except /anita
       layout.tsx, siteNav.ts, frame.css   # hill strip, navigation, footer; `.site-` styles and tokens
       components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter, SkipLink, IconLinks, PixelSina (clickable mascot), DesktopGlyph (16x16 icons), BlogDate, CopyLink, FeedLink, HashHistory, useFeedback
-      page.tsx, home.ts       # homepage: introduction, newest post and note (draft copy)
+      page.tsx, home.ts       # homepage: introduction, three newest posts, Now (draft copy)
       cv/                     # page, CVActions, cvPage.ts (draft copy, projects and personal links)
       contact/                # page
       system/                 # page, SystemTabs, NetworkDiagram, SystemGlyph, system.css
@@ -124,8 +124,7 @@ These cost time during the redesign. Don't regress them.
 - Frontmatter: `title`, `date`, `type` (`read`, `watch`, `learned`, `liked` or `thought`), optional `url` (http(s); required for
   `read` and `watch`) and `hidden`. `learned` and `thought` need text, `liked` needs one of the two. A note with a mistake is skipped with a warning and never fails the build.
 - The permalink and the feed ID are `/notes#<filename>`, so never rename a published file. A new title changes nothing.
-- The homepage entry, `/notes` and `/notes/feed.xml` read `getAllNotes()`. `/feed.xml` has blog posts only. With no notes
-  the homepage entry disappears and Blog takes the full width.
+- `/notes` and `/notes/feed.xml` read `getAllNotes()`. `/feed.xml` has blog posts only. Notes are not on the homepage.
 - The types are also listed in the CMS config; `tests/notes.test.ts` fails when they differ. A `preSave` hook in the admin
   route repeats the link and text rules, so the CMS refuses an incomplete note. Guide: `docs/howto/ADDING_NOTES.md`.
 

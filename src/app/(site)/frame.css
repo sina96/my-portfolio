@@ -117,11 +117,10 @@ body:has(.site-frame) { margin: 0; }
 .site-job-years { color: var(--muted); font-size: 15px; font-style: italic; font-variant-numeric: tabular-nums; line-height: 1.8; text-align: end; }
 .site-job p { margin: 2px 0 0; }
 .site-job .site-job-role { color: var(--muted); }
-.site-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 52px; padding-top: 32px; border-top: 1px solid var(--line); }
-.site-pair dl { margin: 0; }
-.site-pair dl > div + div { margin-top: 12px; }
-.site-pair dt { color: var(--muted); font-size: 15px; font-style: italic; line-height: 1.4; }
-.site-pair dd { margin: 0; line-height: 1.4; }
+.site-now { margin: 12px 0 0; }
+.site-now > div + div { margin-top: 12px; }
+.site-now dt { color: var(--muted); font-size: 15px; font-style: italic; line-height: 1.4; }
+.site-now dd { margin: 0; line-height: 1.4; }
 
 .site-icon-links { list-style: none; margin: 0; padding: 0; }
 .site-icon-links li { position: relative; display: flex; align-items: center; gap: 16px; min-height: 44px; }
@@ -150,11 +149,14 @@ body:has(.site-frame) { margin: 0; }
 .site-portrait .site-sina-greeting:not(:empty)::before { display: block; top: auto; bottom: -5px; left: calc(50% - 4px); transform: rotate(-45deg); }
 .site-quip { margin: 0; color: var(--muted); font-style: italic; }
 :is(.site-home .site-actions, .site-text-links) { gap: 4px 24px; margin-top: 18px; }
-/* Blog and Notes side by side; alone, Blog takes the full width. */
+/* Side by side; alone, a section takes the full width. */
 .site-doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 40px; }
-.site-latest { margin-top: 16px; padding-top: 4px; border-top: 1px solid var(--line); }
+.site-latest { list-style: none; margin: 4px 0 0; padding: 0; }
+.site-latest li + li { margin-top: 6px; }
 .site-latest a:not(.site-button) { align-items: flex-start; padding-block: 8px; font-size: 20px; line-height: 1.35; }
-.site-latest p { margin: 0; color: var(--muted); font-size: 15px; font-style: italic; }
+.site-latest .site-date { display: block; }
+.site-latest .site-date, .site-now-updated { margin: 0; color: var(--muted); font-size: 15px; font-style: italic; line-height: 1.4; }
+.site-now-updated { margin-top: 16px; }
 .site-more { margin-top: 4px; }
 .site-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; list-style: none; margin: 14px 0 0; padding: 0; }
 .site-projects img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
@@ -248,8 +250,7 @@ body:has(.site-frame) { margin: 0; }
   .site-contact .site-icon-links li { flex-direction: column; align-items: flex-start; gap: 6px; }
   .site-contact .site-icon-links li span:not(.site-selectable) { display: none; }
   .site-contact .site-icon-links li .site-selectable { font-size: 14px; }
-  .site-cv > section, .site-pair { margin-top: 40px; }
-  .site-pair { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 28px; }
+  .site-cv > section { margin-top: 40px; }
 }
 
 /* No room beside the title: the bubble goes above. */

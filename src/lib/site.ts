@@ -7,8 +7,11 @@ export const SITE_NOW: ReadonlyArray<{ label: string; value: string }> = [
   { label: "building", value: "cooking up with agents in Rex" },
   { label: "reading", value: "Throne of Glass series" },
   { label: "listening to", value: "lots of tech podcasts" },
+  { label: "using", value: "" },
   { label: "based in", value: "Stockholm" },
 ];
+/** Month of the last change to SITE_NOW, as YYYY-MM. */
+export const SITE_NOW_UPDATED = "2026-12";
 /** What Sina is up to now, without the entries that have no value. */
 export function currentNow(entries: typeof SITE_NOW = SITE_NOW) {
   return entries.filter(({ value }) => value.trim());

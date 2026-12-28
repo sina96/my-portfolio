@@ -10,6 +10,6 @@ export function useTheme() {
     theme,
     darkMode: theme === "dark",
     toggleDarkMode: () => setTheme(getThemeTarget() === "dark" ? "light" : "dark",
-      window.location.pathname === "/" && Boolean(document.querySelector(".hill-header-intro [data-theme-ready]"))),
+      window.location.pathname === "/" && Boolean(document.querySelector("[data-theme-ready]"))),
   };
 }

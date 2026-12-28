@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const GREETINGS = ["hi!", "say hi →", "your move", "email me"];
+
 function Sprite({ waving }: Readonly<{ waving: boolean }>) {
   return (
     <svg viewBox="0 0 24 24" shapeRendering="crispEdges" aria-hidden="true" focusable="false">
@@ -21,8 +21,8 @@ function Sprite({ waving }: Readonly<{ waving: boolean }>) {
   );
 }
 
-/** A clickable mascot that waves and says something short. */
-export function PixelSina() {
+/** A clickable mascot that waves and says the next greeting. */
+export function PixelSina({ greetings }: Readonly<{ greetings: readonly string[] }>) {
   const [greeting, setGreeting] = useState("");
   const [play, setPlay] = useState(0);
   const next = useRef(0);
@@ -32,7 +32,7 @@ export function PixelSina() {
 
   function sayHi(): void {
     window.clearTimeout(timer.current);
-    setGreeting(GREETINGS[next.current % GREETINGS.length]);
+    setGreeting(greetings[next.current % greetings.length]);
     next.current++;
     setPlay(next.current);
     timer.current = window.setTimeout(() => setGreeting(""), 2000);

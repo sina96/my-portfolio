@@ -47,3 +47,16 @@ test("before any frame is reported, a reversal starts from the transition's firs
   setTheme("light", true);
   expect(getThemeTransition()).toBeNull(); // from 0 back to 0: nothing to animate
 });
+
+test("finishing mid-transition gives the target theme at once and cancels the timers", () => {
+  stubBrowser("light");
+  vi.spyOn(performance, "now").mockReturnValue(0);
+  setTheme("dark", true);
+  vi.advanceTimersByTime(300);
+  expect(document.documentElement.dataset.theme).toBe("light"); // the page colours change halfway
+
+  finishThemeTransition();
+  expect(getThemeTransition()).toBeNull();
+  expect(document.documentElement.dataset.theme).toBe("dark");
+  expect(vi.getTimerCount()).toBe(0);
+});

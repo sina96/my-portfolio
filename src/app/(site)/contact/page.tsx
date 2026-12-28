@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { CONTACT_URL, SITE_CONTACT_LINE, SITE_EMAIL, SOCIAL_LINKS, siteAlternates } from "@/lib/site";
 import { IconLinks } from "../components/IconLinks";
 import type { IconLink } from "../components/IconLinks";
-import { PixelSina } from "./PixelSina";
+import { PixelSina } from "../components/PixelSina";
 
 export const metadata: Metadata = {
   title: "Contact",
   description: "Get in touch with Sina Bastani.",
   alternates: siteAlternates("/contact"),
 };
+
+const GREETINGS = ["hi!", "say hi →", "your move", "email me"];
 
 const LINKS: readonly IconLink[] = [
   { label: "Email", detail: SITE_EMAIL, href: CONTACT_URL, icon: "contact", selectable: true },
@@ -21,7 +23,7 @@ export default function ContactPage() {
     <main id="main" className="site-main site-contact" tabIndex={-1}>
       <div className="site-contact-title">
         <h1>Let’s link up!</h1>
-        <PixelSina />
+        <PixelSina greetings={GREETINGS} />
       </div>
       <p className="site-intro">{SITE_CONTACT_LINE}</p>
       <section aria-labelledby="find-me">

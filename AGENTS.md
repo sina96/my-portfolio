@@ -8,7 +8,7 @@ contact/availability page, and a password-protected Sveltia CMS.
 truth for the design and behaviour. Keep it in sync when you change behaviour.
 
 The site is moving from the XP desktop to a quieter editorial frame, one page at a time. `(main)` holds the
-XP pages, `(site)` the new ones (so far `/blog`, `/blog/[slug]`, `/about` and `/contact`). Rules for the new frame are under "Editorial frame".
+XP pages, `(site)` the new ones (so far `/`, `/blog`, `/blog/[slug]`, `/about` and `/contact`). Rules for the new frame are under "Editorial frame".
 
 ## Commands
 
@@ -47,14 +47,14 @@ src/
     anita/                    # private page, Tailwind, must stay visually unchanged
     (site)/                   # the editorial frame (new pages)
       layout.tsx, siteNav.ts, frame.css   # hill strip, navigation, footer; `.site-` styles and tokens
-      components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter, SkipLink, IconLinks, useFeedback
+      components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter, SkipLink, IconLinks, PixelSina (clickable mascot), useFeedback
+      page.tsx, home.ts       # homepage: introduction, newest post, projects (draft copy and links)
       about/                  # page, CVActions, about.ts (draft copy and personal links)
-      contact/                # page, PixelSina (clickable mascot)
+      contact/                # page
       blog/page.tsx           # Blog: posts by year
       blog/[slug]/            # article page, ArticleActions, articleHtml, imageSize, share image
     (main)/                   # the XP desktop
       XpShell.tsx, layout.tsx # shell + window manager for all public pages
-      page.tsx                # landing: sina.exe over the hill, Latest posts, About me
       blog/ (unused inbox), contact/ (unused ContactWindows), availability/
       system/                 # page, SystemDialog, SystemTabs, NetworkDiagram, SystemGlyph, SystemMark
       components/             # HillScene, XpWindow(+Manager), Taskbar, TaskPane, DesktopNavigation,
@@ -78,6 +78,7 @@ infra/                        # OpenTofu: Cloudflare DNS, email, TLS, Access (st
 These cost time during the redesign. Don't regress them.
 
 **Layout and navigation**
+- The old landing page (`HomeHero`, glide, scenery, wallpaper scroll) is no longer mounted. Its rules below apply only until it is removed.
 - All XP pages share the Primary taskbar and tray theme toggle. It's always visible on `/`; on
   sub-pages `useReadingTaskbar` auto-hides it while reading, with keyboard bridges around the inert
   bar. Only the desktop landing content view has a Places pane. Keep sub-page in-window nav rows.
@@ -86,8 +87,6 @@ These cost time during the redesign. Don't regress them.
   `useLandingGlide` keeps the desktop hill/content stops; mobile scrolls natively and only snaps
   before the first-window stop (12px from the top) when no touch is active. Reduced motion has no
   parallax, glide or snap.
-- `/` without a hash always opens at the hill view (manual scroll restoration on the landing only).
-  Other pages keep native restoration.
 - Home on `/` restores all windows first, then glides (desktop) or
   scrolls to the top (mobile, reduced motion). Logic lives in the window manager, not in the nav components.
 
@@ -125,6 +124,8 @@ These cost time during the redesign. Don't regress them.
 - Don't use plain `<a href="#section">` links. The browser adds a history entry that Next.js ignores, so Back then
   changes the address but not the page. Use `next/link`, or move focus like `SkipLink`.
 - `SITE_NAV` lists only pages that exist. `useReturnPath()` runs in both shells, so System's OK returns to the last page.
+- `/` is taller at the top (`:has(.site-home)`) and the only page where a theme change plays the ten-frame sunset. `HillStrip` sets
+  `data-theme-ready` when it can, and finishes a running one before another page is painted.
 - `HillStrip` crops the shared generator at the crest. It pauses off screen, in hidden tabs and under reduced motion.
 
 **Hydration and theme**

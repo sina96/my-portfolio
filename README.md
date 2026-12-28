@@ -33,14 +33,14 @@ Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` to access the `/admin` CMS password ga
 
 ## Routes
 
-- `/` — portfolio and latest posts; the hills shrink as you scroll on desktop.
+- `/` — introduction, newest post and projects; the pixel hills play a sunset when you switch themes.
 - `/blog`, `/blog/[slug]`, `/feed.xml` — archive, articles, and RSS.
 - `/about`, `/cv.pdf`, `/cv.md` — about page and the CV as PDF or Markdown. `/cv` redirects to `/about`.
 - `/contact` — contact links and a waving pixel Sina; `/availability` — calendar availability.
 - `/system` — System Properties: stack, request paths, security grades and deploy automation (snapshot at build time).
 - `/admin` — protected Sveltia CMS.
 
-Old `/?tab=home|blogs|contact` URLs redirect to their equivalent pages. On the landing page, use the Start menu on the hill and the Explorer task pane below it to navigate and switch themes. On mobile, the Places button opens the task pane as a drawer. Other pages use links inside their windows.
+Old `/?tab=home|blogs|contact` URLs redirect to their equivalent pages.
 
 ## Checks
 

@@ -15,7 +15,7 @@ export function SiteNav() {
 
   return (
     <nav className="site-nav" aria-label="Main">
-      <Link href="/" className="site-name">{SITE_NAME}</Link>
+      <Link href="/" className="site-name" aria-current={navCurrent(pathname, "/")}>{SITE_NAME}</Link>
       <ul>
         {SITE_NAV.map(({ href, label }) => (
           <li key={href}><Link href={href} aria-current={navCurrent(pathname, href)}>{label}</Link></li>

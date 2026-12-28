@@ -24,7 +24,6 @@ const ibmPlexMono = IBM_Plex_Mono({ weight: ["400", "700"], subsets: ["latin"], 
 
 const themeInitializerScript = `
 (function () {
-  if (window.location.pathname === "/") window.history.scrollRestoration = "manual";
   var savedTheme = null;
   try {
     savedTheme = window.localStorage.getItem("theme");

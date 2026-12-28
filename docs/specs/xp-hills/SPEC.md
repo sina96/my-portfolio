@@ -82,7 +82,7 @@ keep native scroll restoration.
 
 ## 3. Navigation
 
-**XP pages** (landing, System, Availability and 404):
+**XP pages** (System, Availability and 404):
 - **Primary taskbar** is pinned at the bottom on desktop and mobile. Start lists Home, Blog, About,
   Contact, System, RSS, LinkedIn, GitHub, Restore all windows (when needed), and ©. The tray has the theme
   toggle and clock; the taskbar and the content padding account for the safe area.
@@ -128,7 +128,7 @@ tray hint points to Start → Restore all windows; Home also restores all window
 
 | Route | Content |
 |---|---|
-| `/` | `sina.exe` glass window over the hill; content view: Latest posts, then About me |
+| `/` | Editorial frame: pixel Sina, introduction, newest post, Projects |
 | `/blog` | Editorial frame, not an XP window: Blog, all posts by year, RSS |
 | `/blog/[slug]` | Editorial frame, not an XP window: hill strip, navigation, title, date, article, then reply, copy link, newer/older |
 | `/contact` | Editorial frame: title with pixel Sina, one sentence, Email, LinkedIn and GitHub |
@@ -156,6 +156,13 @@ Each row has the date (in the margin on wide screens, above the title below 900p
 and the excerpt. The page itself scrolls; there are no folders, preview or read marks, and it works
 without JavaScript. An RSS icon sits beside the title. Posts end with Reply (mailto), Copy link (canonical
 URL) and newer/older posts.
+
+**Home**: the editorial frame with a taller strip (144px, 96px on phones). Pixel Sina in the left margin, the name, role,
+introduction, tagline, and Email me, About me, Projects. Then the newest post and two personal projects
+(`#projects`). Pixel Sina's bubble opens above the head, in the gap below the navigation, with its own lines. A theme
+change plays the ten-frame dusk or dawn in the strip; page colours change once, halfway. Leaving the page finishes it
+at once. The full-screen landing described in this document (hero, glide, scenery, windows) is no longer mounted
+and is kept only until its code is removed. The browser's normal scroll restoration applies.
 
 **Contact**: the editorial frame. The title with pixel Sina beside it, one sentence, and "Where to find me": Email,
 LinkedIn and GitHub in one row with pixel icons (on phones the icon sits above the name, and only Email keeps its description). The address stands under Email as small selectable text. Pixel Sina has

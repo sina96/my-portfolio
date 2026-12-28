@@ -1,4 +1,4 @@
-import { generateHillScene, generateSun } from "@/app/(main)/utils/hillScene";
+import { generateHillScene, generateSun, getTwilightFrame } from "@/app/(main)/utils/hillScene";
 import type { Raster } from "@/app/(main)/utils/hillScene";
 import type { Theme } from "@/lib/theme";
 
@@ -10,7 +10,8 @@ const SEED = 1987;
 const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
 /** Size of the generated sun and moon, in art pixels. */
 const BODY = 25;
-const CLOUDS = 2;
+/** Strips with at least this many rows have room for the sun and moon above the crest. */
+const TALL = 42;
 
 type Scene = ReturnType<typeof generateHillScene>;
 interface StripCloud { image: HTMLCanvasElement; x: number; y: number; speed: number }
@@ -78,8 +79,9 @@ export function buildStrip(width: number, height: number, theme: Theme): Strip {
   });
 
   // Only the smallest generated clouds fit. Repeat them if needed, so the sky is never empty by day.
-  const small = scene.clouds.filter(({ raster }) => raster.height > 0 && raster.height < height * .45);
-  const clouds = small.length ? Array.from({ length: CLOUDS }, (_, index) => small[index % small.length].raster) : [];
+  const small = scene.clouds.filter(({ raster }) => raster.height > 0 && raster.height < height * (height >= TALL ? .36 : .45));
+  const count = height >= TALL && width >= 160 ? 4 : 2;
+  const clouds = small.length ? Array.from({ length: count }, (_, index) => small[index % small.length].raster) : [];
   const cloudSky = Math.max(1, height * .375);
   return {
     width, height, top, land, fade,
@@ -88,13 +90,13 @@ export function buildStrip(width: number, height: number, theme: Theme): Strip {
     body: {
       image: toCanvas(scene.moon ?? generateSun()),
       x: bodyX,
-      // There is no room above the crest on a strip this shallow, so the sun or moon sits behind it.
-      y: Math.round((crest[Math.min(width - 1, bodyX + 12)] ?? 0) - top - 14),
+      // Without room above the crest, the sun or moon sits behind it.
+      y: height >= TALL ? 2 : Math.round((crest[Math.min(width - 1, bodyX + 12)] ?? 0) - top - 14),
     },
     clouds: clouds.map((raster, index) => ({
       image: toCanvas(raster),
-      x: (index + .3) * width * .8 / CLOUDS - raster.width / 2,
-      y: Math.round(1 + index * .4 * Math.max(1, cloudSky - raster.height)),
+      x: (index + .3) * width * .8 / count - raster.width / 2,
+      y: Math.round(1 + index * .4 % 1 * Math.max(1, cloudSky - raster.height)),
       speed: .25 + index * .12,
     })),
     stars: scene.stars,
@@ -102,29 +104,59 @@ export function buildStrip(width: number, height: number, theme: Theme): Strip {
   };
 }
 
-/** Paint one frame. `tick` counts animation steps and moves clouds, stars and glints. */
-export function drawStrip(context: CanvasRenderingContext2D, strip: Strip, tick: number): void {
+/**
+ * Paint one frame. `tick` counts animation steps and moves clouds, stars and glints. With `dusk`, `strip` is
+ * the day and the frame is one of the ten between day (0) and night (9).
+ */
+export function drawStrip(context: CanvasRenderingContext2D, strip: Strip, tick: number, dusk?: { night: Strip; step: number }): void {
   const { width, height, top } = strip;
+  const night = dusk?.night;
+  const frame = dusk && getTwilightFrame(dusk.step);
+  const faded = (alpha: number, paint: () => void) => {
+    if (alpha <= 0) return;
+    context.globalAlpha = alpha;
+    paint();
+    context.globalAlpha = 1;
+  };
+  const nightAlpha = frame?.night ?? 0;
+
   context.clearRect(0, 0, width, height);
   context.drawImage(strip.sky, 0, 0);
-  for (const { x, y, fill, shape, duration } of strip.stars) {
+  if (night && frame) {
+    faded(nightAlpha, () => context.drawImage(night.sky, 0, 0));
+    faded(frame.tintOpacity, () => { context.fillStyle = frame.tint; context.fillRect(0, 0, width, height); });
+  }
+
+  const stars = night && frame ? night.stars.slice(0, Math.round(night.stars.length * frame.stars)) : strip.stars;
+  for (const { x, y, fill, shape, duration } of stars) {
     const column = x / UNIT, row = y / UNIT - top;
     if (row < 0 || row >= height || (duration && (tick + column) % 11 === 0)) continue;
     context.fillStyle = fill;
     context.fillRect(column, row, shape === "double" ? 2 : 1, 1);
-    if (shape === "plus") {
-      context.globalAlpha = .43;
+    if (shape === "plus") faded(.43, () => {
       context.fillRect(column - 1, row, 3, 1);
       context.fillRect(column, row - 1, 1, 3);
-      context.globalAlpha = 1;
+    });
+  }
+
+  // The sun and moon travel along the same arc; at the end of it they are below the hills.
+  const body = ({ body: { image, x, y } }: Strip, descent: number) => {
+    if (descent < 1) context.drawImage(image, x + Math.round(width * .055 * descent), y + Math.round(height * .95 * descent ** 1.7));
+  };
+  body(strip, frame?.sun ?? 0);
+  if (night && frame) body(night, frame.moon);
+
+  const clouds = (layer: Strip) => {
+    for (const { image, x, y, speed } of layer.clouds) {
+      context.drawImage(image, Math.round((x + image.width + tick * speed) % (width + image.width)) - image.width, y);
     }
-  }
-  context.drawImage(strip.body.image, strip.body.x, strip.body.y);
-  for (const { image, x, y, speed } of strip.clouds) {
-    context.drawImage(image, Math.round((x + image.width + tick * speed) % (width + image.width)) - image.width, y);
-  }
+  };
+  faded(1 - nightAlpha, () => clouds(strip));
+  if (night) faded(nightAlpha, () => clouds(night));
+
   context.drawImage(strip.land, 0, -top);
-  strip.glints.forEach(({ x, y, fill }, index) => {
+  if (night) faded(nightAlpha, () => context.drawImage(night.land, 0, -top));
+  (night && nightAlpha > .5 ? night : strip).glints.forEach(({ x, y, fill }, index) => {
     if ((tick + index * 5) % 24 > 2) return;
     context.fillStyle = fill;
     context.fillRect(x / UNIT, y / UNIT - top, 1, 1);

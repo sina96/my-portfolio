@@ -9,7 +9,7 @@ import { NetworkDiagram } from "./NetworkDiagram";
 import { SystemGlyph } from "./SystemGlyph";
 import { SystemTabs } from "./SystemTabs";
 
-const title = "System";
+const title = "This website";
 const description = "How sinabastani.dev is built and run: Cloudflare, Zero Trust, OpenTofu and automated deploys.";
 
 export const metadata: Metadata = {
@@ -121,7 +121,7 @@ export default function SystemPage() {
   return (
     <main id="main" className="site-main site-system" tabIndex={-1}>
       <div className="site-mascot-title">
-        <h1>System</h1>
+        <h1>{title}</h1>
         <DesktopGlyph icon="desktop" size={48} />
       </div>
       <p className="site-intro">{INTRO}</p>

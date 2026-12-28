@@ -95,7 +95,7 @@ These cost time during the redesign. Don't regress them.
   `data-theme-ready` when it can, and finishes a running one before another page is painted.
 - During a sunset `data-theme` changes halfway, but `data-theme-target` has the chosen theme from the start. Labels
   that describe the choice, like the toggle, follow the target.
-- System's tab ids are its public hash links (`general` is labelled Overview). Each tab replaces the history entry, so Back leaves the page.
+- `/system` is called "This website" on the site. Its tab ids are its public hash links (`general` is labelled Overview). Each tab replaces the history entry, so Back leaves the page.
 - `(site)/layout.tsx` imports `PixelSina` without using it, so the frame and the 404 share one bundle. Remove it and most pages load 10 kB twice.
 - `HillStrip` crops the shared generator at the crest. It pauses off screen, in hidden tabs and under reduced motion.
 

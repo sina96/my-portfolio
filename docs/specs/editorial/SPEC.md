@@ -12,7 +12,7 @@ The rule that holds it together: **every page uses the same frame, with pixel il
 - **Navigation:** Sina Bastani (`/`), Blog, Notes, CV, Contact and the theme toggle. The current page is
   underlined and has `aria-current="page"`.
 - **On phones:** name and an icon-only toggle on the first row, the links on the second. No menu button.
-- **Footer:** post count and first year, CV (the PDF), Email, System, RSS, GitHub.
+- **Footer:** This website (`/system`), Contact, CV and the copyright line. RSS sits beside the Blog and Notes titles and under each post.
 - Links and buttons outside running text have a tap area of at least 44×44px. At 320px rows may wrap, but never clip or make the
   page scroll sideways.
 
@@ -26,7 +26,7 @@ The rule that holds it together: **every page uses the same frame, with pixel il
 | `/notes` | Short notes in one stream, newest first. Date as permalink, title, type, text, source link, copy link. Own RSS |
 | `/cv` | Short introduction, CV as PDF or Markdown, latest experience (one client), personal projects (`#projects`) with a picture each, Off the clock |
 | `/contact` | Title with pixel Sina, one sentence, then Email, LinkedIn and GitHub in a row |
-| `/system` | Technical colophon with four text tabs: Overview, Network, Security, Updates |
+| `/system` | "This website" (called System in this spec and the code). Technical colophon with four text tabs: Overview, Network, Security, Updates |
 | 404 | "Page not found" with pixel Sina and links to Home and the Blog. The status is a real 404 |
 
 - **Home:** at most three posts, title and date only. Now shows the `SITE_NOW` entries that have a value and the month they were

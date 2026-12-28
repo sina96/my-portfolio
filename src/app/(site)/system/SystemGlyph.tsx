@@ -1,5 +1,5 @@
-import { DesktopGlyph } from "../components/DesktopIcon";
-import type { DesktopIconName } from "../components/DesktopIcon";
+import { DesktopGlyph } from "@/app/(main)/components/DesktopIcon";
+import type { DesktopIconName } from "@/app/(main)/components/DesktopIcon";
 
 const OUTLINE = "#18305b";
 const ROUND = "M5 1h6v1h2v2h1v2h1v4h-1v2h-1v2h-2v1H5v-1H3v-2H2v-2H1V6h1V4h1V2h2z";

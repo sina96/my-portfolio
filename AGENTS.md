@@ -8,7 +8,7 @@ contact/availability page, and a password-protected Sveltia CMS.
 truth for the design and behaviour. Keep it in sync when you change behaviour.
 
 The site is moving from the XP desktop to a quieter editorial frame, one page at a time. `(main)` holds the
-XP pages, `(site)` the new ones (so far `/`, `/blog`, `/blog/[slug]`, `/about` and `/contact`). Rules for the new frame are under "Editorial frame".
+XP pages, `(site)` the new ones (so far `/`, `/blog`, `/blog/[slug]`, `/about`, `/contact` and `/system`, plus the 404). Rules for the new frame are under "Editorial frame".
 
 ## Commands
 
@@ -40,7 +40,7 @@ src/
     jsonLd.tsx, shareImage.tsx, xml.ts
   app/
     layout.tsx                # root: fonts, pre-paint theme script, ALL (main) CSS imports
-    not-found.tsx             # XP error window (inside XpShell)
+    not-found.tsx             # editorial 404 with pixel Sina
     sitemap.ts, robots.ts, opengraph-image.tsx, feed.xml/route.ts, cv.pdf/route.ts, cv.md/route.ts
     api/availability/         # route.ts + ics.ts (server-only calendar parsing)
     admin/[[...path]]/route.ts# Sveltia CMS (HTML, config, editor components) behind adminAccessFailure
@@ -51,18 +51,18 @@ src/
       page.tsx, home.ts       # homepage: introduction, newest post, projects (draft copy and links)
       about/                  # page, CVActions, about.ts (draft copy and personal links)
       contact/                # page
+      system/                 # page, SystemTabs, NetworkDiagram, SystemGlyph, system.css
       blog/page.tsx           # Blog: posts by year
       blog/[slug]/            # article page, ArticleActions, articleHtml, imageSize, share image
     (main)/                   # the XP desktop
       XpShell.tsx, layout.tsx # shell + window manager for all public pages
       blog/ (unused inbox), contact/ (unused ContactWindows), availability/
-      system/                 # page, SystemDialog, SystemTabs, NetworkDiagram, SystemGlyph, SystemMark
       components/             # HillScene, XpWindow(+Manager), Taskbar, TaskPane, DesktopNavigation,
                               # HomeHero, DesktopIcon, XpNavLink, TrayBalloon, PixelDesk (parked), BlogList, AvailabilityWidget, navPlaces, returnPath
       hooks/                  # useLandingGlide, useLandingVisit, useWallpaperScroll, useReadingTaskbar, useTheme, useReturnPath
       utils/                  # hillScene.ts, pixelDesk.ts (pure, seeded generators), sanitizeHtml.ts
       data/                   # blogPosts.ts, cv.ts, availability.ts, system.ts (server-side data)
-      *.css                   # site (tokens), hills, scenery, hero, navigation, panels, blog, pixelDesk, system.css
+      *.css                   # site (tokens), hills, scenery, hero, navigation, panels, blog, pixelDesk
   content/blog/*.md           # posts (CMS writes here)
   content/cv/                 # sina-cv.md (source) + sina-cv-pdf.pdf
 tests/                        # content, article, cv, hillScene, pixelDesk, blogMail, basicAuth, availabilityCache, system
@@ -123,9 +123,14 @@ These cost time during the redesign. Don't regress them.
   (buttons, scrollbars). Links and buttons keep a tap area of at least 44x44px; rows may wrap at 320px.
 - Don't use plain `<a href="#section">` links. The browser adds a history entry that Next.js ignores, so Back then
   changes the address but not the page. Use `next/link`, or move focus like `SkipLink`.
-- `SITE_NAV` lists only pages that exist. `useReturnPath()` runs in both shells, so System's OK returns to the last page.
+- `SITE_NAV` lists only pages that exist. `useReturnPath()` and `returnPath.ts` have no reader any more and wait for removal.
 - `/` is taller at the top (`:has(.site-home)`) and the only page where a theme change plays the ten-frame sunset. `HillStrip` sets
   `data-theme-ready` when it can, and finishes a running one before another page is painted.
+- During a sunset `data-theme` changes halfway, but `data-theme-target` has the chosen theme from the start. Labels
+  that describe the choice, like the toggle, follow the target.
+- No XP windows in the frame, also not as decoration. `xp.css` paints `[role="tabpanel"]` and `menu[role="tablist"]` as window
+  parts, so System's tabs are a `div` and `system.css` resets the panels.
+- System's tab ids are its public hash links (`general` is labelled Overview). Each tab replaces the history entry, so Back leaves the page.
 - `HillStrip` crops the shared generator at the crest. It pauses off screen, in hidden tabs and under reduced motion.
 
 **Hydration and theme**

@@ -1,39 +1,37 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 
 export type SystemTabId = "general" | "network" | "security" | "updates";
 
 interface SystemTabsProps {
-  tabs: ReadonlyArray<{ id: SystemTabId; label: string; shortLabel?: string; content: ReactNode }>;
+  tabs: ReadonlyArray<{ id: SystemTabId; label: string; content: ReactNode }>;
 }
 
 /** Switch between server-rendered panels using the keyboard, pointer, or URL hash. */
 export function SystemTabs({ tabs }: Readonly<SystemTabsProps>) {
   const [selected, setSelected] = useState<SystemTabId>("general");
-  const strip = useRef<HTMLMenuElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   useEffect(() => {
     function readHash() {
       const hash = window.location.hash.slice(1);
       setSelected(tabs.find(({ id }) => id === hash)?.id ?? "general");
     }
+    function onHashChange() {
+      readHash();
+      // The browser adds this history entry itself, and Next.js ignores entries without its own state:
+      // coming back to it later would change the address but not the page.
+      if (!window.history.state) router.replace(`${window.location.pathname}${window.location.hash}`, { scroll: false });
+    }
 
     readHash();
-    window.addEventListener("hashchange", readHash);
-    return () => window.removeEventListener("hashchange", readHash);
-  }, [tabs]);
-
-  useEffect(() => {
-    const menu = strip.current;
-    if (!menu || menu.scrollWidth <= menu.clientWidth) return;
-    menu.querySelector('[aria-selected="true"]')?.scrollIntoView({
-      block: "nearest",
-      inline: "nearest",
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "auto",
-    });
-  }, [selected]);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, [tabs, router]);
 
   function select(id: SystemTabId) {
     if (id === selected) return;
@@ -64,24 +62,21 @@ export function SystemTabs({ tabs }: Readonly<SystemTabsProps>) {
 
   return (
     <>
-      <menu className="system-tablist" role="tablist" aria-label="System Properties" ref={strip}>
-        {tabs.map(({ id, label, shortLabel }, index) => (
+      <div className="site-tabs" role="tablist" aria-label="System" ref={strip}>
+        {tabs.map(({ id, label }, index) => (
           <button key={id} type="button" role="tab" id={`system-tab-${id}`}
             aria-controls={`system-panel-${id}`} aria-selected={selected === id}
             tabIndex={selected === id ? 0 : -1} onClick={() => select(id)}
             onKeyDown={(event) => onTabKeyDown(event, index)}>
-            {shortLabel ? <>
-              <span className="system-tab-label">{label}</span>
-              <span className="system-tab-short">{shortLabel}</span>
-            </> : label}
+            {label}
           </button>
         ))}
-      </menu>
+      </div>
       {tabs.map(({ id, content }) => (
-        <article key={id} className="system-panel" role="tabpanel" id={`system-panel-${id}`}
+        <div key={id} role="tabpanel" id={`system-panel-${id}`}
           aria-labelledby={`system-tab-${id}`} tabIndex={0} hidden={selected !== id}>
           {content}
-        </article>
+        </div>
       ))}
     </>
   );

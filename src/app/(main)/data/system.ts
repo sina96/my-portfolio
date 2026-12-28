@@ -1,4 +1,4 @@
-import type { SystemGlyphName } from "../system/SystemGlyph";
+import type { SystemGlyphName } from "@/app/(site)/system/SystemGlyph";
 
 export interface BuildInfo {
   sha: string | null;
@@ -11,8 +11,6 @@ export interface BuildInfo {
 
 export interface SecurityScan {
   scanner: string;
-  /** Tile label; `scanner` is the full name for links and screen readers. */
-  short: string;
   result: string;
   scannedOn: string;
   url: string;
@@ -24,12 +22,14 @@ export type SecurityCheckId =
 export interface SecurityCheck {
   id: SecurityCheckId;
   label: string;
+  detail: string;
   done: boolean;
 }
 
 export interface IconItem {
   icon: SystemGlyphName;
   label: string;
+  detail: string;
 }
 
 interface InfraSetting {
@@ -42,16 +42,13 @@ type InfraSettingKey = "minTls" | "sslMode" | "alwaysHttps" | "tls13" | "dnssec"
 const REPOSITORY = "https://github.com/sina96/my-portfolio";
 
 export const SYSTEM = {
-  name: "sinabastani.dev",
-  owner: "Sina Bastani",
-  location: "Stockholm",
   stack: [
-    { icon: "globe", label: "Next.js 16 on Vercel" },
-    { icon: "cloud", label: "Cloudflare DNS + DNSSEC" },
-    { icon: "inbox", label: "Email routing" },
-    { icon: "shield", label: "Zero Trust for the CMS" },
-    { icon: "blog", label: "Sveltia CMS" },
-    { icon: "gear", label: "OpenTofu + GitHub Actions" },
+    { icon: "globe", label: "Website", detail: "Next.js 16, on Vercel" },
+    { icon: "cloud", label: "Domain", detail: "Cloudflare DNS, with DNSSEC" },
+    { icon: "inbox", label: "Email", detail: "Cloudflare Email Routing" },
+    { icon: "blog", label: "Writing", detail: "Sveltia CMS, saved as Markdown in the repository" },
+    { icon: "shield", label: "Admin access", detail: "Cloudflare Zero Trust" },
+    { icon: "gear", label: "Infrastructure", detail: "OpenTofu and GitHub Actions" },
   ] satisfies readonly IconItem[],
   links: {
     infrastructure: `${REPOSITORY}/tree/main/infra`,
@@ -66,7 +63,7 @@ export type Provider = "you" | "cloudflare" | "vercel" | "github" | "app";
 export interface FlowStep {
   icon: SystemGlyphName;
   label: string;
-  /** Who runs this step; also picks the tile colour. */
+  /** Who runs this step. */
   provider: Provider;
   by: string;
 }
@@ -95,10 +92,10 @@ export const NETWORK: Readonly<Record<"visitor" | "admin", { label: string; step
 };
 
 export const SECURITY_SCANS: readonly SecurityScan[] = [
-  { scanner: "SSL Labs", short: "SSL Labs", result: "A+", scannedOn: "2026-11-25", url: "https://www.ssllabs.com/ssltest/analyze.html?d=sinabastani.dev" },
-  { scanner: "Mozilla Observatory", short: "Observatory", result: "B+", scannedOn: "2026-11-25", url: "https://developer.mozilla.org/en-US/observatory/analyze?host=sinabastani.dev" },
-  { scanner: "internet.nl (website)", short: "internet.nl web", result: "86%", scannedOn: "2026-11-25", url: "https://internet.nl/site/sinabastani.dev/" },
-  { scanner: "internet.nl (email)", short: "internet.nl mail", result: "93%", scannedOn: "2026-11-25", url: "https://internet.nl/mail/sinabastani.dev/" },
+  { scanner: "SSL Labs", result: "A+", scannedOn: "2026-11-25", url: "https://www.ssllabs.com/ssltest/analyze.html?d=sinabastani.dev" },
+  { scanner: "Mozilla Observatory", result: "B+", scannedOn: "2026-11-25", url: "https://developer.mozilla.org/en-US/observatory/analyze?host=sinabastani.dev" },
+  { scanner: "internet.nl (website)", result: "86%", scannedOn: "2026-11-25", url: "https://internet.nl/site/sinabastani.dev/" },
+  { scanner: "internet.nl (email)", result: "93%", scannedOn: "2026-11-25", url: "https://internet.nl/mail/sinabastani.dev/" },
 ];
 
 export const INFRA_SETTINGS: Readonly<Record<InfraSettingKey, InfraSetting>> = {
@@ -113,25 +110,25 @@ export const INFRA_SETTINGS: Readonly<Record<InfraSettingKey, InfraSetting>> = {
 
 const setting = (key: InfraSettingKey) => INFRA_SETTINGS[key].value;
 
-/** Short checklist rows; values come from INFRA_SETTINGS so the sync test covers them. */
+/** What is set up and what is still missing. Values come from INFRA_SETTINGS so the sync test covers them. */
 export const SECURITY_CHECKS: readonly SecurityCheck[] = [
-  { id: "hsts", label: "HSTS preload", done: true },
-  { id: "tls", label: `TLS ${setting("minTls")}+ only`, done: Number(setting("minTls")) >= 1.2 },
-  { id: "origin", label: `${setting("sslMode")} to origin`, done: setting("sslMode") === "Full (strict)" },
-  { id: "dnssec", label: "DNSSEC", done: setting("dnssec") === "On" },
-  { id: "caa", label: "CAA records", done: true },
-  { id: "mailAuth", label: `SPF ${setting("spfAll")}, DKIM, DMARC`, done: true },
-  { id: "dmarcReject", label: "DMARC reject", done: setting("dmarcPolicy") === "reject" },
-  { id: "mtaSts", label: "MTA-STS", done: false },
-  { id: "securityTxt", label: "security.txt", done: true },
-  { id: "access", label: "CMS behind Zero Trust", done: true },
+  { id: "hsts", label: "HSTS preload", detail: "Tells browsers to use HTTPS and nothing else.", done: true },
+  { id: "tls", label: `TLS ${setting("minTls")}+ only`, detail: "Older versions are refused on the addresses that go through Cloudflare.", done: Number(setting("minTls")) >= 1.2 },
+  { id: "origin", label: `${setting("sslMode")} to origin`, detail: "Cloudflare checks the server’s certificate before passing a request on.", done: setting("sslMode") === "Full (strict)" },
+  { id: "dnssec", label: "DNSSEC", detail: "DNS answers are signed, so they can’t be forged.", done: setting("dnssec") === "On" },
+  { id: "caa", label: "CAA records", detail: "Only the listed authorities may issue certificates for the domain.", done: true },
+  { id: "mailAuth", label: `SPF ${setting("spfAll")}, DKIM, DMARC`, detail: "Let mail servers check that a message really comes from this domain.", done: true },
+  { id: "dmarcReject", label: "DMARC reject", detail: `The policy for mail that fails the check is “${setting("dmarcPolicy")}” for now.`, done: setting("dmarcPolicy") === "reject" },
+  { id: "mtaSts", label: "MTA-STS", detail: "Would require encryption for incoming mail.", done: false },
+  { id: "securityTxt", label: "security.txt", detail: "Says where to report a security problem.", done: true },
+  { id: "access", label: "CMS behind Zero Trust", detail: "The editor can only be reached after a Cloudflare login.", done: true },
 ];
 
 export const AUTOMATION: readonly IconItem[] = [
-  { icon: "globe", label: "Push to main → deploy" },
-  { icon: "box", label: "Renovate PRs on Mondays" },
-  { icon: "gear", label: "Infra: plan on PR, apply on approval" },
-  { icon: "clock", label: "Weekly drift check" },
+  { icon: "globe", label: "Deploys", detail: "Every push to main goes live." },
+  { icon: "box", label: "Dependencies", detail: "Renovate opens pull requests on Mondays." },
+  { icon: "gear", label: "Infrastructure", detail: "Planned on each pull request, applied after approval." },
+  { icon: "clock", label: "Drift check", detail: "Once a week, the code is compared with what is really running." },
 ];
 
 let warnedAboutLocalBuild = false;

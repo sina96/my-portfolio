@@ -82,7 +82,7 @@ keep native scroll restoration.
 
 ## 3. Navigation
 
-**XP pages** (System, Availability and 404):
+**XP pages** (Availability):
 - **Primary taskbar** is pinned at the bottom on desktop and mobile. Start lists Home, Blog, About,
   Contact, System, RSS, LinkedIn, GitHub, Restore all windows (when needed), and ©. The tray has the theme
   toggle and clock; the taskbar and the content padding account for the safe area.
@@ -134,8 +134,8 @@ tray hint points to Start → Restore all windows; Home also restores all window
 | `/contact` | Editorial frame: title with pixel Sina, one sentence, Email, LinkedIn and GitHub |
 | `/about` | Editorial frame: introduction, CV as PDF or Markdown, experience, Now, Off the clock. `/cv` redirects here |
 | `/availability` | Availability calendar window; ← Contact · Home |
-| `/system` | System Properties dialog: General, Network, Security, Automatic Updates tabs; OK · Cancel · Apply |
-| 404 | XP error window over the wallpaper |
+| `/system` | Editorial frame: Overview, Network, Security and Updates tabs |
+| 404 | Editorial frame: pixel Sina, links to Home and Blog |
 
 **`sina.exe`** (desktop app): up to 360px wide with 16px mobile gutters, a
 frosted-glass body, white text and an opaque fallback. A 64px memoji, the page's only `h1` (Sina Bastani),
@@ -160,7 +160,7 @@ URL) and newer/older posts.
 **Home**: the editorial frame with a taller strip (144px, 96px on phones). Pixel Sina in the left margin, the name, role,
 introduction, tagline, and Email me, About me, Projects. Then the newest post and two personal projects
 (`#projects`). Pixel Sina's bubble opens above the head, in the gap below the navigation, with its own lines. A theme
-change plays the ten-frame dusk or dawn in the strip; page colours change once, halfway. Leaving the page finishes it
+change plays the ten-frame dusk or dawn in the strip; page colours change once, halfway. The toggle names the next choice at once. Leaving the page finishes it
 at once. The full-screen landing described in this document (hero, glide, scenery, windows) is no longer mounted
 and is kept only until its code is removed. The browser's normal scroll restoration applies.
 
@@ -175,13 +175,14 @@ screens), role and the first bullet of each entry. Then Now (`SITE_NOW` entries 
 clock (Letterboxd, Spotify, Instagram) with pixel icons. The page never repeats the full CV. Phone numbers never
 appear in the page or in `/cv.md`; the PDF is unchanged.
 
-**System Properties**: four keyboard-operable tabs with hash deep links. The infrastructure, scan
-grades and build details are a static snapshot as of deploy, not live monitoring. The settings
-sync test (`tests/system.test.ts`) checks the snapshot against the repo's infrastructure and security config.
-Panels are short: icon tiles (General), aligned step tiles coloured by provider, two columns on mobile, with a stepped highlight (Network),
-grade tiles that re-run each scan plus a two-column checklist (Security), and one-line automation rows.
-OK, Cancel and the title-bar Close return to the previous XP page in this tab (sessionStorage,
-`components/returnPath.ts`), or the desktop when unknown; Close skips the closed-desktop dialog. Apply is disabled.
+**System**: a technical colophon in the editorial frame. Title with a pixel monitor, a short introduction, then four text
+tabs with an underline for the active one. They work by keyboard and by hash link (`#general` is Overview). The page is a
+static snapshot from build time, not live monitoring, and `tests/system.test.ts` checks it against the repo's
+infrastructure and security config. Overview: rows with a pixel icon, label and technology. Network: two paths of icons
+joined by arrows, side by side on phones, with a stepped highlight that runs once when the tab opens, and not under reduced motion. Security: scan
+grades with links and dates, then what is in place and what is not yet. Updates: this build, then the maintenance workflows.
+
+**404**: "Page not found" with pixel Sina, one sentence, and links to Home and the Blog. The status is a real 404.
 
 ## 7. Responsive, accessibility, quality
 

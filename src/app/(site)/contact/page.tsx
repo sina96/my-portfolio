@@ -21,7 +21,7 @@ const LINKS: readonly IconLink[] = [
 export default function ContactPage() {
   return (
     <main id="main" className="site-main site-contact" tabIndex={-1}>
-      <div className="site-contact-title">
+      <div className="site-mascot-title">
         <h1>Let’s link up!</h1>
         <PixelSina greetings={GREETINGS} />
       </div>

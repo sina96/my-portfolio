@@ -1,26 +1,25 @@
+import Link from "next/link";
 import { SITE_NAME } from "@/lib/site";
-import XpShell from "./(main)/XpShell";
-import { HillScene } from "./(main)/components/HillScene";
-import { XpNavLink } from "./(main)/components/XpNavLink";
-import { XpWindow } from "./(main)/components/XpWindow";
+import { PixelSina } from "./(site)/components/PixelSina";
+import SiteLayout from "./(site)/layout";
+
+const GREETINGS = ["404!", "lost?", "oh no"];
 
 export default function NotFound() {
   return (
-    <XpShell>
+    <SiteLayout>
       <title>{`Page not found | ${SITE_NAME}`}</title>
-      <HillScene mode="header" />
-      <main className="xp-content xp-error-content" id="main" tabIndex={-1}>
-        <XpWindow id="error-404" icon="desktop" title={`${SITE_NAME} — Error 404`}>
-          <div className="xp-error-body">
-            <span aria-hidden="true" className="xp-error-icon">×</span>
-            <div>
-              <h1>This page cannot be displayed</h1>
-              <p>The page you requested could not be found.</p>
-            </div>
-          </div>
-          <div className="xp-actions"><XpNavLink href="/" label="Home" icon="home" /></div>
-        </XpWindow>
+      <main className="site-main" id="main" tabIndex={-1}>
+        <div className="site-mascot-title">
+          <h1>Page not found</h1>
+          <PixelSina greetings={GREETINGS} />
+        </div>
+        <p className="site-intro">There’s nothing at this address. It may have moved, or the link has a typo.</p>
+        <div className="site-actions site-text-links">
+          <Link href="/">Home</Link>
+          <Link href="/blog">Blog</Link>
+        </div>
       </main>
-    </XpShell>
+    </SiteLayout>
   );
 }

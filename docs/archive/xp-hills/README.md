@@ -1,7 +1,8 @@
 # XP Hills redesign — working notes (archived)
 
-Handoff tasks and spec revisions from the 2026-11-20 redesign, kept for history. The current design is
-[`docs/specs/xp-hills/SPEC.md`](../../specs/xp-hills/SPEC.md). Each task ends with the implementer's
+The Windows XP design the site had until 2026-12-28, kept for history: its final [spec](./SPEC.md), the scene
+[sketch](./sketch.html), and the handoff tasks. The current design is
+[`docs/specs/editorial/SPEC.md`](../../specs/editorial/SPEC.md). Each task ends with the implementer's
 decisions log.
 
 | File | Scope |

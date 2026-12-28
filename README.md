@@ -14,7 +14,7 @@
 [![Cloudflare](https://img.shields.io/badge/DNS%20%26%20Zero%20Trust-Cloudflare-F38020?logo=cloudflare&logoColor=white)](./docs/howto/INFRA.md)
 [![OpenTofu](https://img.shields.io/badge/IaC-OpenTofu-FFDA18?logo=opentofu&logoColor=black)](./infra)
 
-A Next.js portfolio styled as a Windows XP desktop over procedural day and night pixel-art hills.
+A quiet Next.js portfolio and blog under a strip of procedural pixel-art hills, with day and night.
 
 ## Getting Started
 
@@ -55,23 +55,24 @@ bun run build
 
 Project docs are organized by purpose:
 
-- [XP Hills design spec](./docs/specs/xp-hills/SPEC.md) - how the site looks and behaves
+- [Design spec](./docs/specs/editorial/SPEC.md) - how the site looks and behaves
 - [How to add blog posts](./docs/howto/ADDING_BLOG_POSTS.md)
 - [How to add notes](./docs/howto/ADDING_NOTES.md)
 - [Infrastructure (Cloudflare via OpenTofu)](./docs/howto/INFRA.md)
+- [Editorial redesign changelog](./docs/changelogs/2026-12-28-editorial-redesign.md)
 - [XP Hills changelog](./docs/changelogs/2026-11-20-xp-hills.md)
 - [Landing v2 changelog](./docs/changelogs/2026-11-21-landing-v2.md)
 - [CMS access changelog](./docs/changelogs/2026-11-25-cms-access.md)
 - [Cloudflare as code changelog](./docs/changelogs/2026-11-25-infra-as-code.md)
 - [System Properties changelog](./docs/changelogs/2026-11-25-system-properties.md)
-- [Archive](./docs/archive/) - older plans, implementation notes, and the XP Hills task handoffs
+- [Archive](./docs/archive/) - older plans, implementation notes, and the earlier XP Hills design
 
 ## Tech Stack
 
 - **Framework:** [Next.js](https://nextjs.org/) 16 with App Router
 - **Bundler:** [Turbopack](https://turbo.build/pack) (Next.js's Rust-based bundler)
 - **Package Manager:** [Bun](https://bun.sh)
-- **Styling:** [xp.css](https://botoxparty.github.io/XP.css/) and theme tokens; Tailwind CSS only for `/anita`
+- **Styling:** Plain CSS with theme tokens; Tailwind CSS only for `/anita`
 - **Content:** Markdown files in `src/content/blog/` and `src/content/notes/`
 - **Language:** TypeScript
 

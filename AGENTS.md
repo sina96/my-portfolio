@@ -1,14 +1,11 @@
 # AGENTS.md
 
-Guidance for coding agents working on this repo: Sina Bastani's personal site. It's a Next.js App Router
-site styled as a Windows XP desktop over procedural pixel-art hills ("XP Hills"), with a blog, CV,
-contact page, and a password-protected Sveltia CMS.
+Guidance for coding agents working on this repo: Sina Bastani's personal site. It's a Next.js App Router site with a blog,
+notes, an about page with the CV, a contact page and a password-protected Sveltia CMS. The design is quiet and editorial, under
+a strip of procedural pixel-art hills.
 
-**Read before UI work:** [`docs/specs/xp-hills/SPEC.md`](docs/specs/xp-hills/SPEC.md) is the source of
+**Read before UI work:** [`docs/specs/editorial/SPEC.md`](docs/specs/editorial/SPEC.md) is the source of
 truth for the design and behaviour. Keep it in sync when you change behaviour.
-
-The site is moving from the XP desktop to a quieter editorial frame, one page at a time. `(main)` holds what is
-left of the XP desktop (no pages any more, but shared modules), `(site)` the new ones (so far `/`, `/blog`, `/blog/[slug]`, `/notes`, `/about`, `/contact` and `/system`, plus the 404). Rules for the new frame are under "Editorial frame".
 
 ## Commands
 
@@ -32,21 +29,21 @@ Run all four before calling a task done. Renovate opens dependency PRs on Monday
 src/
   proxy.ts                    # Next 16 "middleware": /admin access check + 308s for legacy /?tab=
   lib/
-    site.ts                   # SITE_URL, social links, CONTACT_URL, SITE_STATUS, SITE_ROLE_LINE, SITE_NOW
+    site.ts                   # SITE_URL, social links, CONTACT_URL, SITE_ROLE_LINE, SITE_NOW
     theme.ts                  # theme store (useSyncExternalStore) used by useTheme()
     adminAccess.ts            # /admin gate: Cloudflare Access JWT on ADMIN_HOST, Basic Auth fallback
     cfAccess.ts               # Cloudflare Access JWT verification (Web Crypto, cached team keys)
     basicAuth.ts              # constant-time admin credential check
     jsonLd.tsx, shareImage.tsx, xml.ts, rss.ts (buildRss, shared by both feeds)
   app/
-    layout.tsx                # root: fonts, pre-paint theme script, ALL (main) CSS imports
+    layout.tsx                # root: font, pre-paint theme script, all CSS imports except anita's
     not-found.tsx             # editorial 404 with pixel Sina
     sitemap.ts, robots.ts, opengraph-image.tsx, feed.xml/route.ts, cv.pdf/route.ts, cv.md/route.ts
     admin/[[...path]]/route.ts# Sveltia CMS (HTML, config, editor components) behind adminAccessFailure
     anita/                    # private page, Tailwind, must stay visually unchanged
-    (site)/                   # the editorial frame (new pages)
+    (site)/                   # every public page except /anita
       layout.tsx, siteNav.ts, frame.css   # hill strip, navigation, footer; `.site-` styles and tokens
-      components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter, SkipLink, IconLinks, PixelSina (clickable mascot), CopyLink, FeedLink, HashHistory, useFeedback
+      components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter, SkipLink, IconLinks, PixelSina (clickable mascot), DesktopGlyph (16x16 icons), BlogDate, CopyLink, FeedLink, HashHistory, useFeedback
       page.tsx, home.ts       # homepage: introduction, newest post, projects (draft copy and links)
       about/                  # page, CVActions, about.ts (draft copy and personal links)
       contact/                # page
@@ -54,20 +51,15 @@ src/
       notes/                  # page, feed.xml/route.ts, noteFeedItem.ts
       blog/page.tsx           # Blog: posts by year
       blog/[slug]/            # article page, ArticleActions, articleHtml, imageSize, share image
-    (main)/                   # the XP desktop
-      XpShell.tsx, layout.tsx # shell + window manager for all public pages
-      blog/ (unused inbox)
-      components/             # HillScene, XpWindow(+Manager), Taskbar, TaskPane, DesktopNavigation,
-                              # HomeHero, DesktopIcon, XpNavLink, TrayBalloon, PixelDesk (parked), BlogList, navPlaces, returnPath
-      hooks/                  # useLandingGlide, useLandingVisit, useWallpaperScroll, useReadingTaskbar, useTheme, useReturnPath
-      utils/                  # hillScene.ts, pixelDesk.ts (pure, seeded generators), sanitizeHtml.ts
+      blog/article.css        # article typography and code colours (`.blog-post-content`), also used by notes
+      hooks/, types/          # useTheme; blog and note types
+      utils/                  # hillScene.ts (pure, seeded generator), sanitizeHtml.ts
       data/                   # blogPosts.ts, notes.ts, cv.ts, system.ts (server-side data)
-      *.css                   # site (tokens), hills, scenery, hero, navigation, blog, pixelDesk
   content/blog/*.md           # posts (CMS writes here)
   content/notes/*.md          # notes (CMS writes here)
   content/cv/                 # sina-cv.md (source) + sina-cv-pdf.pdf
-tests/                        # content, notes, article, cv, hillScene, pixelDesk, blogMail, basicAuth, system
-docs/specs/xp-hills/          # SPEC.md (current design) + sketch.html (scene technique reference)
+tests/                        # content, notes, article, cv, hillScene, theme, basicAuth, cfAccess, system
+docs/specs/editorial/         # SPEC.md (current design)
 docs/howto/, docs/changelogs/, docs/archive/   # how-tos, dated change notes, history
 infra/                        # OpenTofu: Cloudflare DNS, email, TLS, Access (state in R2; CI: .github/workflows/infra.yml)
 ```
@@ -78,28 +70,6 @@ infra/                        # OpenTofu: Cloudflare DNS, email, TLS, Access (st
 
 These cost time during the redesign. Don't regress them.
 
-**Layout and navigation**
-- The old landing page (`HomeHero`, glide, scenery, wallpaper scroll) is no longer mounted. Its rules below apply only until it is removed.
-- All XP pages share the Primary taskbar and tray theme toggle. It's always visible on `/`; on
-  sub-pages `useReadingTaskbar` auto-hides it while reading, with keyboard bridges around the inert
-  bar. Only the desktop landing content view has a Places pane. Keep sub-page in-window nav rows.
-- Every XP page has a fixed viewport-grid wallpaper behind its windows (sub-pages: static 30% veil, no
-  transition). On the landing, `useWallpaperScroll` drives the half-screen visual transition and pauses ambient motion at full dim.
-  `useLandingGlide` keeps the desktop hill/content stops; mobile scrolls natively and only snaps
-  before the first-window stop (12px from the top) when no touch is active. Reduced motion has no
-  parallax, glide or snap.
-- Home on `/` restores all windows first, then glides (desktop) or
-  scrolls to the top (mobile, reduced motion). Logic lives in the window manager, not in the nav components.
-
-**Windows**
-- Every `XpWindow` needs a stable, explicit `id`. State resets per route.
-- Minimize hides the whole window after a stepped taskbar outline (instant with reduced motion).
-  Close also removes its task button. Maximize is decorative.
-- `desktopApp` excludes the hero from the closed-all count, but Restore all and Home reopen it too.
-  One closed content window gets a partial restore link; all closed content windows show the shared
-  “Desktop” dialog. Scenery starts only from “Show me the hills”; its reveal is one-shot.
-- Mobile window title bars stick inside the window, except the hero and in print.
-
 **Hill scene and pixel art**
 - Generators are pure and seeded (`mulberry(1987)`). The determinism tests in `tests/` must keep passing.
   If you change output on purpose, update them.
@@ -107,32 +77,26 @@ These cost time during the redesign. Don't regress them.
   everything is off under `prefers-reduced-motion`.
 
 **Styling**
-- All `(main)` CSS and `xp.css` are imported once in `src/app/layout.tsx`. That avoids unused-preload
-  warnings and keeps CSS order stable. `xp.css` styles bare `button`s globally. If you touch CSS
-  loading, confirm `/anita` is pixel-identical (it has its own Tailwind in `anita/anita.css`).
-- Use the tokens in `site.css` (`--page`, `--ink`, `--muted`, `--accent`, `--link`, `--line`,
-  `--window-body`, `--heading`, `--chrome`, `--mono`). Keep AA contrast in both themes.
-- `xp.css` also paints `[role="tabpanel"]` (and other widgets) with fixed light gradients. When you
-  use ARIA widget roles inside themed windows, override their background or dark mode breaks.
-- Fonts are system first (Trebuchet / Verdana / Lucida Console), with `next/font` fallbacks (Fira Sans,
-  PT Sans, IBM Plex Mono) that are **not preloaded**.
-- `<html>` has `data-scroll-behavior="smooth"`. Keep it, or Next warns on route changes.
+- `layout.tsx` imports all CSS once, in a fixed order: `article.css`, `frame.css`, `system.css`. `/anita` has its own Tailwind in
+  `anita/anita.css`; `postcss.config.mjs` limits it to that page. After changing CSS loading or that config, confirm `/anita` is
+  pixel-identical through all its steps (its pictures are animated, so compare computed styles too).
+- Use the tokens at the top of `frame.css` (`--paper`, `--ink`, `--muted`, `--link`, `--line`, `--code`, `--button`,
+  `--button-ink`, `--mono`) and the `.site-` prefix. Keep AA contrast in both themes.
+- Links and buttons keep a tap area of at least 44x44px; rows may wrap at 320px.
+- `<html>` has `data-scroll-behavior="smooth"` because `/anita` scrolls smoothly. Keep it, or Next warns on route changes.
 
-**Editorial frame (`(site)`)**
-- Never mount `XpWindowManager` there, and never serve one URL from both route groups. Shared modules stay in `(main)`.
-- `frame.css` is imported last in `src/app/layout.tsx`, because it undoes `xp.css`'s bare element styles
-  (buttons, scrollbars). Links and buttons keep a tap area of at least 44x44px; rows may wrap at 320px.
+**Frame and navigation**
+- No windows, cards or dashboard styling. Pixel illustrations only.
 - Don't use plain `<a href="#section">` links. The browser adds a history entry that Next.js ignores, so Back then
   changes the address but not the page. Use `next/link`, or move focus like `SkipLink`. `HashHistory` in the layout repairs
   entries made from the address bar.
-- `SITE_NAV` lists only pages that exist. `useReturnPath()` and `returnPath.ts` have no reader any more and wait for removal.
+- `SITE_NAV` lists only pages that exist.
 - `/` is taller at the top (`:has(.site-home)`) and the only page where a theme change plays the ten-frame sunset. `HillStrip` sets
   `data-theme-ready` when it can, and finishes a running one before another page is painted.
 - During a sunset `data-theme` changes halfway, but `data-theme-target` has the chosen theme from the start. Labels
   that describe the choice, like the toggle, follow the target.
-- No XP windows in the frame, also not as decoration. `xp.css` paints `[role="tabpanel"]` and `menu[role="tablist"]` as window
-  parts, so System's tabs are a `div` and `system.css` resets the panels.
 - System's tab ids are its public hash links (`general` is labelled Overview). Each tab replaces the history entry, so Back leaves the page.
+- `(site)/layout.tsx` imports `PixelSina` without using it, so the frame and the 404 share one bundle. Remove it and most pages load 10 kB twice.
 - `HillStrip` crops the shared generator at the crest. It pauses off screen, in hidden tabs and under reduced motion.
 
 **Hydration and theme**
@@ -140,23 +104,19 @@ These cost time during the redesign. Don't regress them.
   in render. Use `useTheme()` in client components and `[data-theme]` selectors in CSS.
 - Render clocks and other time- or storage-dependent UI after mount only. Wrap all storage access in try/catch.
 
-**Status dot:** change availability by editing `SITE_STATUS` in `src/lib/site.ts` (`busy` = red,
-`available` = green). Don't hard-code colours elsewhere.
-
 ## Content
 
 **Blog** (`src/content/blog/*.md`, loader `data/blogPosts.ts`)
 - Frontmatter: `title`, `date` (`YYYY-MM-DD`), `excerpt` required, optional `hidden: true`. Posts with an
   invalid date or `hidden: true` are excluded everywhere, and so is any `hidden` value that isn't a boolean (lists, routes, static params, RSS, sitemap).
 - Rendering goes through `renderBlogMarkdown()`: sanitized HTML, highlight.js, tables wrapped in
-  `.blog-table-scroll`, CMS spacer markers. Keep typography scoped to `.blog-post-content` (`blog.css`).
+  `.blog-table-scroll`, CMS spacer markers. Keep typography scoped to `.blog-post-content` (`article.css`).
 - `decorateArticleHtml()` adds focusable code and tables, full-size image links and image dimensions **after**
   sanitizing, on the page only. Don't allow those attributes in author content; RSS keeps the plain HTML.
 - Posts sort by date, then slug, so same-day posts have a stable order for older/newer links.
 - Posts and the `/blog` archive are static (`generateStaticParams`, `dynamicParams = false`) and need no
   JavaScript. `groupBlogYears()` groups published dates into years. RSS stays static.
-- `(main)/blog/` (inbox, toolbar, `mailState.ts`) is unused and waits for removal. Nothing writes `blog-read`
-  any more; leave what visitors already have stored.
+- Visitors of the old site may still have `blog-read` and `xp:path:*` in their browser storage. Nothing reads them; leave them alone.
 - Authoring and CMS guide: `docs/howto/ADDING_BLOG_POSTS.md`. Uploaded images go to `public/images/blog/`.
 - Showcase posts exist for manual validation. Don't treat them as product content.
 
@@ -225,13 +185,13 @@ These cost time during the redesign. Don't regress them.
 
 Unit tests don't cover layout. For visual work, build, run `PORT=3999 bun run start`, and check in a
 real browser (or headless Chrome via Playwright) at **1440×900 and 375×812**, **day and night**, plus
-reduced motion. The landing glide, scenery mode and Home behaviour need interaction, not just
+reduced motion. The sunset, tabs, hash links and Back need interaction, not just
 screenshots. Stop only the server you started (by port). Don't kill other `next` processes.
 
 ## Docs
 
 - `docs/specs/`: current design specs. `docs/howto/`: guides. `docs/changelogs/`: dated user-facing
-  change notes (compact list). `docs/archive/`: history (including the XP Hills task handoffs).
+  change notes (compact list). `docs/archive/`: history (including the earlier XP Hills design).
 - Keep README links pointing at the active docs.
 
 <!-- BEGIN:nextjs-agent-rules -->

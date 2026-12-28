@@ -230,7 +230,7 @@ Next.js 13+ introduced the App Router, which changes how we think about routing:
 
 ## Blog styling
 
-Posts appear in [xp.css](https://botoxparty.github.io/XP.css/) windows. Article typography, tables, code highlighting, and spacers are scoped to `.blog-post-content` in `src/app/(main)/blog.css`. Test new formatting in both day and night themes.
+Article typography, tables, code highlighting, and spacers are scoped to `.blog-post-content` in `src/app/(site)/blog/article.css`. Test new formatting in both day and night themes.
 
 ## What's Next
 

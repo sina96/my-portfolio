@@ -1,0 +1,76 @@
+# Editorial hills: design spec
+
+The current design of the public site: a quiet editorial site under a strip of procedural pixel-art hills. It replaced the
+Windows XP desktop, whose spec and history are in [`docs/archive/xp-hills/`](../../archive/xp-hills/). `/anita` is a separate
+private page and not covered here. Code conventions and file locations are in `AGENTS.md`.
+
+The rule that holds it together: **every page uses the same frame, with pixel illustrations.** No windows, cards or dashboards.
+
+## 1. Frame
+
+- **Order:** hill strip, navigation, content, footer. Normal document scrolling: nothing sticky, no snapping or parallax.
+- **Navigation:** Sina Bastani (`/`), Blog, Notes, Projects (`/#projects`), About, Contact and the theme toggle. The current page is
+  underlined and has `aria-current="page"`.
+- **On phones:** name and an icon-only toggle on the first row, the links on the second. No menu button.
+- **Footer:** post count and first year, CV (the PDF), Email, System, RSS, GitHub.
+- Links and buttons outside running text have a tap area of at least 44×44px. At 320px rows may wrap, but never clip or make the
+  page scroll sideways.
+
+## 2. Pages
+
+| Route | Content |
+| --- | --- |
+| `/` | Clickable pixel Sina, name, role, introduction and tagline; "Email me" is the one filled button. Then the newest post and the newest note side by side, and Projects with a picture each |
+| `/blog` | Posts by year, newest first: date in the margin, linked title, excerpt. RSS icon beside the title |
+| `/blog/[slug]` | Title, date, article. Then reply by email, copy link, newer and older posts |
+| `/notes` | Short notes in one stream, newest first. Date as permalink, title, type, text, source link, copy link. Own RSS |
+| `/about` | Introduction, CV as PDF or Markdown, experience read from the CV, Now, Off the clock. `/cv` redirects here |
+| `/contact` | Title with pixel Sina, one sentence, then Email, LinkedIn and GitHub in a row |
+| `/system` | Technical colophon with four text tabs: Overview, Network, Security, Updates |
+| 404 | "Page not found" with pixel Sina and links to Home and the Blog. The status is a real 404 |
+
+- **Home:** nothing lists more than one post or note. Without notes, Blog takes the full width.
+- **Post:** the article reads normally without JavaScript. Long code and tables scroll inside themselves and work by keyboard.
+  Printing gives title, date and article in black on white.
+- **Notes:** five types: Read, Watch, Learned, Liked and Thought. `/notes#<filename>` brings that note into view. An empty page
+  says so in one sentence and the feed stays valid.
+- **System:** a snapshot from build time, not live monitoring; `tests/system.test.ts` checks it against the repo's configuration.
+  Tabs work by keyboard and by hash link (`#general` is Overview). The request highlight on Network runs once when the tab opens.
+- **Pixel Sina** says something short when clicked. The greeting is also announced to screen readers.
+
+## 3. Colours
+
+| | Day | Night |
+| --- | --- | --- |
+| Paper | `#ffffff` | `#0b1030` |
+| Ink | `#14204a` | `#ecebff` |
+| Muted | `#4a5880` | `#aeb3dc` |
+| Link | `#124f9f` | `#a9caff` |
+| Button and its text | `#124f9f`, `#ffffff` | `#ffd36b`, `#14204a` |
+| Line | `#cdd8ea` | `#333c6b` |
+| Code background | `#eff4fb` | `#151a3d` |
+
+The strip has green grass; nothing else is green except in illustrations. AA contrast in both themes. Links in running text are underlined.
+
+## 4. Type and layout
+
+- `Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif`, 18px on desktop and 17px on phones. Code uses a system
+  monospace stack with IBM Plex Mono as fallback, not preloaded.
+- An 860px container with a margin column on the left, where dates and years hang. Below 900px the column goes and dates sit above
+  their titles. Below 760px the gutters are 20px.
+
+## 5. Hill strip and motion
+
+- 144px on the homepage (96px on phones), 72px elsewhere (52px on phones).
+- Drawn by the seeded generator in `utils/hillScene.ts`, cropped at the crest, and dithered to transparent at the bottom so the page
+  colour shows through. The technique comes from [`sketch.html`](../../archive/xp-hills/sketch.html).
+- Clouds, stars and glints move in steps. They pause off screen and in hidden tabs.
+- **Reduced motion** stops everything: the strip, the sunset, the System highlight and pixel Sina's wave.
+
+## 6. Day and night
+
+- The first visit follows the system setting. The theme is set before the first paint, so there is no flash.
+- On the homepage the toggle plays a sunset in the strip: ten frames in about 1.5 seconds, backwards for sunrise. The page colours
+  switch once, halfway. Pressing the toggle again turns it round from the frame on screen.
+- The choice is saved, and the toggle's label changes, at once. Leaving the page finishes the change immediately.
+- Other pages and reduced motion switch instantly.

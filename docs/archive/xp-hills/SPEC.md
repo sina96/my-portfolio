@@ -1,9 +1,11 @@
 # XP Hills — Design Spec
 
+> **Archived 2026-12-28.** Replaced by [Editorial hills](../../specs/editorial/SPEC.md). Nothing below describes the live site.
+
 The current design of the public site: a Windows XP desktop on a procedural pixel-art
 "green hill under a blue sky". This describes the shipped design as of 2026-11-21 (XP Hills plus the Landing v2 round).
 How it got here (review rounds, task handoffs, implementer decisions) is archived in
-[`docs/archive/xp-hills/`](../../archive/xp-hills/).
+[this folder](./README.md).
 
 - Technique reference for the scene: [`sketch.html`](./sketch.html) (open in a browser; `#day` / `#night`
   forces a theme). Where the sketch and this spec disagree, this spec wins.

@@ -69,8 +69,9 @@ body:has(.site-frame) { margin: 0; }
 .site-frame .site-theme:hover { color: var(--ink); text-decoration: underline; }
 .site-theme > span { gap: 8px; }
 .site-theme svg { width: 16px; height: 16px; flex: none; }
-[data-theme="dark"] .site-theme-day, .site-frame .site-theme-night { display: none; }
-[data-theme="dark"] .site-frame .site-theme-night { display: inline-flex; }
+/* During a sunset the label already follows the chosen theme; the page colours change halfway. */
+:is([data-theme="dark"]:not([data-theme-target]), [data-theme-target="dark"]) .site-theme-day, .site-frame .site-theme-night { display: none; }
+:is([data-theme="dark"]:not([data-theme-target]), [data-theme-target="dark"]) .site-frame .site-theme-night { display: inline-flex; }
 @media (scripting: none) { .site-frame .site-theme { display: none; } }
 
 .site-main { padding-top: 30px; }

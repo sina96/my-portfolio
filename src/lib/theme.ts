@@ -66,6 +66,7 @@ export function finishThemeTransition(theme: Theme | null = transition?.target ?
     window.clearTimeout(end);
     transition = null;
     drawn = null;
+    delete document.documentElement.dataset.themeTarget;
     if (theme) document.documentElement.dataset.theme = theme;
     listeners.forEach((listener) => listener());
   } else if (theme) applyTheme(theme);
@@ -96,6 +97,8 @@ export function setTheme(theme: Theme, animate = false): void {
     return;
   }
   transition = { target: theme, started, from, to };
+  // CSS reads this for labels that should follow the choice at once, not the halfway colour change.
+  document.documentElement.dataset.themeTarget = theme;
   if (getTheme() !== theme) {
     const stepsToCross = theme === "dark" ? 5 - from : from - 4;
     midpoint = window.setTimeout(() => applyTheme(theme), Math.max(0, stepsToCross) * FRAME_MS);

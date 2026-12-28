@@ -21,6 +21,9 @@ const publicCsp = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: "/cv", destination: "/about", permanent: true }];
+  },
   async headers() {
     return [{
       source: "/:path*",

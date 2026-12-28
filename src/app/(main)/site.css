@@ -64,7 +64,6 @@
   scroll-margin-top: 12px;
 }
 .xp-post { max-width: 780px; }
-.xp-cv { max-width: 980px; }
 .xp-subpage > .xp-content { margin-top: calc(-1 * var(--hill-overlap)); }
 .xp-desktop .window { min-width: 0; overflow-wrap: anywhere; background: var(--window-body); color: var(--ink); font: inherit; }
 .xp-desktop .window-body { font: inherit; }

@@ -8,7 +8,7 @@ contact/availability page, and a password-protected Sveltia CMS.
 truth for the design and behaviour. Keep it in sync when you change behaviour.
 
 The site is moving from the XP desktop to a quieter editorial frame, one page at a time. `(main)` holds the
-XP pages, `(site)` the new ones (so far `/blog` and `/blog/[slug]`). Rules for the new frame are under "Editorial frame".
+XP pages, `(site)` the new ones (so far `/blog`, `/blog/[slug]` and `/about`). Rules for the new frame are under "Editorial frame".
 
 ## Commands
 
@@ -41,19 +41,20 @@ src/
   app/
     layout.tsx                # root: fonts, pre-paint theme script, ALL (main) CSS imports
     not-found.tsx             # XP error window (inside XpShell)
-    sitemap.ts, robots.ts, opengraph-image.tsx, feed.xml/route.ts, cv.pdf/route.ts
+    sitemap.ts, robots.ts, opengraph-image.tsx, feed.xml/route.ts, cv.pdf/route.ts, cv.md/route.ts
     api/availability/         # route.ts + ics.ts (server-only calendar parsing)
     admin/[[...path]]/route.ts# Sveltia CMS (HTML, config, editor components) behind adminAccessFailure
     anita/                    # private page, Tailwind, must stay visually unchanged
     (site)/                   # the editorial frame (new pages)
       layout.tsx, siteNav.ts, frame.css   # hill strip, navigation, footer; `.site-` styles and tokens
-      components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter
+      components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter, SkipLink
+      about/                  # page, CVActions, about.ts (draft copy and personal links)
       blog/page.tsx           # Blog: posts by year
       blog/[slug]/            # article page, ArticleActions, articleHtml, imageSize, share image
     (main)/                   # the XP desktop
       XpShell.tsx, layout.tsx # shell + window manager for all public pages
       page.tsx                # landing: sina.exe over the hill, Latest posts, About me
-      blog/ (unused inbox), cv/, contact/ (CardTable mascot and slots), availability/
+      blog/ (unused inbox), contact/ (CardTable mascot and slots), availability/
       system/                 # page, SystemDialog, SystemTabs, NetworkDiagram, SystemGlyph, SystemMark
       components/             # HillScene, XpWindow(+Manager), Taskbar, TaskPane, DesktopNavigation,
                               # HomeHero, DesktopIcon, XpNavLink, TrayBalloon, PixelDesk (parked), BlogList, AvailabilityWidget, navPlaces, returnPath
@@ -120,6 +121,8 @@ These cost time during the redesign. Don't regress them.
 - Never mount `XpWindowManager` there, and never serve one URL from both route groups. Shared modules stay in `(main)`.
 - `frame.css` is imported last in `src/app/layout.tsx`, because it undoes `xp.css`'s bare element styles
   (buttons, scrollbars). Links and buttons keep a tap area of at least 44x44px; rows may wrap at 320px.
+- Don't use plain `<a href="#section">` links. The browser adds a history entry that Next.js ignores, so Back then
+  changes the address but not the page. Use `next/link`, or move focus like `SkipLink`.
 - `SITE_NAV` lists only pages that exist. `useReturnPath()` runs in both shells, so System's OK returns to the last page.
 - `HillStrip` crops the shared generator at the crest. It pauses off screen, in hidden tabs and under reduced motion.
 
@@ -148,19 +151,18 @@ These cost time during the redesign. Don't regress them.
 - Authoring and CMS guide: `docs/howto/ADDING_BLOG_POSTS.md`. Uploaded images go to `public/images/blog/`.
 - Showcase posts exist for manual validation. Don't treat them as product content.
 
-**CV** (`/cv`, WordPad window)
-- Source: `src/content/cv/sina-cv.md` (OhMyCV frontmatter: name, role, links). `data/cv.ts` parses it
-  with its own `new Marked()` instance into header, sections, skills, update date and copy-safe Markdown.
+**About and CV** (`/about`; `/cv` redirects there permanently)
+- The page has its own short copy in `(site)/about/about.ts`, plus employers and assignments read from the CV. It never
+  shows the whole CV; that is what `/cv.pdf` and `/cv.md` are for.
+- Source: `src/content/cv/sina-cv.md` (OhMyCV frontmatter: name, role, links). `data/cv.ts` parses it into header,
+  experience and copy-safe Markdown. `/cv.md` serves that Markdown, and "Copy Markdown" fetches the same address.
 - Expected Markdown shape (keep it when you replace the CV with a new export):
-  - `## Section` headings split the document; the main column follows file order.
-  - A skills section (`## Core Skills`, `## Skills`, or `## Skills & Merits`) made only of
-    `**Label:** a, b; c` lines becomes sidebar tag groups. Otherwise its HTML is shown as is.
-  - A one-line `## Languages` list (`Swedish (fluent), English (fluent)`) moves to the sidebar.
-  - OhMyCV `~ dates | place` lines (after a bold line or under a `###` entry heading) render as muted meta.
-  - `<!-- LAST UPDATED: 20 Nov 2026 -->` feeds the status bar; values without a digit are ignored.
-- **Phone numbers must never reach the web page or the copied Markdown** (tests cover this). The PDF
-  (`/cv.pdf`) is served unchanged.
-- Layout and A4 print rules: `cv/wordpad.css`.
+  - Experience comes from every `## … Experience` section, in file order.
+  - `**Employer**` or `**Employer** — Role` starts an employer; `### Client — Team` below it is an assignment.
+  - Below each: `~ dates | place` (only the years are shown), `*Role*`, and bullets (only the first is shown, so put
+    the best one first).
+- **Phone numbers must never reach the web page or the public Markdown** (tests cover this). The PDF
+  (`/cv.pdf`) is served unchanged. HTML comments are removed from the Markdown.
 
 **Availability**
 - `/api/availability` → `ics.ts` reads `AVAILABILITY_ICS_URLS_JSON` (remote feeds) and/or

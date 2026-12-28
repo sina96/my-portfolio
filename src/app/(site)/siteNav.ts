@@ -1,7 +1,7 @@
 /** Links after the site name. Only list pages that already exist. */
 export const SITE_NAV = [
   { href: "/blog", label: "Blog" },
-  { href: "/cv", label: "CV" },
+  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
 

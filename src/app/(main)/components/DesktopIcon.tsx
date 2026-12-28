@@ -53,6 +53,17 @@ const PIXEL_ART = {
     <path fill="#f2f1f8" d="M3 4h2v1h6V4h2v6h-1v1h-2v3H6v-3H4v-1H3z" />
     <path fill="#222643" d="M5 7h1v2H5zm5 0h1v2h-1z" />
   </>,
+  films: <>
+    <path fill="#18305b" d="M0 2h16v12H0z" />
+    <path fill="#fff3cd" d="M3 4h10v8H3z" />
+    <path fill="#c7dbef" d="M1 3h1v2H1zm0 4h1v2H1zm0 4h1v2H1zm13-8h1v2h-1zm0 4h1v2h-1zm0 4h1v2h-1z" />
+    <path fill="#d96545" d="M6 5h1v1h2v1h2v2H9v1H7v1H6z" />
+  </>,
+  music: <>
+    <path fill="#18305b" d="M5 1h10v11h-1v2h-5v-1H8v-3h1V9h2V5H8v8H7v2H2v-1H1v-3h1v-1h3z" />
+    <path fill="#5ca9e5" d="M6 2h8v2H7v7H6zM2 12h4v2H2zm8-2h3v3H9v-2h1z" />
+    <path fill="#c7e3ff" d="M7 2h6v1H7zM3 12h1v1H3z" />
+  </>,
   instagram: <>
     <path fill="#733456" d="M2 0h12v1h1v1h1v12h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z" />
     <path fill="#c95d7d" d="M1 3h14v10H1z" />

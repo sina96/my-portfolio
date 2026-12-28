@@ -26,7 +26,7 @@ export function HomeHero() {
         <h1>{SITE_NAME}</h1>
         <p className="xp-hero-role">{SITE_ROLE_LINE}</p>
         <div className="xp-hero-shortcuts">
-          <DesktopIcon href="/cv" label="CV" icon="cv" />
+          <DesktopIcon href="/about" label="About" icon="cv" />
           <DesktopIcon href="/contact" label="Contact" icon="contact" />
           <DesktopIcon href="/blog" label="Blog" icon="blog" />
         </div>

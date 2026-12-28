@@ -14,7 +14,6 @@ import "./(main)/navigation.css";
 import "./(main)/hero.css";
 import "./(main)/scenery.css";
 import "./(main)/pixelDesk.css";
-import "./(main)/cv/wordpad.css";
 import "./(main)/system.css";
 // Last, so the new frame can undo xp.css's bare element styles.
 import "./(site)/frame.css";

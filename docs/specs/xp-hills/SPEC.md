@@ -82,8 +82,8 @@ keep native scroll restoration.
 
 ## 3. Navigation
 
-**XP pages** (landing, CV, Contact, System, Availability and 404):
-- **Primary taskbar** is pinned at the bottom on desktop and mobile. Start lists Home, Blog, CV,
+**XP pages** (landing, Contact, System, Availability and 404):
+- **Primary taskbar** is pinned at the bottom on desktop and mobile. Start lists Home, Blog, About,
   Contact, System, RSS, LinkedIn, GitHub, Restore all windows (when needed), and ©. The tray has the theme
   toggle and clock; the taskbar and the content padding account for the safe area.
 - **Window buttons** show an icon and title on desktop, icon only on mobile. Open is pressed,
@@ -132,14 +132,14 @@ tray hint points to Start → Restore all windows; Home also restores all window
 | `/blog` | Editorial frame, not an XP window: Blog, all posts by year, RSS |
 | `/blog/[slug]` | Editorial frame, not an XP window: hill strip, navigation, title, date, article, then reply, copy link, newer/older |
 | `/contact` | `klondike.exe` card table and contact shortcuts; availability behind a toggle |
-| `/cv` | WordPad document |
+| `/about` | Editorial frame: introduction, CV as PDF or Markdown, experience, Now, Off the clock. `/cv` redirects here |
 | `/availability` | Availability calendar window; ← Contact · Home |
 | `/system` | System Properties dialog: General, Network, Security, Automatic Updates tabs; OK · Cancel · Apply |
 | 404 | XP error window over the wallpaper |
 
 **`sina.exe`** (desktop app): up to 360px wide with 16px mobile gutters, a
 frosted-glass body, white text and an opaque fallback. A 64px memoji, the page's only `h1` (Sina Bastani),
-`SITE_ROLE_LINE`, and three single-click pixel-art shortcuts: CV, Contact, Blog. Maximize is decorative.
+`SITE_ROLE_LINE`, and three single-click pixel-art shortcuts: About, Contact, Blog. Maximize is decorative.
 Closing shows the reopen icon until scenery takes over. The tray balloon still hints that you can
 close it.
 
@@ -168,13 +168,11 @@ no status bar. The pixel desk is parked (component, CSS and tests retained).
   pixel-art shortcuts on the window body, in one row at 340px and wider. Letterboxd and Spotify sit under “Off the clock:” as two short lines.
 - “View availability” toggles a second window; Home · Blog are the bottom navigation links.
 
-**CV** (`cv.doc - WordPad`): decorative menus and ruler; working toolbar Home | Print · Save as PDF ·
-Open PDF · Copy as Markdown (mobile: icons with short labels); grey workspace with a white (night:
-dimmed) two-column paper: header with name, role and links, sidebar with contact,
-skills tag groups and languages, main column in Markdown file order (profile, experience, project,
-education and certifications, additional experience); single column on mobile. Status
-bar with last-updated date; Home also at the bottom. Print emits only the paper on A4. Phone numbers
-never appear in HTML or copied Markdown (PDF unchanged).
+**About**: the editorial frame. A short introduction, then CV as PDF, Download Markdown and Copy Markdown
+near the top. Experience comes from the CV source, grouped by employer: years (in the margin on wide
+screens), role and the first bullet of each entry. Then Now (`SITE_NOW` entries with a value) and Off the
+clock (Letterboxd, Spotify, Instagram) with pixel icons. The page never repeats the full CV. Phone numbers never
+appear in the page or in `/cv.md`; the PDF is unchanged.
 
 **System Properties**: four keyboard-operable tabs with hash deep links. The infrastructure, scan
 grades and build details are a static snapshot as of deploy, not live monitoring. The settings

@@ -6,6 +6,8 @@
   --link: #124f9f;
   --line: #cdd8ea;
   --code: #eff4fb;
+  --button: #124f9f;
+  --button-ink: #fff;
   --mono: "Lucida Console", Monaco, Consolas, var(--font-ibm-plex-mono), monospace;
   --gutter: 24px;
   --margin-column: 140px;
@@ -22,6 +24,8 @@
   --link: #a9caff;
   --line: #333c6b;
   --code: #151a3d;
+  --button: #ffd36b;
+  --button-ink: #14204a;
 }
 /* A set scrollbar-color also switches off xp.css's scrollbars, which it applies to every page. */
 html:has(.site-frame) { color-scheme: light; background: #fff; scrollbar-color: #8b9ac0 transparent; -webkit-text-size-adjust: 100%; }
@@ -88,6 +92,39 @@ body:has(.site-frame) { margin: 0; }
 .site-archive li p { margin: 0; }
 .site-archive .site-date { padding-top: 13px; color: var(--muted); font-size: 15px; font-style: italic; line-height: 1.9; text-align: end; }
 
+.site-frame .site-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px;
+  border: 1px solid var(--link); color: var(--link); text-decoration: none;
+}
+.site-frame .site-button:hover { text-decoration: underline; }
+.site-frame .site-button-main { border-color: var(--button); background: var(--button); color: var(--button-ink); font-weight: 700; }
+.site-about-intro { margin: 0 0 14px; font-size: 21px; line-height: 1.5; }
+.site-cv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
+.site-cv-actions [role="status"] { color: var(--muted); }
+.site-about h2 { margin: 0 0 14px; font-size: 27px; font-weight: 400; line-height: 1.2; }
+.site-about > section { margin-top: 52px; }
+.site-about :is(h3, h4) { margin: 0; font-size: 20px; line-height: 1.35; }
+.site-about h4 { font-size: 18px; }
+.site-employer + .site-employer { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
+/* Years hang in the margin column like the dates in the blog archive. */
+.site-job { display: grid; grid-template-columns: calc(var(--margin-column) - var(--gutter)) minmax(0, 1fr); gap: 0 var(--gutter); margin-inline-start: calc(-1 * var(--margin-column)); }
+.site-job + .site-job { margin-top: 20px; }
+.site-job-years { color: var(--muted); font-size: 15px; font-style: italic; font-variant-numeric: tabular-nums; line-height: 1.8; text-align: end; }
+.site-job p { margin: 2px 0 0; }
+.site-job .site-job-role { color: var(--muted); }
+.site-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 52px; padding-top: 32px; border-top: 1px solid var(--line); }
+.site-pair dl, .site-pair ul { list-style: none; margin: 0; padding: 0; }
+.site-pair dl > div + div { margin-top: 12px; }
+.site-pair dt { color: var(--muted); font-size: 15px; font-style: italic; line-height: 1.4; }
+.site-pair dd { margin: 0; line-height: 1.4; }
+.site-pair li { position: relative; display: flex; align-items: center; gap: 16px; min-height: 44px; }
+.site-pair li + li { margin-top: 14px; }
+.site-pair li svg { flex: none; }
+.site-pair li a { font-size: 19px; line-height: 1.3; }
+/* The whole row opens the link, icon and description included. */
+.site-pair li a::after { content: ""; position: absolute; inset: 0; }
+.site-pair li span { display: block; color: var(--muted); font-size: 15px; line-height: 1.4; }
+
 .site-article-actions { margin-top: 40px; color: var(--muted); }
 .site-article-share { display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; }
 .site-article-actions :is(a, button) { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
@@ -104,6 +141,8 @@ body:has(.site-frame) { margin: 0; }
   .site-archive .site-date { display: block; padding-top: 8px; line-height: 1.5; text-align: start; }
   /* The date above already separates the rows, so the link's tap area reaches up behind it. */
   .site-archive li a { margin-top: -10px; }
+  .site-job { display: block; margin-inline-start: 0; }
+  .site-job-years { display: block; line-height: 1.5; text-align: start; }
 }
 @media (width < 760px) {
   .site-frame { --gutter: 20px; font-size: 17px; }
@@ -115,11 +154,16 @@ body:has(.site-frame) { margin: 0; }
   .site-theme svg { width: 18px; height: 18px; }
   .site-theme > span > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .site-main { padding-top: 14px; }
+  .site-about-intro { font-size: 19px; }
+  .site-about > section, .site-pair { margin-top: 40px; }
+  .site-pair { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 28px; }
 }
 
 @media print {
+  /* A dark color scheme would also darken the paper's margins. */
+  html:has(.site-frame) { color-scheme: light !important; }
   .site-frame { min-height: 0; font-size: 11pt; }
-  .site-header, .site-skip-link, .site-footer, .site-article-actions, .blog-shot span { display: none !important; }
+  .site-header, .site-skip-link, .site-footer, .site-article-actions, .site-cv-actions, .blog-shot span { display: none !important; }
   .site-main { max-width: none; padding: 0; }
   html:has(.site-frame), .site-frame, .site-frame .site-main * { background: #fff !important; color: #000 !important; }
   .site-main :is(h1, h2, h3, h4, h5, h6) { break-after: avoid; }

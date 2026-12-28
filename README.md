@@ -35,7 +35,7 @@ Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` to access the `/admin` CMS password ga
 
 - `/` — portfolio and latest posts; the hills shrink as you scroll on desktop.
 - `/blog`, `/blog/[slug]`, `/feed.xml` — archive, articles, and RSS.
-- `/cv`, `/cv.pdf` — rendered CV and PDF.
+- `/about`, `/cv.pdf`, `/cv.md` — about page and the CV as PDF or Markdown. `/cv` redirects to `/about`.
 - `/contact`, `/availability` — social links and availability.
 - `/system` — System Properties: stack, request paths, security grades and deploy automation (snapshot at build time).
 - `/admin` — protected Sveltia CMS.

@@ -13,6 +13,10 @@ export const SITE_NOW: ReadonlyArray<{ label: string; value: string }> = [
   { label: "listening to", value: "lots of tech podcasts" },
   { label: "based in", value: "Stockholm" },
 ];
+/** What Sina is up to now, without the entries that have no value. */
+export function currentNow(entries: typeof SITE_NOW = SITE_NOW) {
+  return entries.filter(({ value }) => value.trim());
+}
 export const SITE_EMAIL = "contact@sinabastani.dev";
 export const CONTACT_URL = `mailto:${SITE_EMAIL}?subject=Contact%20Request&body=Hello!`;
 

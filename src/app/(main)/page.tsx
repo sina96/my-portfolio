@@ -4,7 +4,7 @@ import Link from "next/link";
 import memojiImage from "@/assets/images/sina-pc-memoji.png";
 import { JsonLd } from "@/lib/jsonLd";
 import { SHARE_IMAGE_SIZE } from "@/lib/shareImage";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_NOW, SITE_STATUS, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS, siteAlternates } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_STATUS, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS, currentNow, siteAlternates } from "@/lib/site";
 import { BlogList } from "./components/BlogList";
 import { HomeHero } from "./components/HomeHero";
 import { HillScene } from "./components/HillScene";
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const now = SITE_NOW.filter(({ value }) => value.trim());
+  const now = currentNow();
   return (
     <>
       <JsonLd value={{

@@ -10,7 +10,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       {since && <p>{posts.length} {posts.length === 1 ? "post" : "posts"} since {since}</p>}
       <ul>
-        <li><Link href="/cv">CV</Link></li>
+        <li><a href="/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a></li>
         <li><a href={CONTACT_URL}>Email</a></li>
         <li><Link href="/system">System</Link></li>
         <li><a href="/feed.xml">RSS</a></li>

@@ -10,8 +10,7 @@
 .site-frame .site-tabs button { margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--muted); }
 .site-frame .site-tabs button:hover { color: var(--ink); }
 .site-frame .site-tabs button[aria-selected="true"] { border-bottom-color: var(--link); color: var(--ink); }
-/* xp.css paints every tab panel as a window. */
-.site-system [role="tabpanel"] { margin: 0; padding: 28px 0 0; border: 0; background: none; box-shadow: none; }
+.site-system [role="tabpanel"] { padding-top: 28px; }
 
 .site-rows { list-style: none; margin: 0; padding: 0; }
 .site-rows li { display: flex; align-items: center; gap: 16px; padding-block: 11px; }

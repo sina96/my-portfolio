@@ -3,9 +3,7 @@ import { IBM_Plex_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { RSS_ALTERNATE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 // All styles load here once, so their order is the same on every page.
-import "xp.css/dist/XP.css";
 import "./(main)/blog.css";
-// Last, so the new frame can undo xp.css's bare element styles.
 import "./(site)/frame.css";
 import "./(site)/system/system.css";
 

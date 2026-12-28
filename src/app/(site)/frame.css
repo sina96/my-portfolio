@@ -27,7 +27,6 @@
   --button: #ffd36b;
   --button-ink: #14204a;
 }
-/* A set scrollbar-color also switches off xp.css's scrollbars, which it applies to every page. */
 html:has(.site-frame) { color-scheme: light; background: #fff; scrollbar-color: #8b9ac0 transparent; -webkit-text-size-adjust: 100%; }
 html[data-theme="dark"]:has(.site-frame) { color-scheme: dark; background: #0b1030; scrollbar-color: #59639a transparent; }
 .site-frame pre, .site-frame .blog-table-scroll { scrollbar-color: inherit; }
@@ -41,7 +40,6 @@ body:has(.site-frame) { margin: 0; }
   border: 0; border-radius: 0; background: none; color: inherit;
   font: inherit; cursor: pointer;
 }
-.site-frame button:not(:disabled):is(:hover, :active, :focus) { box-shadow: none; background: none; }
 .site-skip-link {
   position: absolute; z-index: 1; top: 12px; left: 12px;
   padding: 10px 16px; background: var(--paper); transform: translateY(-200%);

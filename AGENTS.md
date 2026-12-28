@@ -38,7 +38,7 @@ src/
   app/
     layout.tsx                # root: font, pre-paint theme script, all CSS imports except anita's
     not-found.tsx             # editorial 404 with pixel Sina
-    sitemap.ts, robots.ts, opengraph-image.tsx, feed.xml/route.ts, cv.pdf/route.ts, cv.md/route.ts
+    sitemap.ts, robots.ts, opengraph-image.tsx, feed.xml/route.ts, cv.pdf/route.ts, cv.md/route.ts, pgp.asc/route.ts
     admin/[[...path]]/route.ts# Sveltia CMS (HTML, config, editor components) behind adminAccessFailure
     anita/                    # private page, Tailwind, must stay visually unchanged
     (site)/                   # every public page except /anita
@@ -46,7 +46,8 @@ src/
       components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter, SkipLink, IconLinks, PixelSina (clickable mascot), DesktopGlyph (16x16 icons), BlogDate, CopyLink, FeedLink, HashHistory, useFeedback
       page.tsx, home.ts       # homepage: introduction, three newest posts, Now (draft copy)
       cv/                     # page, CVActions, cvPage.ts (draft copy, projects and personal links)
-      contact/                # page
+      contact/                # page, with a plain link to /pgp
+      pgp/                    # page, PgpTool (client), pgp.ts (encrypt, check a signature), CopyKey, pgp.css
       system/                 # page, SystemTabs, NetworkDiagram, SystemGlyph, system.css
       notes/                  # page, feed.xml/route.ts, noteFeedItem.ts
       blog/page.tsx, BlogArchive.tsx, tags/[tag]/page.tsx   # Blog: posts by year, all or by tag
@@ -54,11 +55,12 @@ src/
       blog/article.css        # article typography and code colours (`.blog-post-content`), also used by notes
       hooks/, types/          # useTheme; blog and note types
       utils/                  # hillScene.ts (pure, seeded generator), sanitizeHtml.ts
-      data/                   # blogPosts.ts, blogTags.ts, notes.ts, cv.ts, system.ts (server-side data)
+      data/                   # blogPosts.ts, blogTags.ts, notes.ts, pgpKey.ts, cv.ts, system.ts (server-side data)
   content/blog/*.md           # posts (CMS writes here)
   content/notes/*.md          # notes (CMS writes here)
+  content/pgp/                # public-key.asc, the only copy of Sina's public key
   content/cv/                 # sina-cv.md (source) + sina-cv-pdf.pdf
-tests/                        # content, blogTags, notes, article, cv, hillScene, theme, basicAuth, cfAccess, system
+tests/                        # content, blogTags, notes, pgp, article, cv, hillScene, theme, basicAuth, cfAccess, system
 docs/specs/editorial/         # SPEC.md (current design)
 docs/howto/, docs/changelogs/, docs/archive/   # how-tos, dated change notes, history
 infra/                        # OpenTofu: Cloudflare DNS, email, TLS, Access (state in R2; CI: .github/workflows/infra.yml)
@@ -77,7 +79,7 @@ These cost time during the redesign. Don't regress them.
   everything is off under `prefers-reduced-motion`.
 
 **Styling**
-- `layout.tsx` imports all CSS once, in a fixed order: `article.css`, `frame.css`, `system.css`. `/anita` has its own Tailwind in
+- `layout.tsx` imports all CSS once, in a fixed order: `article.css`, `frame.css`, `system.css`, `pgp.css`. `/anita` has its own Tailwind in
   `anita/anita.css`; `postcss.config.mjs` limits it to that page. After changing CSS loading or that config, confirm `/anita` is
   pixel-identical through all its steps (its pictures are animated, so compare computed styles too).
 - Use the tokens at the top of `frame.css` (`--paper`, `--ink`, `--muted`, `--link`, `--line`, `--code`, `--button`,
@@ -159,6 +161,10 @@ These cost time during the redesign. Don't regress them.
 - Security headers live in `next.config.mjs` (HSTS, `X-Frame-Options: DENY`, nosniff, Referrer- and
   Permissions-Policy, no `X-Powered-By`). Public CSP is enforced in production and report-only in dev;
   it uses Next's nonce-free static rendering policy. `/admin` is excluded from the public CSP.
+- `/pgp` handles private text. It has its own CSP in `next.config.mjs` (this site only), and `PageSpeed` leaves Vercel's script out of a tab
+  that opened there. A CSP and loaded scripts belong to the page load, so link to it with a plain `<a>`, never `next/link`. Nothing typed may reach
+  the address, storage, logs or error messages. `openpgp` has an exact version and loads only when the tool is used.
+- Never add, ask for or read a private PGP key. Guide: `docs/howto/ENCRYPTED_MESSAGES.md`.
 - External links: `target="_blank" rel="noopener noreferrer"`.
 - Cloudflare changes go through `infra/` PRs, not the dashboard (weekly drift check). Never commit
   state, `*.tfvars` or tokens; private emails are `sensitive` variables.

@@ -30,6 +30,8 @@ export default function ContactPage() {
         <h2 id="find-me">Where to find me</h2>
         <IconLinks links={LINKS} />
       </section>
+      {/* A full page load on purpose, so /pgp starts with its own security policy and no scripts from here. */}
+      <p className="site-contact-pgp">Something confidential? <a href="/pgp">Encrypt it first</a>.</p>
     </main>
   );
 }

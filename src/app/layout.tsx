@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono } from "next/font/google";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import { PageSpeed } from "@/lib/PageSpeed";
 import { RSS_ALTERNATE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 // All styles load here once, so their order is the same on every page.
 import "./(site)/blog/article.css";
 import "./(site)/frame.css";
 import "./(site)/system/system.css";
+import "./(site)/pgp/pgp.css";
 
 const ibmPlexMono = IBM_Plex_Mono({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-ibm-plex-mono", display: "swap", preload: false });
 
@@ -65,7 +66,7 @@ export default function RootLayout({
       </head>
       <body>
         {children}
-        {process.env.VERCEL === "1" && <SpeedInsights />}
+        {process.env.VERCEL === "1" && <PageSpeed />}
       </body>
     </html>
   );

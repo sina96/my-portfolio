@@ -1,0 +1,25 @@
+/* Encrypted messages: two text fields, their results and the public key. */
+.site-pgp h2 { margin: 44px 0 10px; font-size: 27px; font-weight: 400; line-height: 1.2; }
+.site-pgp label { display: block; color: var(--muted); }
+.site-pgp textarea {
+  display: block; box-sizing: border-box; width: 100%; margin: 4px 0 0; padding: 12px;
+  border: 1px solid var(--muted); border-radius: 0; background: var(--paper); color: var(--ink);
+  font: inherit; line-height: 1.5; resize: vertical;
+}
+.site-pgp textarea[readonly] { background: var(--code); font-family: var(--mono); font-size: 14px; }
+.site-pgp .site-actions { margin-top: 14px; }
+.site-pgp :disabled { opacity: .6; cursor: not-allowed; }
+.site-pgp-result { margin-top: 26px; }
+.site-pgp-note { padding-inline-start: 14px; border-inline-start: 3px solid var(--link); }
+.site-pgp details { margin-top: 40px; border-block: 1px solid var(--line); padding-block: 6px; }
+.site-pgp summary { min-height: 44px; align-content: center; cursor: pointer; }
+.site-pgp details[open] { padding-bottom: 20px; }
+.site-pgp-answer:not(:empty) { margin-top: 14px; }
+.site-pgp-answer pre { margin: 10px 0 0; padding: 14px; background: var(--code); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.site-pgp-key { margin: 0; }
+.site-pgp-key > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 0 24px; padding-block: 5px; }
+.site-pgp-key dt { color: var(--muted); font-style: italic; }
+.site-pgp-key dd { margin: 0; overflow-wrap: anywhere; }
+.site-pgp-key code { font-family: var(--mono); font-size: 15px; }
+@media (width < 760px) { .site-pgp-key > div { grid-template-columns: minmax(0, 1fr); } }
+@media (scripting: none) { .site-pgp-tool { display: none; } }

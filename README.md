@@ -58,6 +58,7 @@ Project docs are organized by purpose:
 - [Design spec](./docs/specs/editorial/SPEC.md) - how the site looks and behaves
 - [How to add blog posts](./docs/howto/ADDING_BLOG_POSTS.md)
 - [How to add notes](./docs/howto/ADDING_NOTES.md)
+- [Encrypted messages: how they work, and what to do when one arrives](./docs/howto/ENCRYPTED_MESSAGES.md)
 - [Infrastructure (Cloudflare via OpenTofu)](./docs/howto/INFRA.md)
 - [Editorial redesign changelog](./docs/changelogs/2026-12-28-editorial-redesign.md)
 - [XP Hills changelog](./docs/changelogs/2026-11-20-xp-hills.md)

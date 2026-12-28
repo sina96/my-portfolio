@@ -168,6 +168,10 @@ body:has(.site-frame) { margin: 0; }
 .site-projects h3 { margin: 12px 0 2px; font-size: 20px; line-height: 1.3; }
 .site-projects p { margin: 0; }
 
+.site-contact-pgp { margin: 40px 0 0; color: var(--muted); }
+/* Taller tap area without moving the text. */
+.site-contact-pgp a { padding-block: 12px; }
+
 .site-mascot-title { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 14px; }
 .site-mascot-title h1 { margin: 0; }
 .site-sina { position: relative; flex: none; }

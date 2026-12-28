@@ -26,7 +26,8 @@ The rule that holds it together: **every page uses the same frame, with pixel il
 | `/blog/[slug]` | Title, date, article. Then its tags, reply by email, copy link, newer and older posts |
 | `/notes` | Short notes in one stream, newest first. Date as permalink, title, type, text, source link, copy link. Own RSS |
 | `/cv` | Short introduction, CV as PDF or Markdown, latest experience (one client), personal projects (`#projects`) with a picture each, Off the clock |
-| `/contact` | Title with pixel Sina, one sentence, then Email, LinkedIn and GitHub in a row |
+| `/contact` | Title with pixel Sina, one sentence, then Email, LinkedIn and GitHub in a row, and a quiet link to `/pgp` |
+| `/pgp` | Encrypt a message to Sina in the browser, copy it, open an email. Checking a signature is closed by default. Then the public key: address, fingerprint, dates, download, copy |
 | `/system` | "This website" (called System in this spec and the code). Technical colophon with four text tabs: Overview, Network, Security, Updates |
 | 404 | "Page not found" with pixel Sina and links to Home and the Blog. The status is a real 404 |
 

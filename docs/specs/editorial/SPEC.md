@@ -9,7 +9,7 @@ The rule that holds it together: **every page uses the same frame, with pixel il
 ## 1. Frame
 
 - **Order:** hill strip, navigation, content, footer. Normal document scrolling: nothing sticky, no snapping or parallax.
-- **Navigation:** Sina Bastani (`/`), Blog, Notes, Projects (`/#projects`), About, Contact and the theme toggle. The current page is
+- **Navigation:** Sina Bastani (`/`), Blog, Notes, CV, Contact and the theme toggle. The current page is
   underlined and has `aria-current="page"`.
 - **On phones:** name and an icon-only toggle on the first row, the links on the second. No menu button.
 - **Footer:** post count and first year, CV (the PDF), Email, System, RSS, GitHub.
@@ -20,11 +20,11 @@ The rule that holds it together: **every page uses the same frame, with pixel il
 
 | Route | Content |
 | --- | --- |
-| `/` | Clickable pixel Sina, name, role, introduction and tagline; "Email me" is the one filled button. Then the newest post and the newest note side by side, and Projects with a picture each |
+| `/` | Clickable pixel Sina, name, role, introduction and tagline; "Email me" is the one filled button. Then the newest post and the newest note side by side |
 | `/blog` | Posts by year, newest first: date in the margin, linked title, excerpt. RSS icon beside the title |
 | `/blog/[slug]` | Title, date, article. Then reply by email, copy link, newer and older posts |
 | `/notes` | Short notes in one stream, newest first. Date as permalink, title, type, text, source link, copy link. Own RSS |
-| `/about` | Introduction, CV as PDF or Markdown, experience read from the CV, Now, Off the clock. `/cv` redirects here |
+| `/cv` | Short introduction, CV as PDF or Markdown, latest experience (one client), personal projects (`#projects`) with a picture each, Now, Off the clock |
 | `/contact` | Title with pixel Sina, one sentence, then Email, LinkedIn and GitHub in a row |
 | `/system` | Technical colophon with four text tabs: Overview, Network, Security, Updates |
 | 404 | "Page not found" with pixel Sina and links to Home and the Blog. The status is a real 404 |

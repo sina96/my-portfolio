@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Guidance for coding agents working on this repo: Sina Bastani's personal site. It's a Next.js App Router site with a blog,
-notes, an about page with the CV, a contact page and a password-protected Sveltia CMS. The design is quiet and editorial, under
+notes, a CV page, a contact page and a password-protected Sveltia CMS. The design is quiet and editorial, under
 a strip of procedural pixel-art hills.
 
 **Read before UI work:** [`docs/specs/editorial/SPEC.md`](docs/specs/editorial/SPEC.md) is the source of
@@ -44,8 +44,8 @@ src/
     (site)/                   # every public page except /anita
       layout.tsx, siteNav.ts, frame.css   # hill strip, navigation, footer; `.site-` styles and tokens
       components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter, SkipLink, IconLinks, PixelSina (clickable mascot), DesktopGlyph (16x16 icons), BlogDate, CopyLink, FeedLink, HashHistory, useFeedback
-      page.tsx, home.ts       # homepage: introduction, newest post, projects (draft copy and links)
-      about/                  # page, CVActions, about.ts (draft copy and personal links)
+      page.tsx, home.ts       # homepage: introduction, newest post and note (draft copy)
+      cv/                     # page, CVActions, cvPage.ts (draft copy, projects and personal links)
       contact/                # page
       system/                 # page, SystemTabs, NetworkDiagram, SystemGlyph, system.css
       notes/                  # page, feed.xml/route.ts, noteFeedItem.ts
@@ -129,16 +129,12 @@ These cost time during the redesign. Don't regress them.
 - The types are also listed in the CMS config; `tests/notes.test.ts` fails when they differ. A `preSave` hook in the admin
   route repeats the link and text rules, so the CMS refuses an incomplete note. Guide: `docs/howto/ADDING_NOTES.md`.
 
-**About and CV** (`/about`; `/cv` redirects there permanently)
-- The page has its own short copy in `(site)/about/about.ts`, plus employers and assignments read from the CV. It never
-  shows the whole CV; that is what `/cv.pdf` and `/cv.md` are for.
-- Source: `src/content/cv/sina-cv.md` (OhMyCV frontmatter: name, role, links). `data/cv.ts` parses it into header,
-  experience and copy-safe Markdown. `/cv.md` serves that Markdown, and "Copy Markdown" fetches the same address.
-- Expected Markdown shape (keep it when you replace the CV with a new export):
-  - Experience comes from every `## … Experience` section, in file order.
-  - `**Employer**` or `**Employer** — Role` starts an employer; `### Client — Team` below it is an assignment.
-  - Below each: `~ dates | place` (only the years are shown), `*Role*`, and bullets (only the first is shown, so put
-    the best one first).
+**CV** (`/cv`)
+- The page has its own short copy in `(site)/cv/cvPage.ts`: introduction, latest experience (one client), personal projects and
+  "Off the clock". It never shows the whole CV; that is what `/cv.pdf` and `/cv.md` are for. When a job changes, update the page
+  copy, the CV source and the PDF. Say who the employer is and who the client is.
+- Source: `src/content/cv/sina-cv.md` (OhMyCV frontmatter: name, role, links). `data/cv.ts` turns it into copy-safe Markdown.
+  `/cv.md` serves that Markdown, and "Copy Markdown" fetches the same address.
 - **Phone numbers must never reach the web page or the public Markdown** (tests cover this). The PDF
   (`/cv.pdf`) is served unchanged. HTML comments are removed from the Markdown.
 

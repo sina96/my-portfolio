@@ -23,7 +23,6 @@ const nextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
-      { source: "/cv", destination: "/about", permanent: true },
       { source: "/availability", destination: "/contact", permanent: true },
     ];
   },

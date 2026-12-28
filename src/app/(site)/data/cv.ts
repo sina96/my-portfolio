@@ -10,22 +10,8 @@ export interface CVLink {
   kind: "email" | "github" | "site";
 }
 
-export interface CVAssignment {
-  name: string;
-  /** "2023 – 2025", "2025 – now" or "2021". */
-  years: string;
-  role: string;
-  /** The first bullet of the entry. */
-  summary: string;
-}
-
-export interface CVEmployer extends CVAssignment {
-  assignments: CVAssignment[];
-}
-
 export interface CVData {
   header: { name: string; role: string; links: CVLink[] };
-  experience: CVEmployer[];
   copyMarkdown: string;
 }
 
@@ -90,55 +76,8 @@ function parseHeader(data: Record<string, unknown>): CVData["header"] {
   return { name, role, links };
 }
 
-/** "06/2025 - *Present*" becomes "2025 – now". Months and places are left to the full CV. */
-function formatYears(meta: string): string {
-  const years: string[] = meta.match(/\b(?:19|20)\d{2}\b/g) ?? [];
-  if (/present/i.test(meta)) years.push("now");
-  return [...new Set(years)].join(" – ");
-}
-
-/** Inline Markdown to plain text. Checked again for phones, because removing markup can join a number up. */
-function plainText(value: string): string {
-  return removePhones(cleanText(value.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[*`]/g, ""))).trim();
-}
-
-/**
- * Reads employers and their assignments from every "… Experience" section, in file order. An employer is a
- * bold line, with an optional role after an em dash; the `###` entries below it are its assignments.
- */
-function parseExperience(body: string): CVEmployer[] {
-  const employers: CVEmployer[] = [];
-  let inExperience = false;
-  let current: CVAssignment | undefined;
-  for (const line of body.split("\n").map((value) => value.trim())) {
-    const section = /^##\s+(.+)$/.exec(line);
-    if (section) {
-      inExperience = /\bexperiences?\b/i.test(section[1]);
-      current = undefined;
-      continue;
-    }
-    if (!inExperience) continue;
-    const employer = /^\*\*(.+?)\*\*(?:\s+—\s+(.+))?$/.exec(line);
-    const assignment = /^###\s+(.+)$/.exec(line);
-    if (employer || (assignment && !employers.length)) {
-      const entry = { name: plainText((employer ?? assignment)![1]), years: "", role: plainText(employer?.[2] ?? ""), summary: "", assignments: [] };
-      employers.push(entry);
-      current = entry;
-    } else if (assignment) {
-      current = { name: plainText(assignment[1]), years: "", role: "", summary: "" };
-      employers[employers.length - 1].assignments.push(current);
-    } else if (current) {
-      const role = /^\*([^*]+)\*$/.exec(line);
-      if (line.startsWith("~")) current.years ||= formatYears(line);
-      else if (role) current.role ||= plainText(role[1]);
-      else if (line.startsWith("- ")) current.summary ||= plainText(line.slice(2));
-    }
-  }
-  return employers;
-}
-
 function emptyCV(): CVData {
-  return { header: { name: SITE_NAME, role: "", links: [] }, experience: [], copyMarkdown: `# ${SITE_NAME}` };
+  return { header: { name: SITE_NAME, role: "", links: [] }, copyMarkdown: `# ${SITE_NAME}` };
 }
 
 /** Parses the public résumé without carrying phone details into the page or the public Markdown. */
@@ -154,7 +93,7 @@ export function parseCV(source: string): CVData {
       header.role,
       header.links.map(({ label, href }) => `- [${label.replace(/[\[\]\\]/g, "\\$&")}](<${href}>)`).join("\n"),
     ].filter(Boolean).join("\n\n");
-    return { header, experience: parseExperience(body), copyMarkdown: [copyHeader, body].filter(Boolean).join("\n\n") };
+    return { header, copyMarkdown: [copyHeader, body].filter(Boolean).join("\n\n") };
   } catch {
     console.warn("[CV] Unable to parse the résumé; using the fallback.");
     return emptyCV();

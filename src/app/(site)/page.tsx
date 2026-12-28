@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { BlogDate } from "@/app/(site)/components/BlogDate";
 import { getAllBlogPosts } from "@/app/(site)/data/blogPosts";
@@ -8,7 +7,7 @@ import { JsonLd } from "@/lib/jsonLd";
 import { SHARE_IMAGE_SIZE } from "@/lib/shareImage";
 import { CONTACT_URL, NOTES_LINE, SITE_DESCRIPTION, SITE_NAME, SITE_ROLE_LINE, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS, siteAlternates } from "@/lib/site";
 import { PixelSina } from "./components/PixelSina";
-import { HOME_GREETINGS, HOME_INTRO, PROJECTS } from "./home";
+import { HOME_GREETINGS, HOME_INTRO } from "./home";
 
 export const metadata: Metadata = {
   title: { absolute: SITE_NAME },
@@ -49,8 +48,8 @@ export default function HomePage() {
             <p className="site-quip">{SITE_TAGLINE}</p>
             <div className="site-actions">
               <a className="site-button site-button-main" href={CONTACT_URL}>Email me</a>
-              <Link href="/about">About me</Link>
-              <Link href="/#projects">Projects</Link>
+              <Link href="/cv">My CV</Link>
+              <Link href="/cv#projects">Projects</Link>
             </div>
           </div>
         </section>
@@ -74,21 +73,6 @@ export default function HomePage() {
             <Link className="site-more" href="/notes">All notes</Link>
           </section>}
         </div>
-        <section id="projects" aria-labelledby="projects-title">
-          <h2 id="projects-title">Projects</h2>
-          <ul className="site-projects">
-            {PROJECTS.map(({ name, text, image, alt, href, linkLabel }) => (
-              <li key={name}>
-                <Image src={image} alt={alt} sizes="(width < 760px) 100vw, 330px" />
-                <h3>{name}</h3>
-                <p>{text}</p>
-                {href.startsWith("/")
-                  ? <Link href={href}>{linkLabel}</Link>
-                  : <a href={href} target="_blank" rel="noopener noreferrer">{linkLabel}</a>}
-              </li>
-            ))}
-          </ul>
-        </section>
       </main>
     </>
   );

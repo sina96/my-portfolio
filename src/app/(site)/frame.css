@@ -108,11 +108,9 @@ body:has(.site-frame) { margin: 0; }
 .site-intro { margin: 0 0 14px; font-size: 21px; line-height: 1.5; text-wrap: pretty; }
 .site-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
 .site-actions [role="status"] { color: var(--muted); }
-.site-about h2 { margin: 0 0 14px; font-size: 27px; font-weight: 400; line-height: 1.2; }
-.site-about > section { margin-top: 52px; }
-.site-about :is(h3, h4) { margin: 0; font-size: 20px; line-height: 1.35; }
-.site-about h4 { font-size: 18px; }
-.site-employer + .site-employer { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
+.site-cv h2 { margin: 0 0 14px; font-size: 27px; font-weight: 400; line-height: 1.2; }
+.site-cv > section { margin-top: 52px; scroll-margin-top: 24px; }
+.site-job h3 { margin: 0; font-size: 20px; line-height: 1.35; }
 /* Years hang in the margin column like the dates in the blog archive. */
 .site-job { display: grid; grid-template-columns: calc(var(--margin-column) - var(--gutter)) minmax(0, 1fr); gap: 0 var(--gutter); margin-inline-start: calc(-1 * var(--margin-column)); }
 .site-job + .site-job { margin-top: 20px; }
@@ -137,9 +135,9 @@ body:has(.site-frame) { margin: 0; }
 .site-icon-links li span { display: block; color: var(--muted); font-size: 15px; line-height: 1.4; }
 
 .site-frame:has(.site-home) .site-hills { height: 144px; }
-.site-home > * + * { margin-top: 52px; scroll-margin-top: 24px; }
+.site-home > * + * { margin-top: 52px; }
 .site-home h2 { margin: 0 0 4px; font-size: 27px; font-weight: 400; line-height: 1.2; }
-:is(.site-home, .site-text-links) a:not(.site-button) { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+:is(.site-home, .site-text-links, .site-projects) a:not(.site-button) { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 .site-hello { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px 24px; margin-inline-start: -136px; }
 .site-hello-name { align-self: center; }
 .site-hello-name h1 { margin: 0 0 4px; }
@@ -250,7 +248,7 @@ body:has(.site-frame) { margin: 0; }
   .site-contact .site-icon-links li { flex-direction: column; align-items: flex-start; gap: 6px; }
   .site-contact .site-icon-links li span:not(.site-selectable) { display: none; }
   .site-contact .site-icon-links li .site-selectable { font-size: 14px; }
-  .site-about > section, .site-pair { margin-top: 40px; }
+  .site-cv > section, .site-pair { margin-top: 40px; }
   .site-pair { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 28px; }
 }
 

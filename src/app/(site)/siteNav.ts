@@ -2,8 +2,7 @@
 export const SITE_NAV = [
   { href: "/blog", label: "Blog" },
   { href: "/notes", label: "Notes" },
-  { href: "/#projects", label: "Projects" },
-  { href: "/about", label: "About" },
+  { href: "/cv", label: "CV" },
   { href: "/contact", label: "Contact" },
 ] as const;
 

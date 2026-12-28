@@ -1,4 +1,4 @@
-// Pixel-art technique and palettes ported from docs/specs/xp-hills/sketch.html.
+// Pixel-art technique and palettes ported from docs/archive/xp-hills/sketch.html.
 const W = 200, H = 125, S = 8;                       // grid cells, px per cell (viewBox 1600x1000)
 const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
 const th = (x: number, y: number) => (BAYER[y & 3][x & 3] + 0.5) / 16;

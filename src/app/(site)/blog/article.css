@@ -41,9 +41,8 @@
 .blog-post-content :is(pre, code) {
   color: var(--syntax-text);
   background: var(--code);
+  font-family: var(--mono);
 }
-/* xp.css sets a DOS font on everything inside pre and code. */
-.blog-post-content :is(pre, code), .blog-post-content :is(pre, code) * { font-family: var(--mono); }
 .blog-post-content :not(pre) > code { padding: .12em .3em; font-size: .84em; }
 .blog-post-content pre { margin: 0 0 1.3em; padding: 16px; overflow-x: auto; white-space: pre; font-size: 14px; line-height: 1.6; }
 .blog-post-content hr { border: 0; border-top: 1px solid var(--line); margin-block: 2rem; }

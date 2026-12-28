@@ -58,13 +58,9 @@ export const SYSTEM = {
   },
 } as const;
 
-export type Provider = "you" | "cloudflare" | "vercel" | "github" | "app";
-
 export interface FlowStep {
   icon: SystemGlyphName;
   label: string;
-  /** Who runs this step. */
-  provider: Provider;
   by: string;
 }
 
@@ -72,21 +68,21 @@ export const NETWORK: Readonly<Record<"visitor" | "admin", { label: string; step
   visitor: {
     label: "Visitor",
     steps: [
-      { icon: "desktop", label: "Browser", provider: "you", by: "Anyone" },
-      { icon: "cloud", label: "DNS", provider: "cloudflare", by: "Cloudflare" },
-      { icon: "globe", label: "Edge", provider: "vercel", by: "Vercel" },
-      { icon: "home", label: "Site", provider: "app", by: "Next.js" },
+      { icon: "desktop", label: "Browser", by: "Anyone" },
+      { icon: "cloud", label: "DNS", by: "Cloudflare" },
+      { icon: "globe", label: "Edge", by: "Vercel" },
+      { icon: "home", label: "Site", by: "Next.js" },
     ],
   },
   admin: {
     label: "Admin",
     steps: [
-      { icon: "desktop", label: "Browser", provider: "you", by: "Me" },
-      { icon: "shield", label: "Access", provider: "cloudflare", by: "Cloudflare" },
-      { icon: "key", label: "JWT check", provider: "app", by: "Next.js" },
-      { icon: "blog", label: "CMS", provider: "app", by: "Sveltia" },
-      { icon: "github", label: "Commit", provider: "github", by: "GitHub" },
-      { icon: "globe", label: "Deploy", provider: "vercel", by: "Vercel" },
+      { icon: "desktop", label: "Browser", by: "Me" },
+      { icon: "shield", label: "Access", by: "Cloudflare" },
+      { icon: "key", label: "JWT check", by: "Next.js" },
+      { icon: "blog", label: "CMS", by: "Sveltia" },
+      { icon: "github", label: "Commit", by: "GitHub" },
+      { icon: "globe", label: "Deploy", by: "Vercel" },
     ],
   },
 };

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { DesktopGlyph } from "@/app/(main)/components/DesktopIcon";
 import { getCVContent } from "@/app/(main)/data/cv";
 import { currentNow, SITE_NAME, siteAlternates } from "@/lib/site";
+import { IconLinks } from "../components/IconLinks";
 import { ABOUT_INTRO, OFF_THE_CLOCK } from "./about";
 import { CVActions } from "./CVActions";
 
@@ -21,7 +21,7 @@ export default function AboutPage() {
   return (
     <main id="main" className="site-main site-about" tabIndex={-1}>
       <h1>About me</h1>
-      {ABOUT_INTRO.map((paragraph) => <p key={paragraph} className="site-about-intro">{paragraph}</p>)}
+      {ABOUT_INTRO.map((paragraph) => <p key={paragraph} className="site-intro">{paragraph}</p>)}
       <CVActions />
 
       {experience.length > 0 && (
@@ -61,17 +61,7 @@ export default function AboutPage() {
         )}
         <section aria-labelledby="off-the-clock">
           <h2 id="off-the-clock">Off the clock</h2>
-          <ul>
-            {OFF_THE_CLOCK.map(({ label, detail, href, icon }) => (
-              <li key={label}>
-                <DesktopGlyph icon={icon} size={32} />
-                <div>
-                  <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>
-                  <span>{detail}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <IconLinks links={OFF_THE_CLOCK} />
         </section>
       </div>
     </main>

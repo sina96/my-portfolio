@@ -18,6 +18,7 @@ export function currentNow(entries: typeof SITE_NOW = SITE_NOW) {
   return entries.filter(({ value }) => value.trim());
 }
 export const SITE_EMAIL = "contact@sinabastani.dev";
+export const SITE_CONTACT_LINE = "Fun project ideas? AI psychosis? Need a rant buddy? I’ll reply in a day or two.";
 export const CONTACT_URL = `mailto:${SITE_EMAIL}?subject=Contact%20Request&body=Hello!`;
 
 export const RSS_ALTERNATE = {

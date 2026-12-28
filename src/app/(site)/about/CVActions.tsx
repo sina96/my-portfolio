@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useFeedback } from "../components/useFeedback";
 
 async function loadMarkdown(): Promise<Blob> {
   const response = await fetch("/cv.md");
@@ -10,13 +10,7 @@ async function loadMarkdown(): Promise<Blob> {
 
 /** The full CV, to read, keep or paste. */
 export function CVActions() {
-  const [feedback, setFeedback] = useState("");
-
-  useEffect(() => {
-    if (!feedback) return;
-    const timer = window.setTimeout(() => setFeedback(""), 4000);
-    return () => window.clearTimeout(timer);
-  }, [feedback]);
+  const [feedback, setFeedback] = useFeedback();
 
   async function copy(): Promise<void> {
     try {
@@ -29,7 +23,7 @@ export function CVActions() {
   }
 
   return (
-    <div className="site-cv-actions" role="group" aria-label="My CV">
+    <div className="site-actions" role="group" aria-label="My CV">
       <a className="site-button site-button-main" href="/cv.pdf" target="_blank" rel="noopener noreferrer">CV as PDF</a>
       <a className="site-button" href="/cv.md" download="Sina-Bastani-CV.md">Download Markdown</a>
       <button type="button" className="site-button" onClick={() => void copy()}>Copy Markdown</button>

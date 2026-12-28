@@ -98,9 +98,9 @@ body:has(.site-frame) { margin: 0; }
 }
 .site-frame .site-button:hover { text-decoration: underline; }
 .site-frame .site-button-main { border-color: var(--button); background: var(--button); color: var(--button-ink); font-weight: 700; }
-.site-about-intro { margin: 0 0 14px; font-size: 21px; line-height: 1.5; }
-.site-cv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
-.site-cv-actions [role="status"] { color: var(--muted); }
+.site-intro { margin: 0 0 14px; font-size: 21px; line-height: 1.5; text-wrap: pretty; }
+.site-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
+.site-actions [role="status"] { color: var(--muted); }
 .site-about h2 { margin: 0 0 14px; font-size: 27px; font-weight: 400; line-height: 1.2; }
 .site-about > section { margin-top: 52px; }
 .site-about :is(h3, h4) { margin: 0; font-size: 20px; line-height: 1.35; }
@@ -113,17 +113,54 @@ body:has(.site-frame) { margin: 0; }
 .site-job p { margin: 2px 0 0; }
 .site-job .site-job-role { color: var(--muted); }
 .site-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 52px; padding-top: 32px; border-top: 1px solid var(--line); }
-.site-pair dl, .site-pair ul { list-style: none; margin: 0; padding: 0; }
+.site-pair dl { margin: 0; }
 .site-pair dl > div + div { margin-top: 12px; }
 .site-pair dt { color: var(--muted); font-size: 15px; font-style: italic; line-height: 1.4; }
 .site-pair dd { margin: 0; line-height: 1.4; }
-.site-pair li { position: relative; display: flex; align-items: center; gap: 16px; min-height: 44px; }
-.site-pair li + li { margin-top: 14px; }
-.site-pair li svg { flex: none; }
-.site-pair li a { font-size: 19px; line-height: 1.3; }
+
+.site-icon-links { list-style: none; margin: 0; padding: 0; }
+.site-icon-links li { position: relative; display: flex; align-items: center; gap: 16px; min-height: 44px; }
+.site-icon-links li + li { margin-top: 14px; }
+.site-icon-links li svg { flex: none; }
+.site-icon-links li a { font-size: 19px; line-height: 1.3; }
 /* The whole row opens the link, icon and description included. */
-.site-pair li a::after { content: ""; position: absolute; inset: 0; }
-.site-pair li span { display: block; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.site-icon-links li a::after { content: ""; position: absolute; inset: 0; }
+.site-icon-links li span { display: block; color: var(--muted); font-size: 15px; line-height: 1.4; }
+
+.site-contact-title { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 14px; }
+.site-contact-title h1 { margin: 0; }
+.site-sina { position: relative; flex: none; }
+.site-sina button { display: block; -webkit-tap-highlight-color: transparent; }
+.site-sina svg { display: block; width: 72px; height: 72px; }
+.site-sina-greeting:not(:empty) {
+  position: absolute; top: 14px; left: calc(100% + 10px);
+  padding: 3px 8px; border: 1px solid #14204a; border-radius: 4px;
+  background: #fffbe8; color: #14204a;
+  font: 13px/1.3 var(--mono); white-space: nowrap; pointer-events: none;
+}
+.site-sina-greeting:not(:empty)::before {
+  content: ""; position: absolute; top: 8px; left: -5px; width: 8px; height: 8px;
+  border: solid #14204a; border-width: 0 0 1px 1px; background: inherit; transform: rotate(45deg);
+}
+.site-mini-wave { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .site-mini-face:has(+ .site-mini-wave) { animation: site-mini-pop 600ms steps(1); }
+  .site-mini-wave { animation: site-mini-wave 600ms steps(1); }
+}
+@keyframes site-mini-pop {
+  0%, 75% { transform: translateY(-2px); }
+  100% { transform: none; }
+}
+@keyframes site-mini-wave {
+  0% { visibility: visible; transform: translate(-1px, 0); }
+  25% { transform: translate(0, -2px); }
+  50% { transform: translate(-1px, 0); }
+  75% { transform: translate(0, -2px); }
+  100% { visibility: hidden; }
+}
+.site-contact h2 { margin: 44px 0 14px; font-size: 27px; font-weight: 400; line-height: 1.2; }
+.site-contact .site-icon-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.site-contact .site-icon-links li { margin: 0; }
 
 .site-article-actions { margin-top: 40px; color: var(--muted); }
 .site-article-share { display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; }
@@ -154,16 +191,29 @@ body:has(.site-frame) { margin: 0; }
   .site-theme svg { width: 18px; height: 18px; }
   .site-theme > span > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .site-main { padding-top: 14px; }
-  .site-about-intro { font-size: 19px; }
+  .site-intro { font-size: 19px; }
+  .site-contact-title { gap: 10px; margin-bottom: 10px; }
+  .site-sina svg { width: 48px; height: 48px; }
+  .site-sina-greeting:not(:empty) { top: 4px; }
+  /* Still one row: the icon goes above the name, without the description. */
+  .site-contact .site-icon-links { gap: 12px; }
+  .site-contact .site-icon-links li { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .site-contact .site-icon-links li span { display: none; }
   .site-about > section, .site-pair { margin-top: 40px; }
   .site-pair { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 28px; }
+}
+
+/* No room beside the title: the bubble goes above. */
+@media (width < 350px) {
+  .site-sina-greeting:not(:empty) { top: auto; bottom: calc(100% + 2px); left: 50%; transform: translateX(-50%); }
+  .site-sina-greeting:not(:empty)::before { display: none; }
 }
 
 @media print {
   /* A dark color scheme would also darken the paper's margins. */
   html:has(.site-frame) { color-scheme: light !important; }
   .site-frame { min-height: 0; font-size: 11pt; }
-  .site-header, .site-skip-link, .site-footer, .site-article-actions, .site-cv-actions, .blog-shot span { display: none !important; }
+  .site-header, .site-skip-link, .site-footer, .site-article-actions, .site-actions, .site-sina, .blog-shot span { display: none !important; }
   .site-main { max-width: none; padding: 0; }
   html:has(.site-frame), .site-frame, .site-frame .site-main * { background: #fff !important; color: #000 !important; }
   .site-main :is(h1, h2, h3, h4, h5, h6) { break-after: avoid; }

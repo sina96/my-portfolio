@@ -8,7 +8,7 @@ contact/availability page, and a password-protected Sveltia CMS.
 truth for the design and behaviour. Keep it in sync when you change behaviour.
 
 The site is moving from the XP desktop to a quieter editorial frame, one page at a time. `(main)` holds the
-XP pages, `(site)` the new ones (so far `/blog`, `/blog/[slug]` and `/about`). Rules for the new frame are under "Editorial frame".
+XP pages, `(site)` the new ones (so far `/blog`, `/blog/[slug]`, `/about` and `/contact`). Rules for the new frame are under "Editorial frame".
 
 ## Commands
 
@@ -47,14 +47,15 @@ src/
     anita/                    # private page, Tailwind, must stay visually unchanged
     (site)/                   # the editorial frame (new pages)
       layout.tsx, siteNav.ts, frame.css   # hill strip, navigation, footer; `.site-` styles and tokens
-      components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter, SkipLink
+      components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter, SkipLink, IconLinks, useFeedback
       about/                  # page, CVActions, about.ts (draft copy and personal links)
+      contact/                # page, PixelSina (clickable mascot)
       blog/page.tsx           # Blog: posts by year
       blog/[slug]/            # article page, ArticleActions, articleHtml, imageSize, share image
     (main)/                   # the XP desktop
       XpShell.tsx, layout.tsx # shell + window manager for all public pages
       page.tsx                # landing: sina.exe over the hill, Latest posts, About me
-      blog/ (unused inbox), contact/ (CardTable mascot and slots), availability/
+      blog/ (unused inbox), contact/ (unused ContactWindows), availability/
       system/                 # page, SystemDialog, SystemTabs, NetworkDiagram, SystemGlyph, SystemMark
       components/             # HillScene, XpWindow(+Manager), Taskbar, TaskPane, DesktopNavigation,
                               # HomeHero, DesktopIcon, XpNavLink, TrayBalloon, PixelDesk (parked), BlogList, AvailabilityWidget, navPlaces, returnPath
@@ -170,7 +171,7 @@ These cost time during the redesign. Don't regress them.
   all failed sources fall back to mock data; failed loads are logged once per retry window. The API
   deduplicates source fetches across weeks. Healthy CDN responses cache for five minutes; partial or
   mock responses cache for at most one minute.
-- `/contact` mounts the widget on first "View availability" and keeps its state. `/availability` shows it directly.
+- `/availability` shows the widget. Nothing links there any more, and `/contact` never requests the API.
 
 ## Security rules
 

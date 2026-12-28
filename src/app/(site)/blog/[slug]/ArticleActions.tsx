@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { BlogPost } from "@/app/(main)/types/blog";
 import { SITE_EMAIL, SITE_URL } from "@/lib/site";
+import { useFeedback } from "../../components/useFeedback";
 
 type PostLink = Pick<BlogPost, "slug" | "title">;
 
@@ -16,13 +16,7 @@ interface ArticleActionsProps {
 /** What to do after reading: reply, share, or read something else. */
 export function ArticleActions({ post, older, newer }: Readonly<ArticleActionsProps>) {
   const { slug, title } = post;
-  const [feedback, setFeedback] = useState("");
-
-  useEffect(() => {
-    if (!feedback) return;
-    const timer = window.setTimeout(() => setFeedback(""), 2200);
-    return () => window.clearTimeout(timer);
-  }, [feedback]);
+  const [feedback, setFeedback] = useFeedback(2200);
 
   async function copyLink(): Promise<void> {
     try {

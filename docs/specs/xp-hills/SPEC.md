@@ -82,7 +82,7 @@ keep native scroll restoration.
 
 ## 3. Navigation
 
-**XP pages** (landing, Contact, System, Availability and 404):
+**XP pages** (landing, System, Availability and 404):
 - **Primary taskbar** is pinned at the bottom on desktop and mobile. Start lists Home, Blog, About,
   Contact, System, RSS, LinkedIn, GitHub, Restore all windows (when needed), and ©. The tray has the theme
   toggle and clock; the taskbar and the content padding account for the safe area.
@@ -131,7 +131,7 @@ tray hint points to Start → Restore all windows; Home also restores all window
 | `/` | `sina.exe` glass window over the hill; content view: Latest posts, then About me |
 | `/blog` | Editorial frame, not an XP window: Blog, all posts by year, RSS |
 | `/blog/[slug]` | Editorial frame, not an XP window: hill strip, navigation, title, date, article, then reply, copy link, newer/older |
-| `/contact` | `klondike.exe` card table and contact shortcuts; availability behind a toggle |
+| `/contact` | Editorial frame: title with pixel Sina, one sentence, Email, LinkedIn and GitHub |
 | `/about` | Editorial frame: introduction, CV as PDF or Markdown, experience, Now, Off the clock. `/cv` redirects here |
 | `/availability` | Availability calendar window; ← Contact · Home |
 | `/system` | System Properties dialog: General, Network, Security, Automatic Updates tabs; OK · Cancel · Apply |
@@ -157,16 +157,11 @@ and the excerpt. The page itself scrolls; there are no folders, preview or read 
 without JavaScript. An RSS icon sits beside the title. Posts end with Reply (mailto), Copy link (canonical
 URL) and newer/older posts.
 
-**Contact**: the `klondike.exe` body uses the same green felt in both themes, with a decorative
-Deal · Options · Help menu. The slot groups contain a mix of outlined empties and original cream
-pixel cards, including small built piles. There are four slots per side on desktop, three below
-760px, and two below 330px. Original pixel Sina (40px desktop, 56px mobile) sits between the groups,
-pops up and waves on activation, rotating a short live-region
-greeting; reduced motion shows only the greeting. Copy and actions sit on the felt. Contact has
-no status bar. The pixel desk is parked (component, CSS and tests retained).
-- “hit me up” is the main mail action. Email, LinkedIn, GitHub and Instagram also have original
-  pixel-art shortcuts on the window body, in one row at 340px and wider. Letterboxd and Spotify sit under “Off the clock:” as two short lines.
-- “View availability” toggles a second window; Home · Blog are the bottom navigation links.
+**Contact**: the editorial frame. The title with pixel Sina beside it, one sentence, and "Where to find me": Email,
+LinkedIn and GitHub in one row with pixel icons (on phones the icon sits above the name, without the description). Pixel Sina has
+no background, waves on activation and shows a short rotating live-region greeting in a speech bubble, beside
+the sprite or above it below 350px. Reduced motion shows only the greeting. No cards, visible address or
+availability. The pixel desk is parked (component, CSS and tests retained).
 
 **About**: the editorial frame. A short introduction, then CV as PDF, Download Markdown and Copy Markdown
 near the top. Experience comes from the CV source, grouped by employer: years (in the margin on wide

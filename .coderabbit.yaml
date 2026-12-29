@@ -1,7 +1,18 @@
-# CodeRabbit review settings. Generated/binary files are skipped so reviews focus on code.
+# CodeRabbit review settings. Generated files, binaries and written content are skipped so reviews focus on code.
 reviews:
   path_filters:
     - "!bun.lock"
     - "!**/*.pdf"
     - "!**/*.png"
     - "!**/*.jpg"
+    - "!src/content/**"
+    - "!docs/changelogs/**"
+    # Deleted in the editorial redesign (#30), which is over the 100-file limit with them. Remove these after the merge.
+    # "?main?" is the "(main)" folder: brackets have a meaning of their own in these patterns.
+    - "!docs/archive/**"
+    - "!docs/specs/xp-hills/**"
+    - "!src/app/?main?/**"
+    - "!src/app/api/availability/**"
+    - "!tests/availabilityCache.test.ts"
+    - "!tests/blogMail.test.ts"
+    - "!tests/pixelDesk.test.ts"

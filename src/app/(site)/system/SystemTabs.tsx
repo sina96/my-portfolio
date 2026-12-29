@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 
-export type SystemTabId = "general" | "network" | "security" | "updates";
+type SystemTabId = "general" | "network" | "security" | "updates";
 
 interface SystemTabsProps {
   tabs: ReadonlyArray<{ id: SystemTabId; label: string; content: ReactNode }>;

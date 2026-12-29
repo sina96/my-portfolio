@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { DesktopGlyph } from "@/app/(site)/components/DesktopGlyph";
+import { PixelGlyph } from "@/app/(site)/components/PixelGlyph";
 import { AUTOMATION, getBuildInfo, SECURITY_CHECKS, SECURITY_SCANS, SYSTEM } from "@/app/(site)/data/system";
 import type { BuildInfo, IconItem, SecurityCheck } from "@/app/(site)/data/system";
 import { shareTags } from "@/lib/shareTags";
 import { SITE_NAME, siteAlternates } from "@/lib/site";
 import { NetworkDiagram } from "./NetworkDiagram";
-import { SystemGlyph } from "./SystemGlyph";
 import { SystemTabs } from "./SystemTabs";
 
 const title = "Sina’s website";
@@ -29,7 +28,7 @@ function ExternalLink({ href, children }: Readonly<{ href: string; children: Rea
 }
 
 function Row({ icon, children }: Readonly<{ icon: IconItem["icon"]; children: ReactNode }>) {
-  return <li><SystemGlyph icon={icon} size={32} /><div>{children}</div></li>;
+  return <li><PixelGlyph icon={icon} size={32} /><div>{children}</div></li>;
 }
 
 function Rows({ items }: Readonly<{ items: readonly IconItem[] }>) {
@@ -115,7 +114,7 @@ export default function SystemPage() {
     <main id="main" className="site-main site-system" tabIndex={-1}>
       <div className="site-mascot-title">
         <h1>{title}</h1>
-        <DesktopGlyph icon="desktop" size={48} />
+        <PixelGlyph icon="desktop" size={48} />
       </div>
       <p className="site-intro">{INTRO}</p>
       {/* The ids are also the page's hash links, so "general" stays. */}

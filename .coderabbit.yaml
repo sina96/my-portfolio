@@ -6,6 +6,7 @@ reviews:
     - "!**/*.png"
     - "!**/*.jpg"
     - "!**/*.woff"
+    - "!**/LICENSE"
     - "!src/content/**"
     - "!docs/changelogs/**"
     # Deleted in the editorial redesign (#30), which is over the 100-file limit with them. Remove these after the merge.

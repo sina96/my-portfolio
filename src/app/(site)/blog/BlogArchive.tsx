@@ -31,7 +31,7 @@ export function BlogArchive({ tag }: Readonly<{ tag?: BlogTag }>) {
           <ul>
             {entries.map(({ slug, title, date, excerpt }) => (
               <li key={slug}>
-                <BlogDate date={date} className="site-date" hideYear />
+                <BlogDate date={date} hideYear />
                 <div>
                   <Link href={`/blog/${slug}`}>{title}</Link>
                   <p>{excerpt}</p>

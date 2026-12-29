@@ -2,7 +2,7 @@
 
 export type Theme = "light" | "dark";
 
-export const THEME_TRANSITION_MS = 1500;
+const THEME_TRANSITION_MS = 1500;
 const FRAME_MS = THEME_TRANSITION_MS / 10;
 interface ThemeTransition { target: Theme; started: number; from: number; to: number }
 

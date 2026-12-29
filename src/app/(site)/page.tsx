@@ -52,7 +52,7 @@ export default function HomePage() {
               {latest.map(({ slug, title, date }) => (
                 <li key={slug}>
                   <Link href={`/blog/${slug}`}>{title}</Link>
-                  <BlogDate date={date} className="site-date" />
+                  <BlogDate date={date} />
                 </li>
               ))}
             </ul>

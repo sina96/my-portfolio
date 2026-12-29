@@ -29,7 +29,7 @@ export default function NotesPage() {
       {notes.map(({ slug, title, date, type, url, html }) => (
         <article key={slug} id={slug} className="site-note" aria-labelledby={`${slug}:title`}>
           <Link className="site-note-date" href={notePath(slug)} aria-label={`Permalink to ${title}`}>
-            <BlogDate date={date} className="site-date" />
+            <BlogDate date={date} />
           </Link>
           <div>
             {/* A filename can't contain a colon, so this never equals another note's id. */}

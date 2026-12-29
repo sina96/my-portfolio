@@ -45,12 +45,12 @@ src/
     anita/                    # private page, Tailwind, must stay visually unchanged
     (site)/                   # every public page except /anita
       layout.tsx, siteNav.ts, frame.css   # hill strip, navigation, footer; `.site-` styles and tokens
-      components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter, SkipLink, IconLinks, PixelSina (clickable mascot) + pixelSinaArt, DesktopGlyph (16x16 icons), BlogDate, CopyLink, FeedLink, HashHistory, useFeedback
+      components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter, SkipLink, IconLinks, PixelSina (clickable mascot) + pixelSinaArt, PixelGlyph (16x16 icons), BlogDate, CopyLink, FeedLink, HashHistory, useFeedback
       page.tsx, home.ts       # homepage: introduction, three newest posts, Now (draft copy)
       cv/                     # page, CVActions, cvPage.ts (draft copy, projects and personal links)
       contact/                # page, with a plain link to /pgp
       pgp/                    # page, PgpTool (client), pgp.ts (encrypt, check a signature), CopyKey, pgp.css
-      system/                 # page, SystemTabs, NetworkDiagram, SystemGlyph, system.css
+      system/                 # page, SystemTabs, NetworkDiagram, system.css
       notes/                  # page, feed.xml/route.ts, noteFeedItem.ts
       blog/page.tsx, BlogArchive.tsx, tags/[tag]/page.tsx   # Blog: posts by year, all or by tag
       blog/[slug]/            # article page, ArticleActions, articleHtml, imageSize, share image
@@ -125,7 +125,6 @@ These cost time during the redesign. Don't regress them.
   JavaScript. `groupBlogYears()` groups published dates into years. RSS stays static.
 - Visitors of the old site may still have `blog-read` and `xp:path:*` in their browser storage. Nothing reads them; leave them alone.
 - Authoring and CMS guide: `docs/howto/ADDING_BLOG_POSTS.md`. Uploaded images go to `public/images/blog/`.
-- Showcase posts exist for manual validation. Don't treat them as product content.
 
 **Notes** (`src/content/notes/*.md`, loader `data/notes.ts`)
 - Frontmatter: `title`, `date`, `type` (`read`, `watch`, `learned`, `liked`, `thought`, `tool` or `wish`), optional `url` (http(s); required for

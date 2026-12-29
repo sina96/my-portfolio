@@ -58,7 +58,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <main id="main" className="site-main site-article" tabIndex={-1}>
         <article>
           <h1>{post.title}</h1>
-          <p className="site-article-date"><BlogDate date={post.date} className="site-date" /></p>
+          <p className="site-article-date"><BlogDate date={post.date} /></p>
           <div className="blog-post-content" dangerouslySetInnerHTML={{ __html: decorateArticleHtml(post.content, blogImageSize) }} />
         </article>
         <ArticleActions key={slug} post={post} older={older} newer={newer} />

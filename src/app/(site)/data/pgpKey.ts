@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { readKeys } from "openpgp";
 
-export interface PgpKey {
+interface PgpKey {
   armored: string;
   /** "Name <address>", as written in the key. */
   owner: string;

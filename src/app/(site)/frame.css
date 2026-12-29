@@ -29,7 +29,6 @@
 }
 html:has(.site-frame) { color-scheme: light; background: #fff; scrollbar-color: #8b9ac0 transparent; -webkit-text-size-adjust: 100%; }
 html[data-theme="dark"]:has(.site-frame) { color-scheme: dark; background: #0b1030; scrollbar-color: #59639a transparent; }
-.site-frame pre, .site-frame .blog-table-scroll { scrollbar-color: inherit; }
 body:has(.site-frame) { margin: 0; }
 .site-frame, .site-frame *, .site-frame *::before, .site-frame *::after { box-sizing: border-box; }
 .site-frame a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .2em; }

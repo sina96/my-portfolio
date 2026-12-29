@@ -253,7 +253,7 @@ Stay tuned!
 
 ## How It Works
 
-The blog system reads Markdown files at build/request time:
+The blog system reads Markdown files at build time:
 
 1. **`getAllBlogPosts()`** - Scans `src/content/blog/`, validates frontmatter, returns metadata sorted by date (newest first)
 2. **`getBlogPost(slug)`** - Validates slug, reads file, validates frontmatter, skips hidden posts, converts Markdown to sanitized HTML

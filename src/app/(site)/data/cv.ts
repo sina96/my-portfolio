@@ -4,18 +4,8 @@ import matter from "gray-matter";
 import sanitize from "sanitize-html";
 import { SITE_NAME } from "@/lib/site";
 
-export interface CVLink {
-  label: string;
-  href: string;
-  kind: "email" | "github" | "site";
-}
-
-export interface CVData {
-  header: { name: string; role: string; links: CVLink[] };
-  copyMarkdown: string;
-}
-
 const CV_PATH = join(process.cwd(), "src/content/cv/sina-cv.md");
+const FALLBACK = `# ${SITE_NAME}`;
 // Between two digits of a phone number: spaces, dots, bullets, dashes, parentheses, Markdown emphasis, a backslash or an
 // HTML tag. Never a line break.
 const GAP = String.raw`(?:[\t\p{Zs}\u200b.·•()\u2010-\u2015\u2043\u2212*_\\-]|<[^<>\n]{0,80}>){0,5}`;
@@ -66,9 +56,10 @@ function cleanText(value: string): string {
   return sanitize(value, { allowedTags: [], allowedAttributes: {} }).replace(/&amp;/g, "&").trim();
 }
 
-function parseHeader(data: Record<string, unknown>): CVData["header"] {
+/** Name, role and links as Markdown. Entries with a phone number or an unsafe link are left out. */
+function headerMarkdown(data: Record<string, unknown>): string {
   const name = typeof data.name === "string" && cleanText(data.name) ? cleanText(data.name) : SITE_NAME;
-  const links: CVLink[] = [];
+  const links: string[] = [];
   let role = "";
   if (!Array.isArray(data.header) || typeof data.name !== "string") {
     console.warn("[CV] Missing or invalid résumé header; using the fallback name and available details.");
@@ -90,45 +81,34 @@ function parseHeader(data: Record<string, unknown>): CVData["header"] {
       console.warn("[CV] Ignoring an invalid header link.");
       continue;
     }
-    if (url.protocol === "mailto:" && /^[^@]+@[^@]+$/.test(url.pathname) && !url.search && !url.hash) {
-      links.push({ label, href, kind: "email" });
-    } else if (url.protocol === "https:" && !url.username && !url.password) {
-      links.push({ label, href, kind: url.hostname === "github.com" ? "github" : "site" });
-    }
+    const isEmail = url.protocol === "mailto:" && /^[^@]+@[^@]+$/.test(url.pathname) && !url.search && !url.hash;
+    const isWebsite = url.protocol === "https:" && !url.username && !url.password;
+    if (isEmail || isWebsite) links.push(`- [${label.replace(/[\[\]\\]/g, "\\$&")}](<${href}>)`);
   }
-  return { name, role, links };
+  return [`# ${name}`, role, links.join("\n")].filter(Boolean).join("\n\n");
 }
 
-function emptyCV(): CVData {
-  return { header: { name: SITE_NAME, role: "", links: [] }, copyMarkdown: `# ${SITE_NAME}` };
-}
-
-/** Parses the public résumé without carrying phone details into the page or the public Markdown. */
-export function parseCV(source: string): CVData {
+/** Turns the résumé source into Markdown that is safe to publish: no phone numbers, comments or frontmatter. */
+export function toPublicMarkdown(source: string): string {
   try {
     const { data, content } = matter(source);
-    const header = parseHeader(data);
+    const header = headerMarkdown(data);
     const body = removePhones(content.replace(/<!--[\s\S]*?-->/g, "")
       .replace(/\[[^\]\n]*\]\(tel:[^\n)]*\)/gi, "")
       .replace(/^.*(?:href\s*=\s*["']tel:|data-icon\s*=\s*["'][^"']*phone).*$/gim, "")).trim();
-    const copyHeader = [
-      `# ${header.name}`,
-      header.role,
-      header.links.map(({ label, href }) => `- [${label.replace(/[\[\]\\]/g, "\\$&")}](<${href}>)`).join("\n"),
-    ].filter(Boolean).join("\n\n");
-    return { header, copyMarkdown: [copyHeader, body].filter(Boolean).join("\n\n") };
+    return [header, body].filter(Boolean).join("\n\n");
   } catch {
     console.warn("[CV] Unable to parse the résumé; using the fallback.");
-    return emptyCV();
+    return FALLBACK;
   }
 }
 
-/** Loads the structured résumé from the canonical Markdown file. */
-export function getCVContent(): CVData {
+/** The résumé that `/cv.md` serves, made from the canonical Markdown file. */
+export function getPublicCVMarkdown(): string {
   try {
-    return parseCV(readFileSync(CV_PATH, "utf8"));
+    return toPublicMarkdown(readFileSync(CV_PATH, "utf8"));
   } catch {
     console.warn("[CV] Unable to read the résumé; using the fallback.");
-    return emptyCV();
+    return FALLBACK;
   }
 }

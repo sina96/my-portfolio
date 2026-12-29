@@ -1,4 +1,4 @@
-import type { SystemGlyphName } from "@/app/(site)/system/SystemGlyph";
+import type { PixelGlyphName } from "@/app/(site)/components/PixelGlyph";
 
 export interface BuildInfo {
   sha: string | null;
@@ -6,10 +6,9 @@ export interface BuildInfo {
   message: string | null;
   branch: string | null;
   builtAt: string;
-  local: boolean;
 }
 
-export interface SecurityScan {
+interface SecurityScan {
   scanner: string;
   result: string;
   scannedOn: string;
@@ -27,14 +26,9 @@ export interface SecurityCheck {
 }
 
 export interface IconItem {
-  icon: SystemGlyphName;
+  icon: PixelGlyphName;
   label: string;
   detail: string;
-}
-
-interface InfraSetting {
-  label: string;
-  value: string;
 }
 
 type InfraSettingKey = "minTls" | "sslMode" | "alwaysHttps" | "tls13" | "dnssec" | "dmarcPolicy" | "spfAll";
@@ -58,8 +52,8 @@ export const SYSTEM = {
   },
 } as const;
 
-export interface FlowStep {
-  icon: SystemGlyphName;
+interface FlowStep {
+  icon: PixelGlyphName;
   label: string;
   by: string;
 }
@@ -94,27 +88,25 @@ export const SECURITY_SCANS: readonly SecurityScan[] = [
   { scanner: "internet.nl (email)", result: "93%", scannedOn: "2026-11-25", url: "https://internet.nl/mail/sinabastani.dev/" },
 ];
 
-export const INFRA_SETTINGS: Readonly<Record<InfraSettingKey, InfraSetting>> = {
-  minTls: { label: "Minimum TLS version", value: "1.2" },
-  sslMode: { label: "Cloudflare → origin encryption", value: "Full (strict)" },
-  alwaysHttps: { label: "Always use HTTPS (proxied hosts)", value: "On" },
-  tls13: { label: "TLS 1.3", value: "On" },
-  dnssec: { label: "DNSSEC", value: "On" },
-  dmarcPolicy: { label: "DMARC policy", value: "quarantine" },
-  spfAll: { label: "SPF default", value: "~all" },
+export const INFRA_SETTINGS: Readonly<Record<InfraSettingKey, string>> = {
+  minTls: "1.2",
+  sslMode: "Full (strict)",
+  alwaysHttps: "On",
+  tls13: "On",
+  dnssec: "On",
+  dmarcPolicy: "quarantine",
+  spfAll: "~all",
 };
-
-const setting = (key: InfraSettingKey) => INFRA_SETTINGS[key].value;
 
 /** What is set up and what is still missing. Values come from INFRA_SETTINGS so the sync test covers them. */
 export const SECURITY_CHECKS: readonly SecurityCheck[] = [
   { id: "hsts", label: "HSTS preload", detail: "Tells browsers to use HTTPS and nothing else.", done: true },
-  { id: "tls", label: `TLS ${setting("minTls")}+ only`, detail: "Older versions are refused on the addresses that go through Cloudflare.", done: Number(setting("minTls")) >= 1.2 },
-  { id: "origin", label: `${setting("sslMode")} to origin`, detail: "Cloudflare checks the server’s certificate before passing a request on.", done: setting("sslMode") === "Full (strict)" },
-  { id: "dnssec", label: "DNSSEC", detail: "DNS answers are signed, so they can’t be forged.", done: setting("dnssec") === "On" },
+  { id: "tls", label: `TLS ${INFRA_SETTINGS.minTls}+ only`, detail: "Older versions are refused on the addresses that go through Cloudflare.", done: Number(INFRA_SETTINGS.minTls) >= 1.2 },
+  { id: "origin", label: `${INFRA_SETTINGS.sslMode} to origin`, detail: "Cloudflare checks the server’s certificate before passing a request on.", done: INFRA_SETTINGS.sslMode === "Full (strict)" },
+  { id: "dnssec", label: "DNSSEC", detail: "DNS answers are signed, so they can’t be forged.", done: INFRA_SETTINGS.dnssec === "On" },
   { id: "caa", label: "CAA records", detail: "Only the listed authorities may issue certificates for the domain.", done: true },
-  { id: "mailAuth", label: `SPF ${setting("spfAll")}, DKIM, DMARC`, detail: "Let mail servers check that a message really comes from this domain.", done: true },
-  { id: "dmarcReject", label: "DMARC reject", detail: `The policy for mail that fails the check is “${setting("dmarcPolicy")}” for now.`, done: setting("dmarcPolicy") === "reject" },
+  { id: "mailAuth", label: `SPF ${INFRA_SETTINGS.spfAll}, DKIM, DMARC`, detail: "Let mail servers check that a message really comes from this domain.", done: true },
+  { id: "dmarcReject", label: "DMARC reject", detail: `The policy for mail that fails the check is “${INFRA_SETTINGS.dmarcPolicy}” for now.`, done: INFRA_SETTINGS.dmarcPolicy === "reject" },
   { id: "mtaSts", label: "MTA-STS", detail: "Would require encryption for incoming mail.", done: false },
   { id: "securityTxt", label: "security.txt", detail: "Says where to report a security problem.", done: true },
   { id: "access", label: "CMS behind Zero Trust", detail: "The editor can only be reached after a Cloudflare login.", done: true },
@@ -138,7 +130,7 @@ export function getBuildInfo(env: Partial<NodeJS.ProcessEnv> = process.env, now:
       console.warn("[System] VERCEL_GIT_COMMIT_SHA missing; showing local build.");
       warnedAboutLocalBuild = true;
     }
-    return { sha: null, shortSha: null, message: null, branch: null, builtAt, local: true };
+    return { sha: null, shortSha: null, message: null, branch: null, builtAt };
   }
   return {
     sha,
@@ -146,6 +138,5 @@ export function getBuildInfo(env: Partial<NodeJS.ProcessEnv> = process.env, now:
     message: env.VERCEL_GIT_COMMIT_MESSAGE?.split(/\r\n?|\n/, 1)[0].trim() || null,
     branch: env.VERCEL_GIT_COMMIT_REF?.trim() || null,
     builtAt,
-    local: false,
   };
 }

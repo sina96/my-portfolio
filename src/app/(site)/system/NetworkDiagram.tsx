@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { NETWORK } from "@/app/(site)/data/system";
-import { SystemGlyph } from "./SystemGlyph";
+import { PixelGlyph } from "@/app/(site)/components/PixelGlyph";
 
 /**
  * Both request paths as rows of steps (two columns on phones). They are ordered lists, so screen readers
@@ -15,7 +15,7 @@ export function NetworkDiagram() {
           <ol className="site-flow">
             {steps.map((step, index) => (
               <li key={`${step.label}-${index}`} style={{ "--step": index } as CSSProperties}>
-                <SystemGlyph icon={step.icon} size={32} />
+                <PixelGlyph icon={step.icon} size={32} />
                 <strong>{step.label}</strong>
                 <span>{step.by}</span>
               </li>

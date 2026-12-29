@@ -3,7 +3,7 @@ export const SITE_NAME = "Sina Bastani";
 export const SITE_DESCRIPTION = "Software developer focused on backend systems, cloud migration, and modern delivery.";
 export const SITE_TAGLINE = "printers are not the only bottlenecks we have at the office anymore.";
 export const SITE_ROLE_LINE = "Developer (human) · Stockholm";
-export const SITE_NOW: ReadonlyArray<{ label: string; value: string }> = [
+const SITE_NOW: ReadonlyArray<{ label: string; value: string }> = [
   { label: "building", value: "cooking up with agents" },
   { label: "reading", value: "Throne of Glass series" },
   { label: "listening to", value: "lots of tech podcasts" },

@@ -1,11 +1,11 @@
-import { DesktopGlyph } from "@/app/(site)/components/DesktopGlyph";
-import type { DesktopGlyphName } from "@/app/(site)/components/DesktopGlyph";
+import { PixelGlyph } from "@/app/(site)/components/PixelGlyph";
+import type { PixelGlyphName } from "@/app/(site)/components/PixelGlyph";
 
 export interface IconLink {
   label: string;
   detail: string;
   href: string;
-  icon: DesktopGlyphName;
+  icon: PixelGlyphName;
   /** Lets visitors select the description, such as an email address, instead of clicking through it. */
   selectable?: boolean;
 }
@@ -22,7 +22,7 @@ export function IconLinks({ links }: Readonly<{ links: readonly IconLink[] }>) {
     <ul className="site-icon-links">
       {links.map(({ label, detail, href, icon, selectable }) => (
         <li key={label}>
-          <DesktopGlyph icon={icon} size={32} />
+          <PixelGlyph icon={icon} size={32} />
           <div>
             <a href={href} {...(!href.startsWith("mailto:") && { target: "_blank", rel: "noopener noreferrer" })}>{label}</a>
             <span className={selectable ? "site-selectable" : undefined}>{breakable(detail)}</span>

@@ -55,10 +55,6 @@
 .blog-post-content table { min-width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.5; }
 .blog-post-content :is(th, td) { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .blog-post-content :is(th, td):not([align]) { text-align: start; }
-.blog-post-content .hljs {
-  color: var(--syntax-text);
-}
-
 .blog-post-content .hljs-keyword,
 .blog-post-content .hljs-selector-tag,
 .blog-post-content .hljs-literal,
@@ -72,19 +68,15 @@
 .blog-post-content .hljs-regexp,
 .blog-post-content .hljs-symbol,
 .blog-post-content .hljs-bullet,
-.blog-post-content .hljs-template-tag,
 .blog-post-content .hljs-template-variable {
   color: var(--syntax-string);
 }
 
-.blog-post-content .hljs-number,
-.blog-post-content .hljs-built_in.literal_ {
+.blog-post-content .hljs-number {
   color: var(--syntax-number);
 }
 
 .blog-post-content .hljs-title,
-.blog-post-content .hljs-title.function_,
-.blog-post-content .hljs-title.class_,
 .blog-post-content .hljs-name,
 .blog-post-content .hljs-selector-id,
 .blog-post-content .hljs-selector-class {

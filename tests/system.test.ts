@@ -14,7 +14,7 @@ function onOff(value: string): string {
 }
 
 function expectSetting(key: keyof typeof INFRA_SETTINGS, actual: string, file: string) {
-  const { value } = INFRA_SETTINGS[key];
+  const value = INFRA_SETTINGS[key];
   expect(value, `data/system.ts ${key} is ${value} but ${file} has ${actual}; update ${key} in data/system.ts`).toBe(actual);
 }
 
@@ -69,7 +69,6 @@ describe("getBuildInfo", () => {
       message: "Publish System Properties",
       branch: "main",
       builtAt: "2026-11-25T14:05:00.000Z",
-      local: false,
     });
   });
 
@@ -77,7 +76,7 @@ describe("getBuildInfo", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     try {
       expect(getBuildInfo({}, now)).toEqual({
-        sha: null, shortSha: null, message: null, branch: null, builtAt: now.toISOString(), local: true,
+        sha: null, shortSha: null, message: null, branch: null, builtAt: now.toISOString(),
       });
       expect(warn).not.toHaveBeenCalled();
     } finally {

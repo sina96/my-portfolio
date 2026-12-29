@@ -1,7 +1,7 @@
 import type { ImageSize } from "./imageSize";
 
 /**
- * Page-only additions to an article: keyboard access to scrolling blocks links to full-size
+ * Page-only additions to an article: keyboard access to scrolling blocks, links to full-size
  * images, and image dimensions so nothing jumps while they load.
  * Takes HTML that `sanitizeHtml()` already cleaned, so attribute values contain no raw angle brackets and
  * author content cannot supply these attributes itself. RSS keeps the plain HTML.

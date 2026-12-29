@@ -156,6 +156,20 @@ test("drops header entries with a phone number in any of these forms", () => {
   }
 });
 
+test.each([
+  "070&nbsp;123&nbsp;45&nbsp;67", "&#43;46 70 123 45 67", "&#x2b;46701234567", "070·123·45·67", "070 • 123 • 45 • 67", "070\u2003123\u200245\u200367",
+  "070\u2212123\u221245\u221267", "070\\-123 45 67", "070<br>123 45 67", "<span>070</span> <span>123</span> <span>45</span> <span>67</span>", "46 70 123 45 67",
+])("removes a phone number written as %s", (phone) => {
+  const { copyMarkdown } = parseCV(`---\nname: Test\nheader:\n  - text: "Developer"\n  - text: ${JSON.stringify(phone)}\n---\nCall ${phone} now`);
+  expect(copyMarkdown.replace(/<[^>]*>/g, "")).not.toMatch(/\d/);
+  expect(copyMarkdown).toMatch(/Call [^\n]*now/);
+});
+
+test("leaves other escaped text as it was written", () => {
+  const text = "Tom &amp; Jerry, a &lt; b, &#42;not bold&#42;, &copy; 2019 &ndash; 2026";
+  expect(parseCV(`---\nname: Test\nheader: []\n---\n${text}`).copyMarkdown).toContain("Tom &amp; Jerry, a &lt; b, &#42;not bold&#42;, &copy; 2019 – 2026");
+});
+
 test("stays fast on long runs of digits and separators", () => {
   const start = performance.now();
   parseCV(NEW_FORMAT.replace("Builds things.", ["0 ".repeat(20000), "+4(".repeat(10000), "0(".repeat(20000), "1".repeat(40000)].join("\n")));

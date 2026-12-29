@@ -57,7 +57,7 @@ The strip has green grass; nothing else is green except in illustrations. AA con
 
 ## 4. Type and layout
 
-- `Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif`, 18px on desktop and 17px on phones. Code uses a system
+- `Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif`, 18px on desktop and 17px on phones. Sizes and breakpoints use `rem`, so everything follows the browser's text size. Code uses a system
   monospace stack with IBM Plex Mono as fallback, not preloaded.
 - An 860px container with a margin column on the left, where dates and years hang. Below 900px the column goes and dates sit above
   their titles. Below 760px the gutters are 20px.

@@ -61,6 +61,24 @@ test("limits image sources and classes while preserving Markdown styling", () =>
   expect(result).toContain('src="https://example.com/c.png"');
 });
 
+test.each(["title: Rust: a story", "title: A\ntitle: B", "title: [open"])("skips a post whose frontmatter can't be read: %s", (title) => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  expect(parsePublicBlogPost("post", `---\n${title}\ndate: 2026-02-28\nexcerpt: E\n---\nBody`)).toBeUndefined();
+  expect(warn).toHaveBeenCalledOnce();
+  warn.mockRestore();
+});
+
+test("accepts a tilde in a filename, because the CMS keeps it from the title", () => {
+  expect(parsePublicBlogPost("by-~50", "---\ntitle: T\ndate: 2026-02-28\nexcerpt: E\n---\nBody")?.post.slug).toBe("by-~50");
+  for (const slug of ["~/x", "..", "a.b", "a b", ""]) expect(isValidSlug(slug)).toBe(false);
+});
+
+test("drops characters that XML does not allow, and nothing else", () => {
+  const text = "a\u0000\u0001\u000b\u001f\ufffe\ud800b\tåäö 👋\n";
+  expect(escapeXml(text)).toBe("ab\tåäö 👋\n");
+  expect(xmlCdata(text)).toBe("<![CDATA[ab\tåäö 👋\n]]>");
+});
+
 test("escapes the five XML special characters for RSS", () => {
   expect(escapeXml(`<post title="A & B">It's here</post>`))
     .toBe("&lt;post title=&quot;A &amp; B&quot;&gt;It&apos;s here&lt;/post&gt;");

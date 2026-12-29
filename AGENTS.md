@@ -34,7 +34,7 @@ src/
     adminAccess.ts            # /admin gate: Cloudflare Access JWT on ADMIN_HOST, Basic Auth fallback
     cfAccess.ts               # Cloudflare Access JWT verification (Web Crypto, cached team keys)
     basicAuth.ts              # constant-time admin credential check
-    jsonLd.tsx, shareImage.tsx, xml.ts, rss.ts (buildRss, shared by both feeds)
+    jsonLd.tsx, shareImage.tsx, shareTags.ts (link previews; use it on every page), xml.ts, rss.ts (buildRss, shared by both feeds)
   app/
     layout.tsx                # root: font, pre-paint theme script, all CSS imports except anita's
     not-found.tsx             # editorial 404 with pixel Sina
@@ -88,6 +88,7 @@ These cost time during the redesign. Don't regress them.
 - `<html>` has `data-scroll-behavior="smooth"` because `/anita` scrolls smoothly. Keep it, or Next warns on route changes.
 
 **Frame and navigation**
+- Text sizes and breakpoints use `rem`, so the site follows the browser's text size. Icons and art stay in `px`.
 - No windows, cards or dashboard styling. Pixel illustrations only.
 - Don't use plain `<a href="#section">` links. The browser adds a history entry that Next.js ignores, so Back then
   changes the address but not the page. Use `next/link`, or move focus like `SkipLink`. `HashHistory` in the layout repairs
@@ -144,7 +145,7 @@ These cost time during the redesign. Don't regress them.
 ## Security rules
 
 - HTML from Markdown/CMS goes through `sanitizeHtml()` before `dangerouslySetInnerHTML`. No exceptions.
-- Validate slugs (`/^[a-zA-Z0-9_-]+$/`) and verify resolved paths stay inside their directory (blog
+- Validate slugs (`/^[a-zA-Z0-9_~-]+$/`; the CMS keeps `~` from titles) and verify resolved paths stay inside their directory (blog
   and notes loader).
 - `/admin` is protected twice: by `proxy.ts` and inside the route handler, both via
   `adminAccessFailure` (`lib/adminAccess.ts`). Two modes:

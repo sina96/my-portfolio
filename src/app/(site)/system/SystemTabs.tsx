@@ -21,7 +21,15 @@ export function SystemTabs({ tabs }: Readonly<SystemTabsProps>) {
     }
     readHash();
     window.addEventListener("hashchange", readHash);
-    return () => window.removeEventListener("hashchange", readHash);
+    // A link to this page drops the hash without a hashchange event. Older browsers keep the tab open then.
+    const { navigation } = window as Window & { navigation?: EventTarget };
+    const { pathname } = window.location;
+    const onEntryChange = () => { if (window.location.pathname === pathname) readHash(); };
+    navigation?.addEventListener("currententrychange", onEntryChange);
+    return () => {
+      window.removeEventListener("hashchange", readHash);
+      navigation?.removeEventListener("currententrychange", onEntryChange);
+    };
   }, [tabs]);
 
   function select(id: SystemTabId) {

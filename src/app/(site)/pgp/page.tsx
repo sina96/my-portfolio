@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import { getPgpKey } from "@/app/(site)/data/pgpKey";
-import { SITE_EMAIL, SOCIAL_LINKS, siteAlternates } from "@/lib/site";
+import { shareTags } from "@/lib/shareTags";
+import { SITE_EMAIL, SITE_NAME, SOCIAL_LINKS, siteAlternates } from "@/lib/site";
 import { CopyKey } from "./CopyKey";
 import { PgpTool } from "./PgpTool";
 
+const DESCRIPTION = "Encrypt a message to Sina Bastani in your browser, or check a signature.";
+
 export const metadata: Metadata = {
   title: "Encrypted messages",
-  description: "Encrypt a message to Sina Bastani in your browser, or check a signature.",
+  description: DESCRIPTION,
   alternates: siteAlternates("/pgp"),
+  ...shareTags({ path: "/pgp", title: `Encrypted messages - ${SITE_NAME}`, description: DESCRIPTION }),
 };
 
 const formatDate = (value: string) => new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(value));

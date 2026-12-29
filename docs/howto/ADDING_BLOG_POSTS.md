@@ -259,18 +259,19 @@ The blog system reads Markdown files at build/request time:
 2. **`getBlogPost(slug)`** - Validates slug, reads file, validates frontmatter, skips hidden posts, converts Markdown to sanitized HTML
 
 **Processing pipeline:**
-1. Validate filename (alphanumeric, hyphens, underscores only)
+1. Validate filename (letters, digits, hyphens, underscores and `~`)
 2. Parse YAML frontmatter with `gray-matter`
 3. Validate required fields (title, date, excerpt)
-4. Skip posts with `hidden: true`
+4. Skip posts with `hidden: true`, and posts with a mistake (with a warning)
 5. Convert Markdown to HTML with `marked`
 6. Sanitize HTML output (strips unsafe tags/attributes)
 7. Add security attributes to external links
 
 Posts automatically appear in:
-- **Home page** → "Latest Blogs" sidebar (first 3 posts)
-- **Blogs tab** → Full archive tree-view
-- **`/blog/[slug]`** → Individual post pages
+- **`/`** → "Latest posts" (the newest three)
+- **`/blog`** and **`/blog/tags/<tag>`** → all posts, by year
+- **`/blog/[slug]`** → the post itself
+- **`/feed.xml`** and **`/sitemap.xml`**
 
 ---
 
@@ -279,7 +280,7 @@ Posts automatically appear in:
 - **Date sorting:** Posts are sorted by date descending (newest first)
 - **Drafts/hidden posts:** Set `hidden: true` or turn on **Hidden** in Sveltia.
 - **Images:** Place images in `public/images/blog/` and reference them as `/images/blog/your-image.png`
-- **Preview:** Run `npm run dev` and visit `http://localhost:3000/blog/your-slug` to preview
+- **Preview:** Run `bun run dev` and visit `http://localhost:3000/blog/your-slug` to preview
 
 ---
 
@@ -287,10 +288,10 @@ Posts automatically appear in:
 
 **Post not showing up?**
 - Ensure the file has `.md` extension
-- Check frontmatter syntax (YAML is whitespace-sensitive)
+- Check frontmatter syntax (YAML is whitespace-sensitive). A title with a colon needs quotes: `title: "Rust: a story"`
 - Verify all required fields are present and non-empty
 - Check that `hidden` is not set to `true`
-- Check the console for `[Blog] Invalid frontmatter` warnings
+- Check the console for `[Blog]` warnings
 - Restart the dev server if needed
 
 **Formatting looks wrong?**

@@ -3,7 +3,7 @@
 > Historical baseline (rev 1). For the current hero, navigation, fonts, and post layout, see [TASK-2.md](./TASK-2.md) and [SPEC.md](./SPEC-revisions.md).
 
 **Branch:** `redesign-xp-hills` (everything lands in this one branch; commit per phase).
-**Read first:** [`SPEC.md`](./SPEC-revisions.md) (source of truth for design), [`sketch.html`](../../specs/xp-hills/sketch.html)
+**Read first:** [`SPEC.md`](./SPEC-revisions.md) (source of truth for design), [`sketch.html`](./sketch.html)
 (technique reference for the hill scene; open it in a browser), and `AGENTS.md` (code style).
 Where the sketch and SPEC disagree, SPEC wins. If something is ambiguous, pick the option closest to
 SPEC, note it in the "Decisions log" at the bottom of this file, and keep going.

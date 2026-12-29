@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BlogDate } from "@/app/(site)/components/BlogDate";
 import { getAllBlogPosts } from "@/app/(site)/data/blogPosts";
 import { JsonLd } from "@/lib/jsonLd";
-import { SHARE_IMAGE_SIZE } from "@/lib/shareImage";
+import { shareTags } from "@/lib/shareTags";
 import { CONTACT_URL, currentNow, SITE_DESCRIPTION, SITE_NAME, SITE_NOW_UPDATED, SITE_ROLE_LINE, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS, siteAlternates } from "@/lib/site";
 import { PixelSina } from "./components/PixelSina";
 import { HOME_GREETINGS, HOME_INTRO } from "./home";
@@ -12,16 +12,7 @@ export const metadata: Metadata = {
   title: { absolute: SITE_NAME },
   description: SITE_DESCRIPTION,
   alternates: siteAlternates("/"),
-  // Only the homepage sets og:url to the site root; other routes keep their own. A page-level openGraph
-  // replaces the root one (including the file-based image), so the share image is listed again here.
-  openGraph: {
-    type: "website",
-    url: "/",
-    title: SITE_NAME,
-    description: SITE_DESCRIPTION,
-    siteName: SITE_NAME,
-    images: [{ url: "/opengraph-image", ...SHARE_IMAGE_SIZE, type: "image/png", alt: `${SITE_NAME} — ${SITE_TAGLINE}` }],
-  },
+  ...shareTags({ path: "/", title: SITE_NAME, description: SITE_DESCRIPTION }),
 };
 
 const NOW_MONTH = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${SITE_NOW_UPDATED}-01`));

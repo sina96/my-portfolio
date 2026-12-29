@@ -32,6 +32,13 @@ describe("the published key", () => {
     expect(readFileSync("src/content/pgp/public-key.asc", "utf8")).not.toContain("PRIVATE");
   });
 
+  // Extending the key replaces the signature that proves its dates. Without the old one, messages signed earlier fail
+  // the check. If this fails, follow "Extend it" in docs/howto/ENCRYPTED_MESSAGES.md.
+  test("still accepts messages signed since the day it was made", async () => {
+    const current = await openpgp.readKey({ armoredKey: (await getPgpKey()).armored });
+    await expect(current.getSigningKey(undefined, new Date(current.getCreationTime().getTime() + 60_000))).resolves.toBeDefined();
+  });
+
   test("is what /pgp.asc serves and security.txt points to", async () => {
     const response = await GET();
     expect(response.headers.get("Content-Type")).toBe("application/pgp-keys");
@@ -86,6 +93,41 @@ describe("checking a signature", () => {
     const before = await checkSignature(openpgp, expired.publicKey, await signAt(date.getTime() + day / 2));
     expect(before).toMatchObject({ status: "valid", text: "Hej", extra: false });
     expect(await checkSignature(openpgp, expired.publicKey, await signAt(date.getTime() + 2 * day))).toEqual({ status: "invalid" });
+  });
+
+  test("accepts an older message after the key is extended, if the old signature on the key is kept", async () => {
+    const day = 86_400_000;
+    const userIDs = [{ name: "Test", email: "test@example.com" }];
+    const date = new Date(Date.now() - 3 * day);
+    const original = await makeKey({ date });
+    const extended = await openpgp.reformatKey({
+      privateKey: await openpgp.readPrivateKey({ armoredKey: original.privateKey }), userIDs, date: new Date(Date.now() - day), keyExpirationTime: 365 * day / 1000,
+    });
+    const message = await openpgp.sign({
+      message: await openpgp.createCleartextMessage({ text: "Hej" }), date: new Date(date.getTime() + day),
+      signingKeys: await openpgp.readPrivateKey({ armoredKey: original.privateKey }),
+    });
+    expect(await checkSignature(openpgp, extended.publicKey, message)).toEqual({ status: "invalid" });
+    const merged = await (await openpgp.readKey({ armoredKey: original.publicKey })).update(await openpgp.readKey({ armoredKey: extended.publicKey }));
+    expect(await checkSignature(openpgp, merged.armor(), message)).toMatchObject({ status: "valid", text: "Hej" });
+  });
+
+  test("reports text hidden inside the signature part", async () => {
+    const signed = await sign("The real text", key.privateKey);
+    for (const line of ["SEND MONEY TO X", "Comment: SEND MONEY", "SENDMONEY"]) {
+      for (const changed of [signed.replace("-----BEGIN PGP SIGNATURE-----\n", `$&${line}\n`), signed.replace("-----END PGP SIGNATURE", `${line}\n$&`)]) {
+        const result = await check(changed);
+        if (result.status === "valid") expect(result).toMatchObject({ text: "The real text", extra: true });
+      }
+    }
+    expect(await check(signed.replace("-----BEGIN PGP SIGNATURE-----\n", "$&Comment: SEND MONEY\n"))).toMatchObject({ status: "valid", extra: true });
+  });
+
+  test("stays fast on a huge or broken signature", async () => {
+    const signed = await sign("x", key.privateKey);
+    const start = performance.now();
+    for (const line of ["A".repeat(90_000), `${"A".repeat(64)}\n`.repeat(1400), "=".repeat(90_000)]) await check(signed.replace("-----END PGP SIGNATURE", `${line}!\n$&`));
+    expect(performance.now() - start).toBeLessThan(2000);
   });
 
   test("shows only the signed text and reports anything around it", async () => {

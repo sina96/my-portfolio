@@ -32,11 +32,12 @@ Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` to access the `/admin` CMS password ga
 
 ## Routes
 
-- `/` — introduction, newest post and projects; the pixel hills play a sunset when you switch themes.
-- `/blog`, `/blog/[slug]`, `/feed.xml` — archive, articles, and RSS.
+- `/` — introduction, the three newest posts and Now; the pixel hills play a sunset when you switch themes.
+- `/blog`, `/blog/tags/[tag]`, `/blog/[slug]`, `/feed.xml` — archive, posts by tag, articles, and RSS.
 - `/notes`, `/notes/feed.xml` — short notes and their own RSS.
-- `/cv`, `/cv.pdf`, `/cv.md` — CV page, and the full CV as PDF or Markdown
+- `/cv`, `/cv.pdf`, `/cv.md` — CV page with projects, and the full CV as PDF or Markdown.
 - `/contact` — contact links and a waving pixel Sina.
+- `/pgp`, `/pgp.asc` — encrypt a message to Sina or check a signature, and the public key.
 - `/system` — how the site is built and run: stack, request paths, security grades and deploy automation (snapshot at build time).
 - `/admin` — protected Sveltia CMS.
 

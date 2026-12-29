@@ -1,11 +1,11 @@
 # Landing v2 — "it should feel like a desktop, on a phone too" (archived)
 
 > Shipped and archived on 2026-11-21. The current design is
-> [`docs/specs/xp-hills/SPEC.md`](../../../specs/xp-hills/SPEC.md). Decisions below were revised during the
+> [`docs/specs/xp-hills/SPEC.md`](../SPEC.md). Decisions below were revised during the
 > round (e.g. the taskbar moved to every page in Task 16a); the task files' Decisions logs record what shipped.
 
 Planned on 2026-11-21 in a grilling session with the owner. Builds on the shipped XP Hills design
-([`SPEC.md`](../../../specs/xp-hills/SPEC.md)). Each task updates `SPEC.md` / `AGENTS.md` for the behaviour it changes; when
+([`SPEC.md`](../SPEC.md)). Each task updates `SPEC.md` / `AGENTS.md` for the behaviour it changes; when
 all tasks are verified this file and the tasks move to `docs/archive/xp-hills/`.
 
 ## Why

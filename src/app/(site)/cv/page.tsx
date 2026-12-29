@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { shareTags } from "@/lib/shareTags";
 import { SITE_NAME, siteAlternates } from "@/lib/site";
 import { IconLinks } from "../components/IconLinks";
 import { CVActions } from "./CVActions";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: "CV",
   description: DESCRIPTION,
   alternates: siteAlternates("/cv"),
-  openGraph: { type: "profile", url: "/cv", title: `CV - ${SITE_NAME}`, description: DESCRIPTION },
+  ...shareTags({ type: "profile", path: "/cv", title: `CV - ${SITE_NAME}`, description: DESCRIPTION }),
 };
 
 export default function CVPage() {

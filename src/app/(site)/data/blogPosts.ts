@@ -161,9 +161,9 @@ export function parseMarkdown(markdown: string) {
 
 // Validate slug to prevent path traversal and ensure consistency
 export function isValidSlug(slug: string): boolean {
-  // Only allow alphanumeric characters, hyphens, and underscores
+  // Letters, digits, hyphens and underscores, and the "~" that the CMS keeps from a title.
   // Reject any path separators or traversal patterns
-  return /^[a-zA-Z0-9_-]+$/.test(slug);
+  return /^[a-zA-Z0-9_~-]+$/.test(slug);
 }
 
 /** Read a frontmatter date as YYYY-MM-DD, or warn and return undefined. */
@@ -219,7 +219,14 @@ export function isValidFrontmatter(
 export function parsePublicBlogPost(slug: string, markdown: string) {
   if (!isValidSlug(slug)) return undefined;
   const filename = `${slug}.md`;
-  const { data, content } = parseMarkdown(markdown);
+  let parsed: ReturnType<typeof parseMarkdown>;
+  try {
+    parsed = parseMarkdown(markdown);
+  } catch {
+    console.warn(`[Blog] Skipped ${filename}: the frontmatter can't be read`);
+    return undefined;
+  }
+  const { data, content } = parsed;
   if (isHidden(data.hidden, filename)) return undefined;
   const validation = isValidFrontmatter(data, filename);
   if (!validation.valid) return undefined;

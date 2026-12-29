@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getAllBlogPosts } from "@/app/(site)/data/blogPosts";
 import { BLOG_TAGS, tagPath, usedTags } from "@/app/(site)/data/blogTags";
 import type { BlogTag } from "@/app/(site)/data/blogTags";
+import { shareTags } from "@/lib/shareTags";
 import { SITE_NAME, siteAlternates } from "@/lib/site";
 import { BlogArchive } from "../../BlogArchive";
 
@@ -18,10 +19,13 @@ export function generateStaticParams(): { tag: BlogTag }[] {
 
 export async function generateMetadata({ params }: TagPageProps): Promise<Metadata> {
   const { tag } = await params;
+  const title = `Blog: ${BLOG_TAGS[tag]}`;
+  const description = `Posts by ${SITE_NAME} tagged ${BLOG_TAGS[tag]}.`;
   return {
-    title: `Blog: ${BLOG_TAGS[tag]}`,
-    description: `Posts by ${SITE_NAME} tagged ${BLOG_TAGS[tag]}.`,
+    title,
+    description,
     alternates: siteAlternates(tagPath(tag)),
+    ...shareTags({ path: tagPath(tag), title: `${title} - ${SITE_NAME}`, description }),
   };
 }
 

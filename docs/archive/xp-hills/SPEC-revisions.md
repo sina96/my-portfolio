@@ -5,7 +5,7 @@ hero window, desktop icon, tray balloon, taskbar → task pane swap, single post
 second review (rev 3: glass teaser, subtle caption, two-state landing glide, windows overlap the hill,
 viewport-centred column) ·
 Branch: `redesign-xp-hills`
-Reference sketch: [`sketch.html`](../../specs/xp-hills/sketch.html) (open in a browser; append `#day` / `#night` to force a theme)
+Reference sketch: [`sketch.html`](./sketch.html) (open in a browser; append `#day` / `#night` to force a theme)
 
 The sketch is a **technique reference**, not a full page. It shows the pixel hill scene, its scroll
 behaviour and an article column. Everything about windows, taskbar, routes and page content below

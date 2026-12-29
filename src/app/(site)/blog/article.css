@@ -44,15 +44,15 @@
   font-family: var(--mono);
 }
 .blog-post-content :not(pre) > code { padding: .12em .3em; font-size: .84em; }
-.blog-post-content pre { margin: 0 0 1.3em; padding: 16px; overflow-x: auto; white-space: pre; font-size: 14px; line-height: 1.6; }
+.blog-post-content pre { margin: 0 0 1.3em; padding: 16px; overflow-x: auto; white-space: pre; font-size: 0.875rem; line-height: 1.6; }
 .blog-post-content hr { border: 0; border-top: 1px solid var(--line); margin-block: 2rem; }
 .blog-post-content img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
-.blog-post-content .blog-shot { display: block; margin-block: 1.6em; color: var(--muted); font-size: 14px; }
+.blog-post-content .blog-shot { display: block; margin-block: 1.6em; color: var(--muted); font-size: 0.875rem; }
 .blog-post-content .blog-shot span { display: inline-block; padding-top: 8px; }
 .blog-post-content .blog-spacer { height: 1rem; }
 .blog-post-content .blog-spacer-lg { height: 2rem; }
 .blog-post-content .blog-table-scroll { overflow-x: auto; margin: 0 0 1.3em; }
-.blog-post-content table { min-width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.blog-post-content table { min-width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.5; }
 .blog-post-content :is(th, td) { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .blog-post-content :is(th, td):not([align]) { text-align: start; }
 .blog-post-content .hljs {

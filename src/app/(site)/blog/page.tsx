@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
-import { siteAlternates } from "@/lib/site";
+import { shareTags } from "@/lib/shareTags";
+import { SITE_NAME, siteAlternates } from "@/lib/site";
 import { BlogArchive } from "./BlogArchive";
+
+const DESCRIPTION = "Browse all posts by Sina Bastani.";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Browse all posts by Sina Bastani.",
+  description: DESCRIPTION,
   alternates: siteAlternates("/blog"),
+  ...shareTags({ path: "/blog", title: `Blog - ${SITE_NAME}`, description: DESCRIPTION }),
 };
 
 export default function BlogPage() {

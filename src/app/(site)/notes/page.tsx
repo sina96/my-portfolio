@@ -2,14 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BlogDate } from "@/app/(site)/components/BlogDate";
 import { getAllNotes, NOTE_LABELS, notePath } from "@/app/(site)/data/notes";
-import { NOTES_FEED, NOTES_LINE, RSS_ALTERNATE, SITE_URL } from "@/lib/site";
+import { shareTags } from "@/lib/shareTags";
+import { NOTES_FEED, NOTES_LINE, RSS_ALTERNATE, SITE_NAME, SITE_URL } from "@/lib/site";
 import { CopyLink } from "../components/CopyLink";
 import { FeedLink } from "../components/FeedLink";
 
+const DESCRIPTION = "Short notes by Sina Bastani: things learned, links worth sharing and thoughts.";
+
 export const metadata: Metadata = {
   title: "Notes",
-  description: "Short notes by Sina Bastani: things learned, links worth sharing and thoughts.",
+  description: DESCRIPTION,
   alternates: { canonical: "/notes", types: { "application/rss+xml": [NOTES_FEED, ...RSS_ALTERNATE["application/rss+xml"]] } },
+  ...shareTags({ path: "/notes", title: `Notes - ${SITE_NAME}`, description: DESCRIPTION }),
 };
 
 export default function NotesPage() {

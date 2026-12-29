@@ -40,6 +40,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/availability", destination: "/contact", permanent: true },
+      // Link previews made before December 2026 still ask for the old address of a post's share image.
+      { source: "/blog/:slug/opengraph-image-x8nqxr", destination: "/blog/:slug/opengraph-image-fx5gi7", permanent: true },
     ];
   },
   async headers() {

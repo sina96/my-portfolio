@@ -25,10 +25,12 @@ It comes as a normal email to the contact address, with the block in it.
 2. In a terminal:
 
    ```bash
-   pbpaste | gpg --decrypt
+   pbpaste | gpg --decrypt | tr -d '\000-\010\013-\037\177'
    ```
 
 3. Type the passphrase. The message appears in the terminal and isn't saved anywhere.
+
+The `tr` part removes invisible control codes. Anyone can write to you, and such codes could change what your terminal shows.
 
 Good to know:
 
@@ -49,7 +51,7 @@ Good to know:
 ## Proving that a message is from Sina
 
 ```bash
-pbpaste | gpg --clearsign | pbcopy   # copy your text first; the signed version replaces it
+pbpaste | gpg --local-user 9C1B222141973ACF828E354BA863D67175E2BC5D --clearsign | pbcopy   # copy your text first; the signed version replaces it
 ```
 
 Send the result as plain text. The other person pastes all of it under "Did this really come from me?" on `/pgp`. It doesn't hide the text; it only
@@ -72,10 +74,12 @@ The fingerprint stays the same. After the expiry date the tool on `/pgp` switche
 ```bash
 gpg --quick-set-expire 9C1B222141973ACF828E354BA863D67175E2BC5D 2y
 gpg --quick-set-expire 9C1B222141973ACF828E354BA863D67175E2BC5D 2y '*'
+gpg --import src/content/pgp/public-key.asc
 gpg --armor --export 9C1B222141973ACF828E354BA863D67175E2BC5D > src/content/pgp/public-key.asc
 ```
 
-The second line extends the part that encrypts. Then update the date in `tests/pgp.test.ts` and deploy.
+Run these from the repo folder. The second line extends the part that encrypts. The third puts back the key's old dates next to the new ones; without it, `/pgp`
+would answer "No" to messages signed before today. A test checks this. Then update the date in `tests/pgp.test.ts` and deploy.
 
 ### If it is lost or stolen
 

@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import { DesktopGlyph } from "@/app/(site)/components/DesktopGlyph";
 import { AUTOMATION, getBuildInfo, SECURITY_CHECKS, SECURITY_SCANS, SYSTEM } from "@/app/(site)/data/system";
 import type { BuildInfo, IconItem, SecurityCheck } from "@/app/(site)/data/system";
-import { SHARE_IMAGE_SIZE } from "@/lib/shareImage";
-import { SITE_NAME, SITE_TAGLINE, siteAlternates } from "@/lib/site";
+import { shareTags } from "@/lib/shareTags";
+import { SITE_NAME, siteAlternates } from "@/lib/site";
 import { NetworkDiagram } from "./NetworkDiagram";
 import { SystemGlyph } from "./SystemGlyph";
 import { SystemTabs } from "./SystemTabs";
@@ -16,14 +16,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: siteAlternates("/system"),
-  openGraph: {
-    type: "website",
-    title,
-    description,
-    url: "/system",
-    siteName: SITE_NAME,
-    images: [{ url: "/opengraph-image", ...SHARE_IMAGE_SIZE, type: "image/png", alt: `${SITE_NAME} — ${SITE_TAGLINE}` }],
-  },
+  ...shareTags({ path: "/system", title: `${title} - ${SITE_NAME}`, description }),
 };
 
 /** Draft copy. */

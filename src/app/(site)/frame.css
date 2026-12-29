@@ -102,7 +102,7 @@ body:has(.site-frame) { margin: 0; }
 .site-note-type { margin: 2px 0 6px; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
 .site-note .blog-post-content > :last-child { margin-bottom: 0; }
 .site-note-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; color: var(--muted); font-size: 0.9375rem; }
-.site-note-actions :is(a, button) { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+.site-note-actions :is(a, button) { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; overflow-wrap: anywhere; }
 
 .site-frame .site-button {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px;
@@ -242,6 +242,8 @@ body:has(.site-frame) { margin: 0; }
   .site-intro { font-size: 1.1875rem; }
   .site-frame:has(.site-home) .site-hills { height: 96px; }
   .site-hello { grid-template-columns: 80px minmax(0, 1fr); gap: 12px 14px; }
+  /* Keeps the name clear of the speech bubble. */
+  .site-hello-name { padding-top: 8px; }
   .site-hello-text { grid-column: 1 / -1; }
   .site-portrait { width: 80px; height: 80px; }
   /* The drawing has an empty edge; line it up with the text. */
@@ -264,7 +266,6 @@ body:has(.site-frame) { margin: 0; }
 
 /* No room beside the title: the bubble goes above. */
 @media (width < 21.875rem) {
-  .site-hello-name { padding-top: 8px; }
   .site-mascot-title .site-sina-greeting:not(:empty) { top: auto; bottom: calc(100% + 2px); left: 50%; transform: translateX(-50%); }
   .site-mascot-title .site-sina-greeting:not(:empty)::before { display: none; }
 }

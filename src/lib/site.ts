@@ -4,10 +4,10 @@ export const SITE_DESCRIPTION = "Software developer focused on backend systems, 
 export const SITE_TAGLINE = "printers are not the only bottlenecks we have at the office anymore.";
 export const SITE_ROLE_LINE = "Developer (human) · Stockholm";
 export const SITE_NOW: ReadonlyArray<{ label: string; value: string }> = [
-  { label: "building", value: "cooking up with agents in Rex" },
+  { label: "building", value: "cooking up with agents" },
   { label: "reading", value: "Throne of Glass series" },
   { label: "listening to", value: "lots of tech podcasts" },
-  { label: "using", value: "" },
+  { label: "using", value: "Pi, Rex" },
   { label: "based in", value: "Stockholm" },
 ];
 /** Month of the last change to SITE_NOW, as YYYY-MM. */
@@ -17,7 +17,7 @@ export function currentNow(entries: typeof SITE_NOW = SITE_NOW) {
   return entries.filter(({ value }) => value.trim());
 }
 export const SITE_EMAIL = "contact@sinabastani.dev";
-export const SITE_CONTACT_LINE = "Fun project ideas? AI psychosis? Need a rant buddy? I’ll reply in a day or two.";
+export const SITE_CONTACT_LINE = "Ideas? AI psychosis? Rant? hmu. I’ll reply in a day or two.";
 export const CONTACT_URL = `mailto:${SITE_EMAIL}?subject=Contact%20Request&body=Hello!`;
 
 export const RSS_ALTERNATE = {

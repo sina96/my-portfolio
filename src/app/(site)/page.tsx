@@ -34,10 +34,10 @@ export default function HomePage() {
           <div className="site-hello-name">
             <h1 id="name">{SITE_NAME}</h1>
             <p className="site-lede">{SITE_ROLE_LINE}</p>
+            <p className="site-quip">{SITE_TAGLINE}</p>
           </div>
           <div className="site-hello-text">
             <p className="site-intro">{HOME_INTRO}</p>
-            <p className="site-quip">{SITE_TAGLINE}</p>
             <div className="site-actions">
               <a className="site-button site-button-main" href={CONTACT_URL}>Email me</a>
               <Link href="/cv">My CV</Link>

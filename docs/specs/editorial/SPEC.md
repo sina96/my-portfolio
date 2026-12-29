@@ -20,7 +20,7 @@ The rule that holds it together: **every page uses the same frame, with pixel il
 
 | Route | Content |
 | --- | --- |
-| `/` | Clickable pixel Sina, name, role, introduction and tagline; "Email me" is the one filled button. Then Latest posts (three) and Now side by side; on phones posts come first |
+| `/` | Clickable pixel Sina, name, role and tagline, then the introduction; "Email me" is the one filled button. Then Latest posts (three) and Now side by side; on phones posts come first |
 | `/blog` | Posts by year, newest first: date in the margin, linked title, excerpt. RSS icon beside the title, tags in a row of text links below |
 | `/blog/tags/<tag>` | The same page with one tag's posts. Only for tags that have a post |
 | `/blog/[slug]` | Title, date, article. Then its tags, reply by email, copy link, newer and older posts |
@@ -28,7 +28,7 @@ The rule that holds it together: **every page uses the same frame, with pixel il
 | `/cv` | Short introduction, CV as PDF or Markdown, latest experience (one client), personal projects (`#projects`) with a picture each, Off the clock |
 | `/contact` | Title with pixel Sina, one sentence, then Email, LinkedIn and GitHub in a row, and a quiet link to `/pgp` |
 | `/pgp` | Encrypt a message to Sina in the browser, copy it, open an email. Checking a signature is closed by default. Then the public key: address, fingerprint, dates, download, copy |
-| `/system` | "This website" (called System in this spec and the code). Technical colophon with four text tabs: Overview, Network, Security, Updates |
+| `/system` | "Sina’s website" (called System in this spec and the code). Technical colophon with four text tabs: Overview, Network, Security, Updates |
 | 404 | "Page not found" with pixel Sina and links to Home and the Blog. The status is a real 404 |
 
 - **Home:** at most three posts, title and date only. Now shows the `SITE_NOW` entries that have a value and the month they were

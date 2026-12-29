@@ -7,7 +7,7 @@ import type { IconLink } from "../components/IconLinks";
 // Copy for the CV page. It is separate from the CV itself (src/content/cv/), so update both when a job changes.
 
 /** Draft copy. */
-export const CV_INTRO = "I’m a software engineer in Stockholm. I’ve spent more than five years on e-commerce backends and integrations, mostly with Java, Spring and AWS. These days I also move systems to the cloud and help teams work with coding agents.";
+export const CV_INTRO = "Software engineer in Stockholm. Experienced in e-commerce backends and integrations. These days I am interested in learning new languages and trying out agentic workflows.";
 
 interface Job {
   years: string;
@@ -22,7 +22,7 @@ export const LATEST_EXPERIENCE: readonly Job[] = [
     years: "2021 – now",
     name: "Axfood IT",
     role: "Backend developer, consultant from Vass Consulting Sweden",
-    text: "I work on the backend for Snabbgross: services, integrations and the move to SAP Commerce Cloud. I’m also one of the AI leads in a pilot of coding agents across four teams. Before that I built backend features for the Willys and Hemköp websites and apps.",
+    text: "Currently backend developer in Snabbgross. I’m also one of the AI leads in the ongoing pilots. Before that I worked in Willys team as well.",
   },
 ];
 
@@ -39,7 +39,7 @@ interface Project {
 export const PROJECTS: readonly Project[] = [
   {
     name: "yTunes",
-    text: "A music player for the terminal, written in Go. I was tired of Chrome tabs eating my RAM.",
+    text: "A music player for the terminal, written in Go. I was tired of switching between Chrome and terminal.",
     image: ytunesImage,
     alt: "yTunes playing a song in a terminal",
     href: "https://github.com/sina96/ytunes",

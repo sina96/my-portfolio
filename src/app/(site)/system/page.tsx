@@ -9,7 +9,7 @@ import { NetworkDiagram } from "./NetworkDiagram";
 import { SystemGlyph } from "./SystemGlyph";
 import { SystemTabs } from "./SystemTabs";
 
-const title = "This website";
+const title = "Sina’s website";
 const description = "How sinabastani.dev is built and run: Cloudflare, Zero Trust, OpenTofu and automated deploys.";
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 /** Draft copy. */
-const INTRO = "This site is a small Next.js app that I run like a real product: the domain, email and login rules are code, and every change goes through GitHub.";
+const INTRO = "A small Next.js app that I run like a real product: the domain, email and login rules are code, and every change goes through GitHub.";
 
 const formatDate = (value: Date) => new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" }).format(value);
 

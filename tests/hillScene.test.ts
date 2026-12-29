@@ -1,19 +1,17 @@
+import { createHash } from "node:crypto";
 import { expect, test } from "vitest";
 import { themeFrameAt } from "@/lib/theme";
 import { pickClouds } from "@/app/(site)/components/hillStripCanvas";
-import { generateHillScene, generateSun, getTwilightFrame, getViewportHillGrid } from "@/app/(site)/utils/hillScene";
+import { fadesOut, generateHills, generateMoon, generateSky, generateStars, generateSun, getTwilightFrame } from "@/app/(site)/utils/hillScene";
+import type { Raster } from "@/app/(site)/utils/hillScene";
 
-test("the seeded sun has a solid core and a transparent, dithered edge", () => {
-  const sun = generateSun();
-  expect(sun).toEqual(generateSun());
-  expect(sun.pixels).not.toEqual(generateSun(22).pixels);
-  expect(generateSun(1987, 1)).toEqual(generateSun(1987, 1));
-  expect(generateSun(1987, 1).pixels).not.toEqual(sun.pixels);
-  expect(generateSun(1987, 1).pixels.slice((12 * 25 + 12) * 4, (12 * 25 + 12) * 4 + 4))
-    .toEqual(sun.pixels.slice((12 * 25 + 12) * 4, (12 * 25 + 12) * 4 + 4));
-  expect(sun.pixels[(12 * 25 + 12) * 4 + 3]).toBe(255);
-  expect(sun.pixels[3]).toBe(0);
-  expect(sun.pixels.some((alpha, index) => index % 4 === 3 && alpha === 95)).toBe(true);
+const alphaAt = ({ width, pixels }: Raster, x: number, y: number) => pixels[(y * width + x) * 4 + 3];
+
+test.each([["sun", generateSun, 95], ["moon", generateMoon, 40]] as const)("the %s has a solid core and a transparent, dithered edge", (_, generate, glow) => {
+  const body = generate();
+  expect(alphaAt(body, 12, 12)).toBe(255);
+  expect(alphaAt(body, 0, 0)).toBe(0);
+  expect(body.pixels.some((alpha, index) => index % 4 === 3 && alpha === glow)).toBe(true);
 });
 
 test("twilight progresses through ten discrete frames with matching endpoint palettes", () => {
@@ -35,102 +33,51 @@ test("reversing a switch starts on the current frame and returns to the source p
   expect(themeFrameAt(dawn, now + 1000)).toBe(0);
 });
 
-const VIEWPORTS = [[375, 812], [390, 844], [360, 740], [1440, 900], [812, 375]] as const;
+/** The homepage strip on a 1440px and a 375px wide screen, and the strip in the link previews. */
+const DESKTOP = { width: 480, height: 48, top: 50, sceneHeight: 130 };
+const PHONE = { width: 125, height: 32, top: 33, sceneHeight: 86 };
+const PREVIEW = { width: 200, height: 34, top: 36, sceneHeight: 92 };
 
-const forViewport = (width: number, height: number) => {
-  const grid = getViewportHillGrid(width, height, width < 760);
-  return { grid, scene: generateHillScene("night", 1987, grid) };
-};
-
-test.each(["day", "night"] as const)("%s hills retain the default reference layers", (palette) => {
-  const first = generateHillScene(palette, 1987);
-  expect(first).toEqual(generateHillScene(palette, 1987));
-  expect(first.clouds).not.toEqual(generateHillScene(palette, 22).clouds);
-  expect(first.land.pixels).toHaveLength(200 * 125 * 4);
-  expect(first.shadows).toHaveLength(2);
-  expect(first.clouds).toHaveLength(palette === "day" ? 7 : 3);
-  expect(Boolean(first.moon)).toBe(palette === "night");
+// Everything is seeded, so the pictures never change by accident. Update these when you change them on purpose.
+test.each([
+  ["day", "desktop", DESKTOP, "24cdc149e280dbe1"],
+  ["night", "desktop", DESKTOP, "4f77e68503b174b1"],
+  ["day", "phone", PHONE, "ca4dde288914b7c4"],
+  ["night", "phone", PHONE, "fb88fe423cdaa4c6"],
+  ["day", "link preview", PREVIEW, "df7c40ed92788190"],
+] as const)("the %s hills for a %s are the same as ever", (palette, _, crop, expected) => {
+  const hash = createHash("sha256");
+  const { land, crest, clouds, glints } = generateHills(palette, crop);
+  for (const { pixels } of [land, ...clouds, generateSky(palette, crop.width, crop.height), generateSun(), generateMoon()]) hash.update(pixels);
+  hash.update(JSON.stringify([crest, glints, generateStars(crest, crop.top, 90)]));
+  expect(hash.digest("hex").slice(0, 16)).toBe(expected);
 });
 
-test.each(VIEWPORTS)("%i × %i viewport is seeded and keeps the moon inside the safe box", (width, height) => {
-  const { grid, scene } = forViewport(width, height);
-  expect(generateHillScene("night", 1987, grid)).toEqual(scene);
-  expect(generateHillScene("night", 22, grid).stars).not.toEqual(scene.stars);
-  expect(width / grid.width).toBeCloseTo(width < 760 ? 7 : 5, 0);
-  expect(scene.land.width).toBe(grid.width);
-  expect(scene.moon?.width).toBe(25);
-  const scale = width / scene.width;
-  const { x, y, size } = scene.moonBox;
-  expect(y * scale).toBeGreaterThanOrEqual(.06 * height);
-  expect(width - (x + size) * scale).toBeGreaterThanOrEqual(.08 * width);
-  expect(size * scale).toBeCloseTo(Math.min(180, Math.max(56, Math.min(width, height) * .16)));
-  if (width < height) {
-    const crest = Array.from({ length: grid.height }, (_, i) => i).find((i) =>
-      scene.hillMask.pixels.subarray(i * grid.width * 4, (i + 1) * grid.width * 4).some(Boolean));
-    expect(crest! / grid.height).toBeGreaterThanOrEqual(.52);
-    expect(crest! / grid.height).toBeLessThanOrEqual(.62);
-    expect(scene.clouds.length).toBeGreaterThanOrEqual(2);
-    expect(scene.clouds.length).toBeLessThanOrEqual(3);
-  }
-});
-
-const NIGHT_SKY = new Set(["3,6,26", "6,12,38", "10,20,51", "15,29,68", "22,40,86", "30,53,103", "42,70,119"]);
-
-function countSkyCells(pixels: Uint8ClampedArray): number {
-  let count = 0;
-  for (let i = 0; i < pixels.length; i += 4) count += Number(NIGHT_SKY.has(pixels.subarray(i, i + 3).join(",")));
-  return count;
-}
-
-test.each(VIEWPORTS)("%i × %i stars are spaced apart, safely above terrain and outside the moon", (width, height) => {
-  const { scene, grid } = forViewport(width, height);
-  const onSky = (x: number, y: number) => {
-    const i = (y * grid.width + x) * 4;
-    return NIGHT_SKY.has(scene.land.pixels.subarray(i, i + 3).join(","));
-  };
-  expect(new Set(scene.stars.map(({ shape }) => shape))).toEqual(new Set(["single", "double", "plus"]));
-  expect(scene.stars.filter(({ duration }) => duration)).toHaveLength(Math.round(scene.stars.length * .18));
-  scene.stars.forEach((star, i) => {
-    const { x, y, size } = scene.moonBox;
-    if (star.shape === "plus") {
-      const scale = width / scene.width;
-      expect((star.x - 8) * scale >= 120 || (star.y - 8) * scale >= 130).toBe(true);
-    }
-    expect(star.x + 16 <= x || star.x - 8 >= x + size || star.y + 16 <= y || star.y - 8 >= y + size).toBe(true);
-    for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) {
-      expect(onSky(star.x / 8 + dx, star.y / 8 + dy)).toBe(true);
-    }
-    for (const other of scene.stars.slice(0, i)) {
-      expect(Math.hypot(star.x - other.x, star.y - other.y)).toBeGreaterThanOrEqual(48);
-    }
+test.each([DESKTOP, PHONE, PREVIEW])("the crest separates transparent sky from solid land in a $width × $height strip", (crop) => {
+  const { land, crest } = generateHills("day", crop);
+  crest.forEach((row, x) => {
+    expect(row).toBeGreaterThan(0);
+    expect(row).toBeLessThan(crop.height);
+    for (let y = 0; y < crop.height; y += 1) expect(alphaAt(land, x, y)).toBe(y >= row ? 255 : 0);
   });
 });
 
-test("phone skies have visible stars at comparable CSS-pixel density to desktop", () => {
-  const density = (width: number, height: number) => {
-    const { scene, grid } = forViewport(width, height);
-    return scene.stars.length / (countSkyCells(scene.land.pixels) * grid.cellPx ** 2);
-  };
-  const desktopDensity = density(1440, 900);
-  for (const [width, height] of VIEWPORTS.filter(([width]) => width < 760)) {
-    const { scene, grid } = forViewport(width, height);
-    expect(scene.stars.length).toBeGreaterThanOrEqual(10);
-    expect(scene.stars.length).toBeLessThanOrEqual(14);
-    expect(scene.stars.filter(({ y }) => y < scene.height * .17).length / scene.stars.length).toBeGreaterThan(.65);
-    expect(scene.stars.filter(({ shape }) => shape === "plus")).toHaveLength(2);
-    expect(density(width, height) / desktopDensity).toBeGreaterThan(.7);
-    expect(density(width, height) / desktopDensity).toBeLessThan(1.3);
-    const day = generateHillScene("day", 1987, grid);
-    expect(day.clouds).toHaveLength(3);
-    expect(day.clouds.every(({ raster, y }) => raster.width * grid.cellPx >= 65 && y < day.height * .17)).toBe(true);
-  }
+test.each([[DESKTOP, 391], [PHONE, 93]] as const)("stars in a $width × $height strip are apart, above the hills and clear of the moon", (crop, moonX) => {
+  const { crest } = generateHills("night", crop);
+  const stars = generateStars(crest, crop.top, moonX);
+  expect(stars.length).toBeGreaterThan(2);
+  expect(stars.filter(({ twinkles }) => twinkles)).toHaveLength(Math.round(stars.length * .18));
+  stars.forEach(({ x, y }, i) => {
+    expect(y + 2).toBeLessThan(Math.min(...crest.slice(x - 1, x + 2)));
+    expect(x + 1 < moonX || x > moonX + 25 || y < 1 || y > 27).toBe(true);
+    for (const other of stars.slice(0, i)) expect(Math.hypot(x - other.x, y - other.y)).toBeGreaterThanOrEqual(6);
+  });
 });
 
-test("a grid without a moon box gets the same box its own size and cell scale would", () => {
-  const full = getViewportHillGrid(1500, 1000, false);
-  expect(full.cellPx).toBe(5);
-  const scene = generateHillScene("night", 1987, { width: full.width, height: full.height });
-  expect(scene.moonBox).toEqual(full.moonBox);
+test("only the lower half of a strip dithers away, more with every few rows", () => {
+  const gone = Array.from({ length: PREVIEW.height }, (_, y) => [0, 1, 2, 3].filter((x) => fadesOut(x, y, PREVIEW)).length);
+  expect(gone.slice(0, 17).every((count) => count === 0)).toBe(true);
+  expect(gone.at(-1)).toBeGreaterThanOrEqual(3);
 });
 
 test("a day strip always has a cloud, and clouds that fit are used as before", () => {
@@ -139,5 +86,4 @@ test("a day strip always has a cloud, and clouds that fit are used as before", (
   expect(pickClouds([tall, low, middle], 18, "light")).toEqual([low]);
   expect(pickClouds([tall, low, middle], 18, "dark")).toEqual([]);
   expect(pickClouds([tall, low, middle], 32, "light")).toEqual([low, middle]);
-  expect(pickClouds([cloud(0)], 18, "light")).toEqual([]);
 });

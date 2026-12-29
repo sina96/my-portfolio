@@ -102,7 +102,8 @@ These cost time during the redesign. Don't regress them.
   that describe the choice, like the toggle, follow the target.
 - `/system` is "About this website" in the footer and "Sina’s website" as its title. Its tab ids are its public hash links (`general` is labelled Overview). Each tab replaces the history entry, so Back leaves the page.
 - `(site)/layout.tsx` imports `PixelSina` without using it, so the frame and the 404 share one bundle. Remove it and most pages load 10 kB twice.
-- `HillStrip` crops the shared generator at the crest. It pauses off screen, in hidden tabs and under reduced motion.
+- The generator returns only the rows a strip shows, cropped at the crest. Its unused `rng()` calls are deliberate: without them the
+  glints move. `HillStrip` pauses off screen, in hidden tabs and under reduced motion.
 
 **Hydration and theme**
 - The inline pre-paint script in `layout.tsx` sets `data-theme` before paint. Don't read localStorage

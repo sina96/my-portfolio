@@ -3,7 +3,7 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import { PNG } from "pngjs";
 import { SINA_FACE, SINA_LAPTOP } from "@/app/(site)/components/pixelSinaArt";
-import { generateHillScene, generateSun } from "@/app/(site)/utils/hillScene";
+import { fadesOut, generateHills, generateSky, generateSun } from "@/app/(site)/utils/hillScene";
 import type { Raster } from "@/app/(site)/utils/hillScene";
 import { SHARE_IMAGE_SIZE } from "./pageMetadata";
 import { SITE_NAME, SITE_URL } from "./site";
@@ -12,10 +12,9 @@ import { SITE_NAME, SITE_URL } from "./site";
 const CELL = 6;
 const COLUMNS = SHARE_IMAGE_SIZE.width / CELL;
 const ROWS = 34;
-/** Rows cropped off the generated hills, so the strip shows their crest. */
-const TOP = 36;
+/** The crest of the generated hills. */
+const CROP = { width: COLUMNS, height: ROWS, top: 36, sceneHeight: 92 };
 const CLOUDS = [{ x: 14, y: 3 }, { x: 92, y: 6 }];
-const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
 
 let hills: string | undefined;
 
@@ -25,11 +24,10 @@ let hills: string | undefined;
  */
 function hillsPng(): string {
   if (hills) return hills;
-  const generate = (height: number) => generateHillScene("day", 1987, { width: COLUMNS, height, cellPx: 3, compact: false, moonBox: { x: 0, y: 0, size: 0 } });
-  const scene = generate(92), sky = generate(Math.round(ROWS * 1.5)).land;
-  const crest = [...scene.skyPath.matchAll(/V(\d+)h-/g)].map(([, y]) => Number(y) / 8 - TOP).reverse();
-  const clouds = scene.clouds.map(({ raster }) => raster).filter(({ height }) => height < ROWS * .45);
-  const inSky = [{ raster: generateSun(), x: 166, y: 1 }, ...clouds.slice(0, CLOUDS.length).map((raster, index) => ({ raster, ...CLOUDS[index] }))];
+  const { land, crest, clouds } = generateHills("day", CROP);
+  const sky = generateSky("day", COLUMNS, ROWS);
+  const small = clouds.filter(({ height }) => height < ROWS * .45);
+  const inSky = [{ raster: generateSun(), x: 166, y: 1 }, ...small.slice(0, CLOUDS.length).map((raster, index) => ({ raster, ...CLOUDS[index] }))];
   const pixel = ({ pixels, width, height }: Raster, x: number, y: number) =>
     x < 0 || y < 0 || x >= width || y >= height ? undefined : pixels.subarray((y * width + x) * 4, (y * width + x) * 4 + 4);
 
@@ -37,10 +35,10 @@ function hillsPng(): string {
   for (let y = 0; y < ROWS; y += 1) {
     for (let x = 0; x < COLUMNS; x += 1) {
       // The lower half dithers away to nothing.
-      if (y >= ROWS / 2 && 1 - (ROWS - 1 - y) / (ROWS / 2) > (BAYER[y & 3][x & 3] + .5) / 16) continue;
-      const land = y >= crest[x];
-      const color = [...pixel(land ? scene.land : sky, x, y + (land ? TOP : 0)) ?? []];
-      for (const { raster, x: left, y: above } of land ? [] : inSky) {
+      if (fadesOut(x, y, CROP)) continue;
+      const inLand = y >= crest[x];
+      const color = [...pixel(inLand ? land : sky, x, y) ?? []];
+      for (const { raster, x: left, y: above } of inLand ? [] : inSky) {
         const [r, g, b, alpha] = pixel(raster, x - left, y - above) ?? [0, 0, 0, 0];
         [r, g, b].forEach((value, channel) => { color[channel] += (value - color[channel]) * alpha / 255; });
       }

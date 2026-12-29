@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { SITE_NAME } from "@/lib/site";
 import { SHARE_IMAGE_SIZE, shareImage } from "@/lib/shareImage";
+import { formatPostDate } from "@/app/(site)/components/BlogDate";
 import { getAllBlogPosts, getBlogPost } from "@/app/(site)/data/blogPosts";
 
 export const alt = `Blog post by ${SITE_NAME}`;
@@ -16,5 +17,5 @@ export default async function PostOpenGraphImage({ params }: Readonly<{ params: 
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) notFound();
-  return shareImage({ title: post.title, subtitle: `${SITE_NAME} · Blog` });
+  return shareImage({ title: post.title, text: post.excerpt, note: `Blog · ${formatPostDate(post.date)}` });
 }

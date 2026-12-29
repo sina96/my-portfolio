@@ -1,22 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-
+import { SINA_FACE, SINA_LAPTOP } from "./pixelSinaArt";
 
 function Sprite({ waving }: Readonly<{ waving: boolean }>) {
   return (
     <svg viewBox="0 0 24 24" shapeRendering="crispEdges" aria-hidden="true" focusable="false">
       <g className="site-mini-face">
-        <path fill="#262039" d="M6 5h1V3h3V2h6v1h2v2h1v10H5V6h1z" />
-        <path fill="#f3b883" d="M7 7h2V6h7v1h2v3h1v3h-2v3H8v-3H6v-3h1z" />
-        <path fill="#242842" d="M8 8h3v1h2V8h3v1h1v3h-1v1h-3v-2h-2v2H8v-1H7V9h1z" />
-        <path fill="#c9e4ed" d="M8 9h2v3H8zm6 0h2v3h-2z" />
-        <path fill="#343347" d="M9 10h1v1H9zm5 0h1v1h-1z" />
+        {SINA_FACE.map(([fill, d]) => <path key={fill} fill={fill} d={d} />)}
       </g>
       {waving && <path className="site-mini-wave" fill="#f3b883" d="M21 7h1v2h1v3h-1v2h-2v-2h-1v-2h1V8h1z" />}
-      <path fill="#34394c" d="M3 14h18v7h1v2H2v-2h1z" />
-      <path fill="#aeb9c5" d="M4 15h16v6H4zm-1 7h18v1H3z" />
-      <path fill="#e1e8ed" d="M11 17h2v2h-2z" />
+      {SINA_LAPTOP.map(([fill, d]) => <path key={fill} fill={fill} d={d} />)}
     </svg>
   );
 }

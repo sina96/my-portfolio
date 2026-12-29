@@ -13,6 +13,7 @@ The rule that holds it together: **every page uses the same frame, with pixel il
   underlined and has `aria-current="page"`.
 - **On phones:** name and an icon-only toggle on the first row, the links on the second. No menu button.
 - **Footer:** Contact and CV on the left, with Home before them on a blog post. On the right, About this website (`/system`) above the copyright line. RSS sits beside the Blog and Notes titles and under each post.
+- **Link previews:** a 1200x630 picture that looks like the top of a page by day: hill strip, title, one or two lines of text, then pixel Sina, name and address. A post has its own, with its excerpt and date. Every other page shows the name and tagline. Drawn by `lib/shareImage.tsx`, in Charis (the open version of Charter).
 - Links and buttons outside running text have a tap area of at least 44×44px. At 320px rows may wrap, but never clip or make the
   page scroll sideways.
 

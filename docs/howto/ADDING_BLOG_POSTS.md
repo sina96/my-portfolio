@@ -51,7 +51,7 @@ hidden: false
 |-------|-------------|---------|
 | `title` | Post title (non-empty string) | `"My New Blog Post"` |
 | `date` | Publication date (valid YYYY-MM-DD format) | `"2026-02-04"` or `2026-02-04` |
-| `excerpt` | Short summary (non-empty string) | `"A quick update on..."` |
+| `excerpt` | Short summary (non-empty string). Shown in lists, RSS and the picture people see when the link is shared; keep it under about 120 characters | `"A quick update on..."` |
 
 **Optional fields:**
 

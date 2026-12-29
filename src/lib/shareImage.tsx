@@ -1,58 +1,94 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { PNG } from "pngjs";
-import { generateHillScene } from "@/app/(site)/utils/hillScene";
+import { SINA_FACE, SINA_LAPTOP } from "@/app/(site)/components/pixelSinaArt";
+import { generateHillScene, generateSun } from "@/app/(site)/utils/hillScene";
+import type { Raster } from "@/app/(site)/utils/hillScene";
+import { SITE_NAME, SITE_URL } from "./site";
 
 export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
-let background: string | undefined;
 
+/** Image pixels per art pixel, and the size of the strip in art pixels. */
+const CELL = 6;
+const COLUMNS = SHARE_IMAGE_SIZE.width / CELL;
+const ROWS = 34;
+/** Rows cropped off the generated hills, so the strip shows their crest. */
+const TOP = 36;
+const CLOUDS = [{ x: 14, y: 3 }, { x: 92, y: 6 }];
+const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+
+let hills: string | undefined;
+
+/**
+ * The day hills from the top of every page, with the same dithered lower edge, as a transparent PNG. It is put together
+ * here because the strip on the page is drawn on a canvas, which the server doesn't have.
+ */
 function hillsPng(): string {
-  if (background) return background;
+  if (hills) return hills;
+  const generate = (height: number) => generateHillScene("day", 1987, { width: COLUMNS, height, cellPx: 3, compact: false, moonBox: { x: 0, y: 0, size: 0 } });
+  const scene = generate(92), sky = generate(Math.round(ROWS * 1.5)).land;
+  const crest = [...scene.skyPath.matchAll(/V(\d+)h-/g)].map(([, y]) => Number(y) / 8 - TOP).reverse();
+  const clouds = scene.clouds.map(({ raster }) => raster).filter(({ height }) => height < ROWS * .45);
+  const inSky = [{ raster: generateSun(), x: 166, y: 1 }, ...clouds.slice(0, CLOUDS.length).map((raster, index) => ({ raster, ...CLOUDS[index] }))];
+  const pixel = ({ pixels, width, height }: Raster, x: number, y: number) =>
+    x < 0 || y < 0 || x >= width || y >= height ? undefined : pixels.subarray((y * width + x) * 4, (y * width + x) * 4 + 4);
 
-  const { land } = generateHillScene("day");
-  const scale = SHARE_IMAGE_SIZE.width / land.width;
-  const image = new PNG({ width: land.width * scale, height: land.height * scale });
-  for (let y = 0; y < image.height; y += 1) {
-    for (let x = 0; x < image.width; x += 1) {
-      const source = (Math.floor(y / scale) * land.width + Math.floor(x / scale)) * 4;
-      const target = (y * image.width + x) * 4;
-      for (let channel = 0; channel < 4; channel += 1) {
-        image.data[target + channel] = land.pixels[source + channel];
+  const image = new PNG({ width: COLUMNS * CELL, height: ROWS * CELL });
+  for (let y = 0; y < ROWS; y += 1) {
+    for (let x = 0; x < COLUMNS; x += 1) {
+      // The lower half dithers away to nothing.
+      if (y >= ROWS / 2 && 1 - (ROWS - 1 - y) / (ROWS / 2) > (BAYER[y & 3][x & 3] + .5) / 16) continue;
+      const land = y >= crest[x];
+      const color = [...pixel(land ? scene.land : sky, x, y + (land ? TOP : 0)) ?? []];
+      for (const { raster, x: left, y: above } of land ? [] : inSky) {
+        const [r, g, b, alpha] = pixel(raster, x - left, y - above) ?? [0, 0, 0, 0];
+        [r, g, b].forEach((value, channel) => { color[channel] += (value - color[channel]) * alpha / 255; });
+      }
+      for (let i = 0; i < CELL * CELL; i += 1) {
+        image.data.set(color, ((y * CELL + Math.floor(i / CELL)) * image.width + x * CELL + i % CELL) * 4);
       }
     }
   }
-  background = `data:image/png;base64,${PNG.sync.write(image).toString("base64")}`;
-  return background;
+  hills = `data:image/png;base64,${PNG.sync.write(image).toString("base64")}`;
+  return hills;
 }
+
+/** Charis is the open version of Charter, the site's text font. The page itself uses the one on the visitor's computer. */
+const font = (weight: 400 | 700) => ({
+  name: "Charis", weight, style: "normal" as const,
+  data: readFileSync(path.join(process.cwd(), `src/lib/fonts/charis-sil-latin-${weight}-normal.woff`)),
+});
 
 interface ShareImageOptions {
   title: string;
-  heading?: string;
-  subtitle: string;
+  /** Shown under the title and cut off when it is too long. */
+  text: string;
+  /** Small text at the bottom right, such as a date. */
+  note?: string;
 }
 
-/** Renders a social preview with the same day hills as the desktop. */
-export function shareImage({ title, heading, subtitle }: Readonly<ShareImageOptions>): ImageResponse {
+/** Renders a link preview that looks like the top of a page: hills, title, text, and whose site it is. */
+export function shareImage({ title, text, note }: Readonly<ShareImageOptions>): ImageResponse {
+  const long = title.length > 60;
+  const size = long ? 56 : title.length > 28 ? 72 : 92;
   return new ImageResponse(
-    <div style={{ display: "flex", width: "100%", height: "100%", alignItems: "center", justifyContent: "center", background: "#76b0f1" }}>
+    <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", background: "#fff", color: "#14204a", fontFamily: "Charis" }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders native image elements via Satori. */}
-      <img src={hillsPng()} alt="" width={1200} height={750} style={{ position: "absolute", left: 0, top: -60 }} />
-      <div style={{ display: "flex", flexDirection: "column", width: 920, border: "4px solid #1853b6", borderRadius: "14px 14px 0 0", overflow: "hidden", boxShadow: "12px 12px 0 #06132a88", background: "#ece9d8" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20, background: "linear-gradient(#1b61cd, #0c3f9e)", color: "white", padding: "14px 20px", fontSize: heading ? 24 : 38, fontWeight: 700 }}>
-          <span style={{ display: "flex", flexShrink: 1 }}>{title}</span>
-          <span style={{ display: "flex", flexShrink: 0, gap: 5 }}>
-            {["minimize", "maximize", "close"].map((control) => (
-              <span key={control} style={{ display: "flex", width: 28, height: 28, alignItems: "center", justifyContent: "center", fontSize: 22, border: "1px solid white", borderRadius: 5, background: control === "close" ? "#b9361e" : "#2765ca" }}>
-                {control === "close" ? "×" : <span style={{ display: "flex", width: 12, height: control === "minimize" ? 2 : 11, border: "1px solid white", marginTop: control === "minimize" ? 8 : 0 }} />}
-              </span>
-            ))}
-          </span>
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", padding: "32px 36px", color: "#14204a", fontSize: 27 }}>
-          {heading && <span style={{ display: "flex", fontSize: 68, fontWeight: 700, marginBottom: 10 }}>{heading}</span>}
-          <span style={{ display: "flex" }}>{subtitle}</span>
-        </div>
+      <img src={hillsPng()} alt="" width={COLUMNS * CELL} height={ROWS * CELL} style={{ flexShrink: 0 }} />
+      <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, justifyContent: "center", padding: "0 72px" }}>
+        <div style={{ display: "block", lineClamp: 3, fontSize: size, fontWeight: 700, lineHeight: 1.12, letterSpacing: "-0.015em", textWrap: long ? "wrap" : "balance" }}>{title}</div>
+        <div style={{ display: "block", lineClamp: long ? 1 : 2, marginTop: 18, color: "#4a5880", fontSize: 34, lineHeight: 1.35 }}>{text}</div>
+      </div>
+      <div style={{ display: "flex", alignItems: "center", margin: "0 72px", padding: "20px 0 28px", borderTop: "2px solid #cdd8ea", fontSize: 30 }}>
+        <svg width="60" height="60" viewBox="0 0 24 24" shapeRendering="crispEdges">
+          {[...SINA_FACE, ...SINA_LAPTOP].map(([fill, d]) => <path key={fill} fill={fill} d={d} />)}
+        </svg>
+        <span style={{ marginLeft: 18, fontWeight: 700 }}>{SITE_NAME}</span>
+        <span style={{ marginLeft: 18, color: "#124f9f" }}>{new URL(SITE_URL).host}</span>
+        {note && <span style={{ marginLeft: "auto", color: "#4a5880" }}>{note}</span>}
       </div>
     </div>,
-    SHARE_IMAGE_SIZE,
+    { ...SHARE_IMAGE_SIZE, fonts: [font(400), font(700)] },
   );
 }

@@ -36,7 +36,7 @@ src/
     cfAccess.ts               # Cloudflare Access JWT verification (Web Crypto, cached team keys)
     basicAuth.ts              # constant-time admin credential check
     PageSpeed.tsx             # Vercel Speed Insights, left out of tabs that opened on /pgp
-    jsonLd.tsx, shareImage.tsx, shareTags.ts (link previews; use it on every page), xml.ts, rss.ts (buildRss, shared by both feeds)
+    jsonLd.tsx, shareImage.tsx, shareTags.ts (link previews; use it on every page), fonts/ (Charis, only for those pictures), xml.ts, rss.ts (buildRss, shared by both feeds)
   app/
     layout.tsx                # root: font, pre-paint theme script, all CSS imports except anita's
     not-found.tsx             # editorial 404 with pixel Sina
@@ -45,7 +45,7 @@ src/
     anita/                    # private page, Tailwind, must stay visually unchanged
     (site)/                   # every public page except /anita
       layout.tsx, siteNav.ts, frame.css   # hill strip, navigation, footer; `.site-` styles and tokens
-      components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter, SkipLink, IconLinks, PixelSina (clickable mascot), DesktopGlyph (16x16 icons), BlogDate, CopyLink, FeedLink, HashHistory, useFeedback
+      components/             # HillStrip (canvas) + hillStripCanvas, SiteNav, SiteFooter, SkipLink, IconLinks, PixelSina (clickable mascot) + pixelSinaArt, DesktopGlyph (16x16 icons), BlogDate, CopyLink, FeedLink, HashHistory, useFeedback
       page.tsx, home.ts       # homepage: introduction, three newest posts, Now (draft copy)
       cv/                     # page, CVActions, cvPage.ts (draft copy, projects and personal links)
       contact/                # page, with a plain link to /pgp

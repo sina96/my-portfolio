@@ -2,7 +2,7 @@
 
 export type Theme = "light" | "dark";
 
-export const THEME_TRANSITION_MS = 1500;
+const THEME_TRANSITION_MS = 1500;
 const FRAME_MS = THEME_TRANSITION_MS / 10;
 interface ThemeTransition { target: Theme; started: number; from: number; to: number }
 
@@ -14,11 +14,11 @@ export function themeFrameAt({ started, from, to }: ThemeTransition, now: number
 let transition: ThemeTransition | null = null;
 let midpoint: number | undefined;
 let end: number | undefined;
-// The frame HillScene last painted. It can lag the clock by up to one frame, and a reversal must start
+// The frame HillStrip last painted. It can lag the clock by up to one frame, and a reversal must start
 // from what's on screen, not from where the clock says the sequence is.
 let drawn: { started: number; step: number } | null = null;
 
-/** Called by the landing scene after it paints a dusk/dawn frame of the current transition. */
+/** Called by the hill strip after it paints a dusk/dawn frame of the current transition. */
 export function reportThemeFrame(started: number, step: number): void {
   drawn = { started, step };
 }
@@ -66,6 +66,7 @@ export function finishThemeTransition(theme: Theme | null = transition?.target ?
     window.clearTimeout(end);
     transition = null;
     drawn = null;
+    delete document.documentElement.dataset.themeTarget;
     if (theme) document.documentElement.dataset.theme = theme;
     listeners.forEach((listener) => listener());
   } else if (theme) applyTheme(theme);
@@ -96,6 +97,8 @@ export function setTheme(theme: Theme, animate = false): void {
     return;
   }
   transition = { target: theme, started, from, to };
+  // CSS reads this for labels that should follow the choice at once, not the halfway colour change.
+  document.documentElement.dataset.themeTarget = theme;
   if (getTheme() !== theme) {
     const stepsToCross = theme === "dark" ? 5 - from : from - 4;
     midpoint = window.setTimeout(() => applyTheme(theme), Math.max(0, stepsToCross) * FRAME_MS);

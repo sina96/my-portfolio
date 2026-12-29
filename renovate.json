@@ -1,12 +1,44 @@
 {
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "timezone": "Europe/Stockholm",
   "schedule": ["on Monday"],
+  "rangeStrategy": "bump",
   "prHourlyLimit": 0,
-  "prConcurrentLimit": 1,
+  "prConcurrentLimit": 5,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["on Monday"]
+  },
   "packageRules": [
     {
       "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "One weekly PR for the site and its workflows",
+      "matchFileNames": ["!infra/**"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "weekly updates"
+    },
+    {
+      "description": "Cloudflare changes stay in their own PR",
+      "matchFileNames": ["infra/**"],
+      "groupName": "infra"
+    },
+    {
+      "description": "Skip releases younger than a week",
+      "matchDatasources": ["npm"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Later versions add a dependency; updated by hand",
+      "matchPackageNames": ["openpgp"],
+      "enabled": false
+    },
+    {
+      "description": "Vercel picks the exact Node version",
+      "matchDepTypes": ["engines"],
       "enabled": false
     }
   ]

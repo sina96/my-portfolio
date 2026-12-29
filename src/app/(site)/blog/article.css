@@ -1,0 +1,125 @@
+.blog-post-content {
+  font-size: 1em;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  --syntax-text: #172042;
+  --syntax-keyword: #21129a;
+  --syntax-string: #22612c;
+  --syntax-number: #772079;
+  --syntax-title: #744719;
+  --syntax-attribute: #144685;
+  --syntax-comment: #515b70;
+  --syntax-built-in: #17617c;
+  --syntax-deletion: #a31515;
+  --syntax-addition: #22612c;
+}
+[data-theme="dark"] .blog-post-content {
+  --syntax-text: #e8e8e8;
+  --syntax-keyword: #8ab4ff;
+  --syntax-string: #9be28f;
+  --syntax-number: #d7a9ff;
+  --syntax-title: #ffd166;
+  --syntax-attribute: #9cdcfe;
+  --syntax-comment: #aeb6c9;
+  --syntax-built-in: #7ee7f2;
+  --syntax-deletion: #ff8a8a;
+  --syntax-addition: #9be28f;
+}
+.blog-post-content > :first-child { margin-top: 0; }
+.blog-post-content :is(h1, h2, h3, h4, h5, h6) { margin-block: 1.7em .5em; font-size: 1.15em; line-height: 1.25; text-wrap: balance; }
+.blog-post-content h2 { margin-block: 2em .6em; font-size: 1.4em; }
+.blog-post-content p, .blog-post-content ul, .blog-post-content ol { margin-block: 0 1.15em; }
+.blog-post-content li + li { margin-top: .4em; }
+.blog-post-content blockquote {
+  margin: 1.6em 0;
+  padding-inline-start: 1.1rem;
+  color: var(--muted);
+  font-style: italic;
+  border-inline-start: 3px solid var(--line);
+}
+.blog-post-content blockquote > :last-child { margin-bottom: 0; }
+.blog-post-content :is(pre, code) {
+  color: var(--syntax-text);
+  background: var(--code);
+  font-family: var(--mono);
+}
+.blog-post-content :not(pre) > code { padding: .12em .3em; font-size: .84em; }
+.blog-post-content pre { margin: 0 0 1.3em; padding: 16px; overflow-x: auto; white-space: pre; font-size: 0.875rem; line-height: 1.6; }
+.blog-post-content hr { border: 0; border-top: 1px solid var(--line); margin-block: 2rem; }
+.blog-post-content img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.blog-post-content .blog-shot { display: block; margin-block: 1.6em; color: var(--muted); font-size: 0.875rem; }
+.blog-post-content .blog-shot span { display: inline-block; padding-top: 8px; }
+.blog-post-content .blog-spacer { height: 1rem; }
+.blog-post-content .blog-spacer-lg { height: 2rem; }
+.blog-post-content .blog-table-scroll { overflow-x: auto; margin: 0 0 1.3em; }
+.blog-post-content table { min-width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.5; }
+.blog-post-content :is(th, td) { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.blog-post-content :is(th, td):not([align]) { text-align: start; }
+.blog-post-content .hljs-keyword,
+.blog-post-content .hljs-selector-tag,
+.blog-post-content .hljs-literal,
+.blog-post-content .hljs-section,
+.blog-post-content .hljs-link {
+  color: var(--syntax-keyword);
+}
+
+.blog-post-content .hljs-string,
+.blog-post-content .hljs-quote,
+.blog-post-content .hljs-regexp,
+.blog-post-content .hljs-symbol,
+.blog-post-content .hljs-bullet,
+.blog-post-content .hljs-template-variable {
+  color: var(--syntax-string);
+}
+
+.blog-post-content .hljs-number {
+  color: var(--syntax-number);
+}
+
+.blog-post-content .hljs-title,
+.blog-post-content .hljs-name,
+.blog-post-content .hljs-selector-id,
+.blog-post-content .hljs-selector-class {
+  color: var(--syntax-title);
+}
+
+.blog-post-content .hljs-attr,
+.blog-post-content .hljs-attribute,
+.blog-post-content .hljs-property,
+.blog-post-content .hljs-variable,
+.blog-post-content .hljs-params {
+  color: var(--syntax-attribute);
+}
+
+.blog-post-content .hljs-comment,
+.blog-post-content .hljs-meta {
+  color: var(--syntax-comment);
+}
+
+.blog-post-content .hljs-built_in,
+.blog-post-content .hljs-type,
+.blog-post-content .hljs-class,
+.blog-post-content .hljs-function {
+  color: var(--syntax-built-in);
+}
+
+.blog-post-content .hljs-punctuation,
+.blog-post-content .hljs-operator {
+  color: var(--syntax-text);
+}
+
+.blog-post-content .hljs-deletion {
+  color: var(--syntax-deletion);
+}
+
+.blog-post-content .hljs-addition {
+  color: var(--syntax-addition);
+}
+
+.blog-post-content .hljs-emphasis {
+  font-style: italic;
+}
+
+.blog-post-content .hljs-strong {
+  font-weight: bold;
+}

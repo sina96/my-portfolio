@@ -2,6 +2,7 @@
 title: "Elon the Vibe Coder"
 date: "2026-02-05"
 excerpt: "Elon and his XAI are doing big things. or are they?"
+tags: [ai, engineering, rants]
 ---
 #### Meet Grok, your new solution architect!
 

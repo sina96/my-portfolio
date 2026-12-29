@@ -1,6 +1,6 @@
 # Adding New Blog Posts
 
-This guide explains how to add new blog posts to the portfolio website using the current Markdown-based setup.
+Blog posts are Markdown files. Write them in the CMS or add a file yourself.
 
 ---
 
@@ -20,7 +20,7 @@ This guide explains how to add new blog posts to the portfolio website using the
 Create a new file in the `src/content/blog/` directory. The filename becomes the URL slug.
 
 **Naming rules:**
-- Use only **letters, numbers, hyphens, and underscores**
+- Use only **letters, numbers, hyphens, and underscores** (`~` also works, because the CMS keeps it from titles)
 - No spaces or special characters
 - Lowercase recommended for consistency
 
@@ -40,6 +40,7 @@ Every post must start with YAML frontmatter between `---` markers:
 title: "Your Post Title"
 date: "YYYY-MM-DD"
 excerpt: "A brief summary of your post (1-2 sentences). Shown in blog lists."
+tags: [ai, life]
 hidden: false
 ---
 ```
@@ -50,13 +51,18 @@ hidden: false
 |-------|-------------|---------|
 | `title` | Post title (non-empty string) | `"My New Blog Post"` |
 | `date` | Publication date (valid YYYY-MM-DD format) | `"2026-02-04"` or `2026-02-04` |
-| `excerpt` | Short summary (non-empty string) | `"A quick update on..."` |
+| `excerpt` | Short summary (non-empty string). Shown in lists, RSS and the picture people see when the link is shared; keep it under about 120 characters | `"A quick update on..."` |
 
 **Optional fields:**
 
 | Field | Description | Example |
 |-------|-------------|---------|
+| `tags` | Topics from a fixed list: `ai`, `engineering`, `career`, `life`, `rants` | `[ai, life]` |
 | `hidden` | Hide the post from the site while keeping it in the repo/CMS | `true` or `false` |
+
+**Tags:** tick them in Sveltia, or list them in the file. Each tag with a post gets a link on `/blog` and a page such as `/blog/tags/ai`.
+An unknown tag is ignored, and the build log says so. To add a tag, add a line to `BLOG_TAGS` in `src/app/(site)/data/blogTags.ts`;
+the CMS offers the same list. Don't rename one that is in use, because its page would move.
 
 Hidden posts are skipped everywhere:
 
@@ -230,7 +236,7 @@ Next.js 13+ introduced the App Router, which changes how we think about routing:
 
 ## Blog styling
 
-Posts appear in [xp.css](https://botoxparty.github.io/XP.css/) windows. Article typography, tables, code highlighting, and spacers are scoped to `.blog-post-content` in `src/app/(main)/blog.css`. Test new formatting in both day and night themes.
+Article typography, tables, code highlighting, and spacers are scoped to `.blog-post-content` in `src/app/(site)/blog/article.css`. Test new formatting in both day and night themes.
 
 ## What's Next
 
@@ -247,24 +253,25 @@ Stay tuned!
 
 ## How It Works
 
-The blog system reads Markdown files at build/request time:
+The blog system reads Markdown files at build time:
 
-1. **`getAllBlogPosts()`** - Scans `src/content/blog/`, validates frontmatter, returns metadata sorted by date (newest first)
-2. **`getBlogPost(slug)`** - Validates slug, reads file, validates frontmatter, skips hidden posts, converts Markdown to sanitized HTML
+1. **`getAllBlogPosts()`** - Scans `src/content/blog/`, validates frontmatter, leaves out hidden posts, returns them newest first with their Markdown
+2. **`renderMarkdown(markdown)`** - Converts Markdown to sanitized HTML, for the post page and the feed. Notes use it too
 
 **Processing pipeline:**
-1. Validate filename (alphanumeric, hyphens, underscores only)
+1. Validate filename (letters, digits, hyphens, underscores and `~`)
 2. Parse YAML frontmatter with `gray-matter`
 3. Validate required fields (title, date, excerpt)
-4. Skip posts with `hidden: true`
+4. Skip posts with `hidden: true`, and posts with a mistake (with a warning)
 5. Convert Markdown to HTML with `marked`
 6. Sanitize HTML output (strips unsafe tags/attributes)
 7. Add security attributes to external links
 
 Posts automatically appear in:
-- **Home page** → "Latest Blogs" sidebar (first 3 posts)
-- **Blogs tab** → Full archive tree-view
-- **`/blog/[slug]`** → Individual post pages
+- **`/`** → "Latest posts" (the newest three)
+- **`/blog`** and **`/blog/tags/<tag>`** → all posts, by year
+- **`/blog/[slug]`** → the post itself
+- **`/feed.xml`** and **`/sitemap.xml`**
 
 ---
 
@@ -273,7 +280,7 @@ Posts automatically appear in:
 - **Date sorting:** Posts are sorted by date descending (newest first)
 - **Drafts/hidden posts:** Set `hidden: true` or turn on **Hidden** in Sveltia.
 - **Images:** Place images in `public/images/blog/` and reference them as `/images/blog/your-image.png`
-- **Preview:** Run `npm run dev` and visit `http://localhost:3000/blog/your-slug` to preview
+- **Preview:** Run `bun run dev` and visit `http://localhost:3000/blog/your-slug` to preview
 
 ---
 
@@ -281,10 +288,10 @@ Posts automatically appear in:
 
 **Post not showing up?**
 - Ensure the file has `.md` extension
-- Check frontmatter syntax (YAML is whitespace-sensitive)
+- Check frontmatter syntax (YAML is whitespace-sensitive). A title with a colon needs quotes: `title: "Rust: a story"`
 - Verify all required fields are present and non-empty
 - Check that `hidden` is not set to `true`
-- Check the console for `[Blog] Invalid frontmatter` warnings
+- Check the console for `[Blog]` warnings
 - Restart the dev server if needed
 
 **Formatting looks wrong?**
@@ -292,7 +299,7 @@ Posts automatically appear in:
 - Ensure blank lines between different elements (paragraphs, lists, code blocks)
 
 **404 on post page?**
-- Verify the filename uses only allowed characters (letters, numbers, hyphens, underscores)
+- Verify the filename uses only allowed characters (letters, numbers, hyphens, underscores, `~`)
 - Check for spaces or special characters in the filename
 - Verify the filename matches the URL slug exactly
 - Check the console for validation errors
@@ -314,9 +321,3 @@ src/
         ├── my-second-post.md     → /blog/my-second-post
         └── another-post.md       → /blog/another-post
 ```
-
----
-
-## Future: CMS Integration
-
-For implementation background on the visual editor, see [CMS_PLAN.md](../archive/CMS_PLAN.md).

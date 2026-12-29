@@ -1,5 +1,8 @@
 import { expect, test, vi } from "vitest";
-import { parseCV } from "@/app/(main)/data/cv";
+import { getPublicCVMarkdown, toPublicMarkdown } from "@/app/(site)/data/cv";
+import { CV_INTRO, LATEST_EXPERIENCE, OFF_THE_CLOCK } from "@/app/(site)/cv/cvPage";
+import { GET } from "@/app/cv.md/route";
+import { currentNow } from "@/lib/site";
 
 const FIXTURE = `---
 name: Example Person
@@ -32,41 +35,38 @@ Built a few things. [Ring me](tel:+46701234567)
 **Tools and Frameworks:** React, Git.
 `;
 
-test("extracts header links and excludes phone from both public views", () => {
-  const cv = parseCV(FIXTURE);
-  expect(cv.header).toMatchObject({ name: "Example Person", role: "Software Developer" });
-  expect(cv.header.links.map((link) => link.kind)).toEqual(["email", "github", "site"]);
-  expect(cv.copyMarkdown).toMatch(/^# Example Person\n\nSoftware Developer/);
-  expect(cv.copyMarkdown).not.toMatch(/701234567|tel:|<!--|^---|name: Example Person|Ring me/);
-  expect(JSON.stringify(cv)).not.toMatch(/701234567|tel:/);
+test("starts with the name, role and links, without the phone, comments or frontmatter", () => {
+  const markdown = toPublicMarkdown(FIXTURE);
+  expect(markdown.split("\n\n## Profile\n")[0]).toBe([
+    "# Example Person\n\nSoftware Developer\n",
+    "- [person@example.com](<mailto:person@example.com>)", "- [Github](<https://github.com/example>)", "- [Site](<https://example.com>)",
+  ].join("\n"));
+  expect(markdown).not.toMatch(/701234567|tel:|<!--|^---|name: Example Person|Ring me/);
 });
 
-test("splits sections in source order, parses skills and reads the updated date", () => {
-  const cv = parseCV(FIXTURE);
-  expect(cv.sections.map(({ id }) => id)).toEqual(["profile", "job-experiences"]);
-  expect(cv.sections[1].html).toContain('class="cv-entry-meta"');
-  expect(cv.skillsSection?.id).toBe("skills-merits");
-  expect(cv.skills).toEqual([{ label: "Certificates", items: ["First", "Second"] }, { label: "Tools and Frameworks", items: ["React", "Git"] }]);
-  expect(cv.lastUpdated).toBe("2 May 2026");
-});
-
-test("returns a harmless fallback for malformed YAML", () => {
+test("keeps only plain email and https links in the header", () => {
   const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
   try {
-    const cv = parseCV("---\nheader: [\n---\n## Profile\nExample");
-    expect(cv.header.links).toEqual([]);
-    expect(cv.sections).toEqual([]);
-    expect(warning).toHaveBeenCalledOnce();
+    const links = [
+      "javascript:alert(1)", "http://example.com", "https://user:secret@example.com", "mailto:person@example.com?bcc=other@example.com",
+      "/relative", "https://example.com/>x", "https://example.com/ok",
+    ];
+    const header = links.map((link, index) => `  - text: ${JSON.stringify(`[Link] ${index}`)}\n    link: ${JSON.stringify(link)}`).join("\n");
+    expect(toPublicMarkdown(`---\nname: Test\nheader:\n${header}\n---\nBody`)).toBe("# Test\n\n- [\\[Link\\] 6](<https://example.com/ok>)\n\nBody");
+    expect(warning).toHaveBeenCalledTimes(2);
   } finally {
     warning.mockRestore();
   }
 });
 
-test("retains sanitized skills HTML when tag parsing fails", () => {
-  const cv = parseCV(FIXTURE.replace("**Certificates:** First, Second", "- A certificate\n<script>secret()</script>"));
-  expect(cv.skills).toEqual([]);
-  expect(cv.skillsSection?.html).toContain("A certificate");
-  expect(cv.skillsSection?.html).not.toContain("secret()");
+test("returns a harmless fallback for malformed YAML", () => {
+  const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    expect(toPublicMarkdown("---\nheader: [\n---\n## Profile\nExample")).toBe("# Sina Bastani");
+    expect(warning).toHaveBeenCalledOnce();
+  } finally {
+    warning.mockRestore();
+  }
 });
 
 const NEW_FORMAT = `---
@@ -106,49 +106,99 @@ Builds things.
 Swedish (fluent), English (fluent)
 `;
 
-test("supports Core Skills, a standalone Languages list and meta lines under h3 headings", () => {
-  const cv = parseCV(NEW_FORMAT);
-  expect(cv.header.role).toBe("Software Engineer | Backend");
-  expect(cv.sections.map(({ id }) => id)).toEqual(["profile", "professional-experience", "education-certifications"]);
-  expect(cv.skillsSection?.id).toBe("core-skills");
-  expect(cv.skills).toEqual([{ label: "Backend", items: ["Java", "Spring"] }, { label: "Cloud", items: ["AWS S3", "SQS"] }]);
-  expect(cv.languages).toEqual({ label: "Languages", items: ["Swedish (fluent)", "English (fluent)"] });
-  const experience = cv.sections[1].html;
-  expect(experience).toContain('<p class="cv-entry-meta">06/2025 - <em>Present</em></p>');
-  expect(experience).toContain('<span class="cv-entry-meta">2020 - <em>Present</em></span>');
-  expect(experience).not.toMatch(/>\s*~/);
-  expect(cv.sections[2].html).toContain('<span class="cv-entry-meta">Stockholm, SE | 2017 - 2020</span>');
-  expect(cv.lastUpdated).toBeUndefined();
-  expect(JSON.stringify(cv)).not.toMatch(/701234567|tel:/);
+test("removes formatted national phone numbers but keeps date ranges", () => {
+  const source = NEW_FORMAT.replace("Builds things.", "Builds things.\n\nPhone: 070-012 82 99\n\nOr call 08.123 456 78 any time.")
+    .replace("Shipped a migration.", "Shipped a migration, call 070-012 82 99.");
+  const markdown = toPublicMarkdown(source);
+  expect(markdown).not.toMatch(/070-012|82 99|08\.123|456 78|Phone:/);
+  expect(markdown).toContain("Or call");
+  expect(markdown).toContain("06/2025 - *Present*");
 });
 
-test("keeps parenthetical skill details together in one tag", () => {
-  const cv = parseCV(NEW_FORMAT.replace("AWS S3, SQS", "AWS S3, Cloudflare (DNS, Zero Trust, Workers, R2); OpenTofu"));
-  expect(cv.skills.find(({ label }) => label === "Cloud")?.items).toEqual([
-    "AWS S3", "Cloudflare (DNS, Zero Trust, Workers, R2)", "OpenTofu",
-  ]);
+test("serves the same safe Markdown at /cv.md", async () => {
+  const response = GET();
+  expect(response.headers.get("Content-Type")).toBe("text/markdown; charset=utf-8");
+  const text = await response.text();
+  expect(text).toBe(getPublicCVMarkdown());
+  expect(text).toMatch(/^# Sina Bastani\n/);
+  expect(text).not.toMatch(/tel:|<!--|tabler|\+46/);
 });
 
-test("splits skills only outside nested parentheses", () => {
-  const cv = parseCV(NEW_FORMAT.replace("AWS S3, SQS", "AWS (regions, services (S3, SQS)); Docker"));
-  expect(cv.skills.find(({ label }) => label === "Cloud")?.items).toEqual([
-    "AWS (regions, services (S3, SQS))", "Docker",
-  ]);
+test("keeps the page's own copy out of the Markdown", () => {
+  const markdown = getPublicCVMarkdown();
+  const personal = [CV_INTRO, ...LATEST_EXPERIENCE.map(({ text }) => text), "Off the clock", ...OFF_THE_CLOCK.flatMap(({ detail, href }) => [detail, href])];
+  for (const text of personal) expect(markdown).not.toContain(text);
 });
 
-test("keeps a Languages section with more than a plain list in the main column", () => {
-  const cv = parseCV(NEW_FORMAT.replace("Swedish (fluent), English (fluent)", "- Swedish\n- English"));
-  expect(cv.languages).toBeUndefined();
-  expect(cv.sections.at(-1)?.id).toBe("languages");
+test("leaves out Now entries without a value", () => {
+  expect(currentNow([{ label: "building", value: "things" }, { label: "reading", value: "" }, { label: "in", value: "  " }]))
+    .toEqual([{ label: "building", value: "things" }]);
 });
 
-test("removes formatted national phone numbers from the body but keeps date ranges", () => {
-  const source = NEW_FORMAT.replace("Builds things.", "Builds things.\n\nPhone: 070-012 82 99\n\nOr call 08.123 456 78 any time.");
-  const cv = parseCV(source);
-  const output = `${JSON.stringify(cv.sections)}\n${cv.copyMarkdown}`;
-  expect(output).not.toMatch(/070-012|82 99|08\.123|456 78|Phone:/);
-  expect(output).toContain("Or call");
-  expect(output).toContain("06/2025 - *Present*");
-  expect(cv.sections[1].html).toContain("06/2025 - <em>Present</em>");
-  expect(cv.sections[2].html).toContain("Stockholm, SE | 2017 - 2020");
+// Made-up numbers. Each is tried in a bullet and in running text.
+test.each([
+  "(070) 123 45 67", "(070)-1234567", "(08) 123 456 78", "(08) 12 34 56", "(0)70 123 45 67", "(070-123 45 67)",
+  "+46 (0)70 123 45 67", "+46(0)701234567", "+46 (0) 70-123 45 67", "(+46) (0)70 123 45 67", "+46 (070) 123 45 67",
+  "+44 (0)20 7946 0958", "+1 (555) 010-9999", "+46 8 123 456",
+  "0046 70 123 45 67", "00 46 (0)70 123 45 67", "070/123 45 67", "08/123 456 78",
+  "070\u00a0123\u00a045\u00a067", "070–123 45 67", "_070-123 45 67_", "070-**123** 45 67",
+  "0701234567", "46701234567", "070.123.45.67",
+])("removes the phone number %s", (phone) => {
+  const markdown = toPublicMarkdown(NEW_FORMAT.replace("Shipped a migration.", `Shipped it, call ${phone} today.`).replace("Builds things.", `Builds things. Mobile: ${phone}`));
+  expect(markdown).toMatch(/^- Shipped it, call\b.*\btoday\.$/m);
+  // Whatever is left on those two lines may not contain a run of digits, however it is separated.
+  for (const line of markdown.split("\n").filter((value) => /Shipped it|Builds things/.test(value))) expect(line).not.toMatch(/\d/);
+});
+
+test("keeps dates, versions and amounts that only resemble phone numbers", () => {
+  const kept = [
+    "06/2025 - 05/2026", "2018 - 2020", "2018 (2019) 2020", "2026-12-28", "Java 8, 11, 17 and 21", "0.12345678 seconds",
+    "10 000 000 orders", "99.95% uptime", "5+ years", "AZ-900", "04/2023 – 05/2025", "2017-2020, 2021-2025",
+  ];
+  for (const text of kept) {
+    expect(toPublicMarkdown(NEW_FORMAT.replace("Shipped a migration.", `Shipped (${text}) here.`))).toContain(`Shipped (${text}) here.`);
+  }
+});
+
+test("drops header entries with a phone number in any of these forms", () => {
+  for (const phone of ["(070) 123 45 67", "+46 (0)70–123 45 67", "070/123 45 67"]) {
+    const markdown = toPublicMarkdown(NEW_FORMAT.replace("(+46) 701234567", phone));
+    expect(markdown).toMatch(/^# Example Person\n\nSoftware Engineer \| Backend\n\n- \[person@/);
+    expect(markdown).not.toMatch(/123|45 67/);
+  }
+});
+
+test.each([
+  "070&nbsp;123&nbsp;45&nbsp;67", "&#43;46 70 123 45 67", "&#x2b;46701234567", "070·123·45·67", "070 • 123 • 45 • 67", "070\u2003123\u200245\u200367",
+  "070\u2212123\u221245\u221267", "070\\-123 45 67", "070<br>123 45 67", "<span>070</span> <span>123</span> <span>45</span> <span>67</span>", "46 70 123 45 67",
+])("removes a phone number written as %s", (phone) => {
+  const markdown = toPublicMarkdown(`---\nname: Test\nheader:\n  - text: "Developer"\n  - text: ${JSON.stringify(phone)}\n---\nCall ${phone} now`);
+  expect(markdown.replace(/<[^>]*>/g, "")).not.toMatch(/\d/);
+  expect(markdown).toMatch(/Call [^\n]*now/);
+});
+
+test("leaves other escaped text as it was written", () => {
+  const text = "Tom &amp; Jerry, a &lt; b, &#42;not bold&#42;, &copy; 2019 &ndash; 2026";
+  expect(toPublicMarkdown(`---\nname: Test\nheader: []\n---\n${text}`)).toContain("Tom &amp; Jerry, a &lt; b, &#42;not bold&#42;, &copy; 2019 – 2026");
+});
+
+test("stays fast on long runs of digits and separators", () => {
+  const start = performance.now();
+  toPublicMarkdown(NEW_FORMAT.replace("Builds things.", ["0 ".repeat(20000), "+4(".repeat(10000), "0(".repeat(20000), "1".repeat(40000)].join("\n")));
+  expect(performance.now() - start).toBeLessThan(1000);
+});
+
+test.each(["070-123 45 67", "+46 (0)70 123 45 67", "070&nbsp;123&nbsp;45&nbsp;67", "070<br>123<b>45</b>67", "tel:0701234567"])("never shows a name with the phone number %s", (phone) => {
+  expect(toPublicMarkdown(`---\nname: ${JSON.stringify(`Test ${phone}`)}\nheader: []\n---\nBody`)).toBe("# Sina Bastani\n\nBody");
+});
+
+test.each(["js", "javascript", "JS"])("never runs %s frontmatter", (language) => {
+  const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    expect(toPublicMarkdown(`---${language}\n{ name: (globalThis.ranFromCV = "Test"), header: [] }\n---\nBody`)).toBe("# Sina Bastani");
+    expect(globalThis).not.toHaveProperty("ranFromCV");
+    expect(warning).toHaveBeenCalledOnce();
+  } finally {
+    warning.mockRestore();
+  }
 });

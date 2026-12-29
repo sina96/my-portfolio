@@ -1,29 +1,17 @@
 import type { Metadata } from "next";
-import { Fira_Sans, IBM_Plex_Mono, PT_Sans } from "next/font/google";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import { IBM_Plex_Mono } from "next/font/google";
+import { PageSpeed } from "@/lib/PageSpeed";
 import { RSS_ALTERNATE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
-import "./globals.css";
-// The root 404 also uses the XP shell. Load its scoped styles here so Next
-// won't emit unused stylesheet preloads for that boundary on other routes.
-import "xp.css/dist/XP.css";
-import "./(main)/site.css";
-import "./(main)/hills.css";
-import "./(main)/blog.css";
-import "./(main)/panels.css";
-import "./(main)/navigation.css";
-import "./(main)/hero.css";
-import "./(main)/scenery.css";
-import "./(main)/pixelDesk.css";
-import "./(main)/cv/wordpad.css";
-import "./(main)/system.css";
+// All styles load here once, so their order is the same on every page.
+import "./(site)/blog/article.css";
+import "./(site)/frame.css";
+import "./(site)/system/system.css";
+import "./(site)/pgp/pgp.css";
 
-const firaSans = Fira_Sans({ weight: "700", subsets: ["latin"], variable: "--font-fira-sans", display: "swap", preload: false });
-const ptSans = PT_Sans({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-pt-sans", display: "swap", preload: false });
 const ibmPlexMono = IBM_Plex_Mono({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-ibm-plex-mono", display: "swap", preload: false });
 
 const themeInitializerScript = `
 (function () {
-  if (window.location.pathname === "/") window.history.scrollRestoration = "manual";
   var savedTheme = null;
   try {
     savedTheme = window.localStorage.getItem("theme");
@@ -72,13 +60,13 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${firaSans.variable} ${ptSans.variable} ${ibmPlexMono.variable}`} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={ibmPlexMono.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitializerScript }} />
       </head>
       <body>
         {children}
-        {process.env.VERCEL === "1" && <SpeedInsights />}
+        {process.env.VERCEL === "1" && <PageSpeed />}
       </body>
     </html>
   );

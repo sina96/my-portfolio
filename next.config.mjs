@@ -18,9 +18,34 @@ const publicCsp = [
   "frame-ancestors 'none'",
 ].join("; ");
 
+// /pgp handles private text, so it may only talk to this site. Links to it are full page loads: a policy belongs to the
+// page load, and scripts from the previous page would stay loaded otherwise.
+const pgpCsp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  `connect-src 'self'${dev ? " ws: wss:" : ""}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'none'",
+  "frame-ancestors 'none'",
+].join("; ");
+const cspHeader = dev ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // Renovate handles updates. Without this, Next.js adds a block to AGENTS.md that tells agents to follow its upgrade messages.
+  experimental: { agentUpgrade: false },
+  async redirects() {
+    return [
+      { source: "/availability", destination: "/contact", permanent: true },
+      // Link previews made before December 2026 still ask for the old address of a post's share image.
+      { source: "/blog/:slug/opengraph-image-x8nqxr", destination: "/blog/:slug/opengraph-image-fx5gi7", permanent: true },
+    ];
+  },
   async headers() {
     return [{
       source: "/:path*",
@@ -32,11 +57,13 @@ const nextConfig = {
         { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
       ],
     }, {
-      source: "/((?!admin(?:/|$)|_next/static/|_next/image).*)",
-      headers: [{ key: dev ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy", value: publicCsp }],
+      source: "/((?!admin(?:/|$)|pgp$|_next/static/|_next/image).*)",
+      headers: [{ key: cspHeader, value: publicCsp }],
+    }, {
+      source: "/pgp",
+      headers: [{ key: cspHeader, value: pgpCsp }],
     }];
   },
-  serverExternalPackages: ["node-ical"],
   turbopack: {
     root: rootDir,
   },

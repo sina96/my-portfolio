@@ -52,10 +52,11 @@ next-env.d.ts
 # claude
 .claude
 
-# local working specs/plans (README and the published xp-hills spec stay tracked)
+# local working specs/plans (README and the published design spec stay tracked)
 /docs/specs/*
 !/docs/specs/README.md
 !/docs/specs/xp-hills/
+!/docs/specs/editorial/
 
 # OpenTofu (infra/): providers, state and real variable values stay local
 /infra/.terraform/

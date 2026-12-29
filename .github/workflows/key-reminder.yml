@@ -1,0 +1,53 @@
+name: PGP key reminder
+
+# Opens an issue 60 days before the public key on /pgp expires, and comments on it weekly in the last two weeks.
+# How to extend the key: docs/howto/ENCRYPTED_MESSAGES.md. It only ever reads the public key.
+
+on:
+  schedule:
+    - cron: "0 8 * * 1" # Mondays 08:00 UTC
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Remind when fewer than this many days are left (use 9999 to test)"
+        default: "60"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: key-reminder
+
+jobs:
+  check:
+    name: Check expiry
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Open or update the reminder
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+          GUIDE: ${{ github.server_url }}/${{ github.repository }}/blob/main/docs/howto/ENCRYPTED_MESSAGES.md#extend-it
+          LIMIT: ${{ inputs.days || '60' }}
+        run: |
+          GNUPGHOME=$(mktemp -d); export GNUPGHOME
+          gpg --batch --with-colons --show-keys src/content/pgp/public-key.asc > "$GNUPGHOME/key.txt"
+          # The key and its encryption part each have an expiry date; the earliest one counts.
+          expires=$(awk -F: '($1 == "pub" || $1 == "sub") && $7 { print $7 }' "$GNUPGHOME/key.txt" | sort -n | head -1)
+          if ! grep -q '^pub' "$GNUPGHOME/key.txt"; then echo "::error::Could not read the key"; exit 1; fi
+          if [ -z "$expires" ]; then echo "The key never expires."; exit 0; fi
+          days=$(( (expires - $(date +%s)) / 86400 ))
+          echo "$days days left"
+          if [ "$days" -ge "$LIMIT" ]; then exit 0; fi
+
+          title="Extend the PGP key"
+          if [ "$days" -gt 0 ]; then left="expires in $days days"; else left="has expired"; fi
+          body="The public key on /pgp $left. After that date the page stops encrypting messages. Follow [the guide]($GUIDE), then close this issue."
+          number=$(gh issue list --state open --search "$title in:title" --json number -q '.[0].number')
+          if [ -z "$number" ]; then gh issue create --title "$title" --body "$body" --assignee "$OWNER"
+          elif [ "$days" -lt 14 ]; then gh issue comment "$number" --body "$body"; fi

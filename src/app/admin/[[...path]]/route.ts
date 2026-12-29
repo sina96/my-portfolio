@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { BLOG_TAGS } from "@/app/(site)/data/blogTags";
+import { NOTE_LABELS } from "@/app/(site)/data/noteTypes";
 import { adminAccessFailure } from "@/lib/adminAccess";
 
 const ADMIN_INDEX_HTML = `<!DOCTYPE html>
@@ -23,6 +25,11 @@ const ADMIN_INDEX_HTML = `<!DOCTYPE html>
   </body>
 </html>
 `;
+
+/** The choices of a select field in the CMS config. A JSON string is also valid YAML. */
+function selectOptions(labels: Readonly<Record<string, string>>): string {
+  return `[${Object.entries(labels).map(([value, label]) => `{ label: ${JSON.stringify(label)}, value: ${JSON.stringify(value)} }`).join(", ")}]`;
+}
 
 const ADMIN_CONFIG_YML = `backend:
   name: github
@@ -48,8 +55,23 @@ collections:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Publish Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
       - { label: "Excerpt", name: "excerpt", widget: "text" }
+      - { label: "Tags", name: "tags", widget: "select", multiple: true, required: false, options: ${selectOptions(BLOG_TAGS)} }
       - { label: "Hidden", name: "hidden", widget: "boolean", default: false, required: false }
       - { label: "Body", name: "body", widget: "markdown", editor_components: ["code-block", "image", "table-template"] }
+  - name: "notes"
+    label: "Notes"
+    label_singular: "Note"
+    folder: "src/content/notes"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{date}}: {{title}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Type", name: "type", widget: "select", default: "read", options: ${selectOptions(NOTE_LABELS)} }
+      - { label: "Link", name: "url", widget: "string", required: false, pattern: ["^https?://.+", "Must start with http:// or https://"], hint: "Needed for Read and Watch, optional for the rest." }
+      - { label: "Text", name: "body", widget: "markdown", required: false, hint: "Needed for Learned and Thought, optional for the rest." }
+      - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}" }
+      - { label: "Hidden", name: "hidden", widget: "boolean", default: false, required: false }
 `;
 
 const ADMIN_EDITOR_COMPONENTS_JS = `(function () {
@@ -86,7 +108,35 @@ const ADMIN_EDITOR_COMPONENTS_JS = `(function () {
     ].concat(rows.map(normalizeRow)).join("\\n");
   }
 
+  // The same check as readHttpUrl() in data/notes.ts.
+  function isWebAddress(value) {
+    try {
+      return ["https:", "http:"].includes(new URL(value.trim()).protocol);
+    } catch (error) {
+      return false;
+    }
+  }
+
+  // The site leaves incomplete notes out, so stop them here. An error thrown in preSave cancels the save and is shown.
+  function checkNote(entry) {
+    if (entry.get("collection") !== "notes") return;
+    var type = entry.getIn(["data", "type"]);
+    var link = String(entry.getIn(["data", "url"]) || "");
+    var hasLink = Boolean(link);
+    var hasText = Boolean(String(entry.getIn(["data", "body"]) || "").trim());
+    if (hasLink && !isWebAddress(link)) throw new Error("Check the link. It must be a full address that starts with http:// or https://.");
+    if ((type === "read" || type === "watch") && !hasLink) throw new Error("Add a link. Read and Watch notes need one.");
+    if ((type === "learned" || type === "thought") && !hasText) throw new Error("Add some text. Learned and Thought notes need it.");
+    if (!hasLink && !hasText) throw new Error("Add a link or some text.");
+  }
+
   window.registerSveltiaEditorComponents = function (CMS) {
+    CMS.registerEventListener({
+      name: "preSave",
+      handler: function (event) {
+        checkNote(event.entry);
+      },
+    });
     CMS.registerEditorComponent({
       id: "table-template",
       label: "Table",

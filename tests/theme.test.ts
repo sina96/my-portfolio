@@ -37,6 +37,7 @@ test("a reversal starts from the frame last drawn, not the clock's frame", () =>
   expect(dawn).toMatchObject({ target: "light", from: 2, to: 0, started: 1460 });
   // Later frames keep advancing from the new start by elapsed time.
   expect(themeFrameAt(dawn, 1460 + 150)).toBe(1);
+  expect(document.documentElement.dataset.themeTarget).toBe("light");
 });
 
 test("before any frame is reported, a reversal starts from the transition's first frame", () => {
@@ -46,4 +47,19 @@ test("before any frame is reported, a reversal starts from the transition's firs
   now.mockReturnValue(160);
   setTheme("light", true);
   expect(getThemeTransition()).toBeNull(); // from 0 back to 0: nothing to animate
+});
+
+test("finishing mid-transition gives the target theme at once and cancels the timers", () => {
+  stubBrowser("light");
+  vi.spyOn(performance, "now").mockReturnValue(0);
+  setTheme("dark", true);
+  vi.advanceTimersByTime(300);
+  expect(document.documentElement.dataset.themeTarget).toBe("dark");
+  expect(document.documentElement.dataset.theme).toBe("light"); // the page colours change halfway
+
+  finishThemeTransition();
+  expect(getThemeTransition()).toBeNull();
+  expect(document.documentElement.dataset.theme).toBe("dark");
+  expect(document.documentElement.dataset.themeTarget).toBeUndefined();
+  expect(vi.getTimerCount()).toBe(0);
 });

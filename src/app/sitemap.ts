@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
-import { getAllBlogPosts } from "./(main)/data/blogPosts";
+import { getAllBlogPosts } from "./(site)/data/blogPosts";
+import { tagPath, usedTags } from "./(site)/data/blogTags";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const posts = getAllBlogPosts();
   return [
-    ...["/", "/blog", "/cv", "/contact", "/availability", "/system"].map((path) => ({ url: `${SITE_URL}${path}` })),
-    ...getAllBlogPosts().map(({ slug, date }) => ({
+    ...["/", "/blog", "/notes", "/cv", "/contact", "/pgp", "/system"].map((path) => ({ url: `${SITE_URL}${path}` })),
+    ...usedTags(posts).map((tag) => ({ url: `${SITE_URL}${tagPath(tag)}` })),
+    ...posts.map(({ slug, date }) => ({
       url: `${SITE_URL}/blog/${slug}`,
       lastModified: date,
     })),

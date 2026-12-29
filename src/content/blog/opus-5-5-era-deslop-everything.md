@@ -2,6 +2,7 @@
 title: 'post Opus 5.5 era: deslop everything'
 date: 2026-11-21
 excerpt: Slop is everywhere, and your evals are not the solution.
+tags: [ai, engineering, rants]
 hidden: false
 ---
 

@@ -1,6 +1,6 @@
 # Adding New Blog Posts
 
-This guide explains how to add new blog posts to the portfolio website using the current Markdown-based setup.
+Blog posts are Markdown files. Write them in the CMS or add a file yourself.
 
 ---
 
@@ -20,7 +20,7 @@ This guide explains how to add new blog posts to the portfolio website using the
 Create a new file in the `src/content/blog/` directory. The filename becomes the URL slug.
 
 **Naming rules:**
-- Use only **letters, numbers, hyphens, and underscores**
+- Use only **letters, numbers, hyphens, and underscores** (`~` also works, because the CMS keeps it from titles)
 - No spaces or special characters
 - Lowercase recommended for consistency
 
@@ -299,7 +299,7 @@ Posts automatically appear in:
 - Ensure blank lines between different elements (paragraphs, lists, code blocks)
 
 **404 on post page?**
-- Verify the filename uses only allowed characters (letters, numbers, hyphens, underscores)
+- Verify the filename uses only allowed characters (letters, numbers, hyphens, underscores, `~`)
 - Check for spaces or special characters in the filename
 - Verify the filename matches the URL slug exactly
 - Check the console for validation errors
@@ -324,6 +324,6 @@ src/
 
 ---
 
-## Future: CMS Integration
+## Background
 
-For implementation background on the visual editor, see [CMS_PLAN.md](../archive/CMS_PLAN.md).
+The original plan for the CMS is in [CMS_PLAN.md](../archive/CMS_PLAN.md).

@@ -36,7 +36,7 @@ url: https://git-scm.com/docs/git-worktree
 I can switch worktrees and still see the same `git stash list`.
 ```
 
-- The filename may have letters, numbers, hyphens and underscores. It becomes the permanent link: `/notes#2026-12-14-git-worktrees`.
+- The filename may have letters, numbers, hyphens, underscores and `~`. It becomes the permanent link: `/notes#2026-12-14-git-worktrees`.
 - **Don't rename the file after publishing.** Old links would stop working and feed readers would show the note again. Changing the title is fine.
 - `url` must start with `http://` or `https://`.
 - A note with a mistake is left out, and the build log says why: `[Notes] Skipped my-note.md: "read" needs a "url"`.

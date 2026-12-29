@@ -21,7 +21,8 @@ tofu -chdir=infra plan   # Cloudflare (needs ~/.config/sinabastani/tofu.env sour
 ```
 
 CI (`.github/workflows/ci.yml`) runs `bun install --frozen-lockfile`, lint, typecheck, test, build.
-Run all four before calling a task done. Renovate opens dependency PRs on Mondays; majors are disabled.
+Run all four before calling a task done. Renovate (`renovate.json`) groups small updates into one PR on Mondays,
+with Cloudflare changes and nested packages in their own. Majors, `openpgp` and the Node range are left out.
 
 ## Project map
 
@@ -34,6 +35,7 @@ src/
     adminAccess.ts            # /admin gate: Cloudflare Access JWT on ADMIN_HOST, Basic Auth fallback
     cfAccess.ts               # Cloudflare Access JWT verification (Web Crypto, cached team keys)
     basicAuth.ts              # constant-time admin credential check
+    PageSpeed.tsx             # Vercel Speed Insights, left out of tabs that opened on /pgp
     jsonLd.tsx, shareImage.tsx, shareTags.ts (link previews; use it on every page), xml.ts, rss.ts (buildRss, shared by both feeds)
   app/
     layout.tsx                # root: font, pre-paint theme script, all CSS imports except anita's
@@ -60,7 +62,7 @@ src/
   content/notes/*.md          # notes (CMS writes here)
   content/pgp/                # public-key.asc, the only copy of Sina's public key
   content/cv/                 # sina-cv.md (source) + sina-cv-pdf.pdf
-tests/                        # content, blogTags, notes, pgp, article, cv, hillScene, theme, basicAuth, cfAccess, system
+tests/                        # content, blogTags, notes, pgp, pgpTool (happy-dom), article, cv, hillScene, theme, basicAuth, cfAccess, system
 docs/specs/editorial/         # SPEC.md (current design)
 docs/howto/, docs/changelogs/, docs/archive/   # how-tos, dated change notes, history
 infra/                        # OpenTofu: Cloudflare DNS, email, TLS, Access (state in R2; CI: .github/workflows/infra.yml)
@@ -172,6 +174,9 @@ These cost time during the redesign. Don't regress them.
 - Never commit `.env*` (only `.env.example`), private ICS URLs or files, or personal data such as the
   phone number. Don't log secrets or calendar contents.
 - Keep `next` patched: run `bun audit` when touching dependencies.
+- `bun update` leaves nested packages alone. To refresh those, resolve `package.json` without a lockfile in a scratch folder with
+  `bun install --minimum-release-age=604800` (skips versions younger than a week), copy the new `bun.lock` back and run every check.
+  `overrides` in `package.json` hold exact versions, so raise `postcss` and `yaml` there too. Keep `openpgp` at 6.3.2; later versions add a dependency.
 
 ## Code style
 

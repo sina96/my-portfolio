@@ -6,8 +6,13 @@ import { parse as parseYaml } from "yaml";
 /** The name in front of a warning, so the build log says which folder to look in. */
 type Collection = "Blog" | "Notes";
 
+/** Replaces gray-matter's own engine, which runs the frontmatter of a file that starts with `---js` as code. */
+export function refuseJavaScript(): never {
+  throw new Error("JavaScript frontmatter is not allowed");
+}
+
 // Keep YAML dates as strings so invalid calendar days aren't silently rolled over.
-const matterOptions = { engines: { yaml: (input: string) => parseYaml(input) ?? {} } };
+const matterOptions = { engines: { yaml: (input: string) => parseYaml(input) ?? {}, javascript: refuseJavaScript } };
 
 /** Letters, digits, hyphens and underscores, and the "~" that the CMS keeps from a title. Never a path. */
 export function isValidSlug(slug: string): boolean {

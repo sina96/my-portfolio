@@ -3,6 +3,7 @@ import { join } from "node:path";
 import matter from "gray-matter";
 import sanitize from "sanitize-html";
 import { SITE_NAME } from "@/lib/site";
+import { refuseJavaScript } from "./content";
 
 const CV_PATH = join(process.cwd(), "src/content/cv/sina-cv.md");
 const FALLBACK = `# ${SITE_NAME}`;
@@ -56,9 +57,10 @@ function cleanText(value: string): string {
   return sanitize(value, { allowedTags: [], allowedAttributes: {} }).replace(/&amp;/g, "&").trim();
 }
 
-/** Name, role and links as Markdown. Entries with a phone number or an unsafe link are left out. */
+/** Name, role and links as Markdown. Entries with a phone number or an unsafe link are left out; such a name is replaced. */
 function headerMarkdown(data: Record<string, unknown>): string {
-  const name = typeof data.name === "string" && cleanText(data.name) ? cleanText(data.name) : SITE_NAME;
+  const ownName = typeof data.name === "string" && !hasPhone(data.name) ? cleanText(data.name) : "";
+  const name = ownName && !hasPhone(ownName) ? ownName : SITE_NAME;
   const links: string[] = [];
   let role = "";
   if (!Array.isArray(data.header) || typeof data.name !== "string") {
@@ -91,7 +93,7 @@ function headerMarkdown(data: Record<string, unknown>): string {
 /** Turns the résumé source into Markdown that is safe to publish: no phone numbers, comments or frontmatter. */
 export function toPublicMarkdown(source: string): string {
   try {
-    const { data, content } = matter(source);
+    const { data, content } = matter(source, { engines: { javascript: refuseJavaScript } });
     const header = headerMarkdown(data);
     const body = removePhones(content.replace(/<!--[\s\S]*?-->/g, "")
       .replace(/\[[^\]\n]*\]\(tel:[^\n)]*\)/gi, "")

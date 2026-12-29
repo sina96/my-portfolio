@@ -62,6 +62,14 @@ test.each(["title: Rust: a story", "title: A\ntitle: B", "title: [open"])("skips
   warn.mockRestore();
 });
 
+test.each(["js", "javascript", "JS"])("skips a post with %s frontmatter and never runs it", (language) => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  expect(parsePublicBlogPost("post", `---${language}\n{ title: (globalThis.ranFromPost = "T"), date: "2026-02-28", excerpt: "E" }\n---\nBody`)).toBeUndefined();
+  expect(globalThis).not.toHaveProperty("ranFromPost");
+  expect(warn).toHaveBeenCalledOnce();
+  warn.mockRestore();
+});
+
 test("accepts a tilde in a filename, because the CMS keeps it from the title", () => {
   expect(parsePublicBlogPost("by-~50", "---\ntitle: T\ndate: 2026-02-28\nexcerpt: E\n---\nBody")?.slug).toBe("by-~50");
   for (const slug of ["~/x", "..", "a.b", "a b", ""]) expect(isValidSlug(slug)).toBe(false);

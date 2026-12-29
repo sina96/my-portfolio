@@ -187,3 +187,18 @@ test("stays fast on long runs of digits and separators", () => {
   toPublicMarkdown(NEW_FORMAT.replace("Builds things.", ["0 ".repeat(20000), "+4(".repeat(10000), "0(".repeat(20000), "1".repeat(40000)].join("\n")));
   expect(performance.now() - start).toBeLessThan(1000);
 });
+
+test.each(["070-123 45 67", "+46 (0)70 123 45 67", "070&nbsp;123&nbsp;45&nbsp;67", "070<br>123<b>45</b>67", "tel:0701234567"])("never shows a name with the phone number %s", (phone) => {
+  expect(toPublicMarkdown(`---\nname: ${JSON.stringify(`Test ${phone}`)}\nheader: []\n---\nBody`)).toBe("# Sina Bastani\n\nBody");
+});
+
+test.each(["js", "javascript", "JS"])("never runs %s frontmatter", (language) => {
+  const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    expect(toPublicMarkdown(`---${language}\n{ name: (globalThis.ranFromCV = "Test"), header: [] }\n---\nBody`)).toBe("# Sina Bastani");
+    expect(globalThis).not.toHaveProperty("ranFromCV");
+    expect(warning).toHaveBeenCalledOnce();
+  } finally {
+    warning.mockRestore();
+  }
+});

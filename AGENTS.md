@@ -147,6 +147,7 @@ These cost time during the redesign. Don't regress them.
 ## Security rules
 
 - HTML from Markdown/CMS goes through `sanitizeHtml()` before `dangerouslySetInnerHTML`. No exceptions.
+- Never call `gray-matter` without `refuseJavaScript` (`data/content.ts`): on its own it runs `---js` frontmatter as code.
 - Validate slugs (`/^[a-zA-Z0-9_~-]+$/`; the CMS keeps `~` from titles) and verify resolved paths stay inside their directory (blog
   and notes loader).
 - `/admin` is protected twice: by `proxy.ts` and inside the route handler, both via

@@ -68,19 +68,28 @@ interface ShareImageOptions {
   note?: string;
 }
 
+/**
+ * The largest title size that leaves room for two lines of text and the footer: one line at 92, two at 72, three at 56. The
+ * width is a rough guess per letter, on the wide side for capitals.
+ */
+function titleSize(title: string): number {
+  const width = [...title].reduce((sum, letter) => sum + (/[MWmw]/.test(letter) ? .95 : /\p{Lu}|[^\p{L}\p{N}\p{P}\s]/u.test(letter) ? .75 : .46), 0);
+  if (width * 92 < 1100) return 92;
+  return width * 72 < 1900 ? 72 : 56;
+}
+
 /** Renders a link preview that looks like the top of a page: hills, title, text, and whose site it is. */
 export function shareImage({ title, text, note }: Readonly<ShareImageOptions>): ImageResponse {
-  const long = title.length > 60;
-  const size = long ? 56 : title.length > 28 ? 72 : 92;
+  const size = titleSize(title);
   return new ImageResponse(
     <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", background: "#fff", color: "#14204a", fontFamily: "Charis" }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders native image elements via Satori. */}
       <img src={hillsPng()} alt="" width={COLUMNS * CELL} height={ROWS * CELL} style={{ flexShrink: 0 }} />
-      <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, justifyContent: "center", padding: "0 72px" }}>
-        <div style={{ display: "block", lineClamp: 3, fontSize: size, fontWeight: 700, lineHeight: 1.12, letterSpacing: "-0.015em", textWrap: long ? "wrap" : "balance" }}>{title}</div>
-        <div style={{ display: "block", lineClamp: long ? 1 : 2, marginTop: 18, color: "#4a5880", fontSize: 34, lineHeight: 1.35 }}>{text}</div>
+      <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, flexShrink: 1, minHeight: 0, overflow: "hidden", justifyContent: "center", padding: "0 72px" }}>
+        <div style={{ display: "block", lineClamp: 3, fontSize: size, fontWeight: 700, lineHeight: 1.12, letterSpacing: "-0.015em", textWrap: size === 56 ? "wrap" : "balance", wordBreak: "break-word" }}>{title}</div>
+        <div style={{ display: "block", lineClamp: 2, marginTop: 18, color: "#4a5880", fontSize: 34, lineHeight: 1.35 }}>{text}</div>
       </div>
-      <div style={{ display: "flex", alignItems: "center", margin: "0 72px", padding: "20px 0 28px", borderTop: "2px solid #cdd8ea", fontSize: 30 }}>
+      <div style={{ display: "flex", alignItems: "center", flexShrink: 0, margin: "0 72px", padding: "20px 0 28px", borderTop: "2px solid #cdd8ea", fontSize: 30 }}>
         <svg width="60" height="60" viewBox="0 0 24 24" shapeRendering="crispEdges">
           {[...SINA_FACE, ...SINA_LAPTOP].map(([fill, d]) => <path key={fill} fill={fill} d={d} />)}
         </svg>

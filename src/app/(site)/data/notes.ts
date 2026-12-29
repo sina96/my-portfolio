@@ -1,6 +1,7 @@
 import path from "path";
 import type { Note } from "../types/note";
-import { isHidden, parseMarkdown, readDate, readMarkdownFolder, renderBlogMarkdown, sortByDate } from "./blogPosts";
+import { readDate, readFrontmatter, readMarkdownFolder, sortByDate } from "./content";
+import { renderMarkdown } from "./markdown";
 import { NOTE_LABELS } from "./noteTypes";
 import type { NoteType } from "./noteTypes";
 
@@ -28,14 +29,9 @@ export function parseNote(slug: string, markdown: string): Note | undefined {
     return undefined;
   };
 
-  let parsed: ReturnType<typeof parseMarkdown>;
-  try {
-    parsed = parseMarkdown(markdown);
-  } catch {
-    return skip("the frontmatter can't be read");
-  }
+  const parsed = readFrontmatter(markdown, filename, "Notes");
+  if (!parsed) return undefined;
   const { data, content } = parsed;
-  if (isHidden(data.hidden, filename, "Notes")) return undefined;
 
   const { title, type } = data;
   if (typeof title !== "string" || !title.trim()) return skip('missing or empty "title"');
@@ -52,10 +48,10 @@ export function parseNote(slug: string, markdown: string): Note | undefined {
   if ((type === "learned" || type === "thought") && !hasText) return skip(`"${type}" needs text`);
   if (!url && !hasText) return skip(`"${type}" needs a "url" or text`);
 
-  return { slug, title: title.trim(), date, type, url, html: hasText ? renderBlogMarkdown(content) : "" };
+  return { slug, title: title.trim(), date, type, url, html: hasText ? renderMarkdown(content) : "" };
 }
 
-/** All published notes, newest first. The page, the homepage and the feed read this same list. */
+/** All published notes, newest first. The page and the feed read this same list. */
 export function getAllNotes(): Note[] {
   return sortByDate(readMarkdownFolder(notesDirectory, "Notes").flatMap(({ slug, markdown }) => parseNote(slug, markdown) ?? []));
 }

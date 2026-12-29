@@ -2,13 +2,15 @@ import { expect, test } from "vitest";
 import { decorateArticleHtml } from "@/app/(site)/blog/[slug]/articleHtml";
 import { blogImageSize, readImageSize } from "@/app/(site)/blog/[slug]/imageSize";
 import { navCurrent } from "@/app/(site)/siteNav";
-import { getBlogNeighbours, groupBlogYears, renderBlogMarkdown, sortBlogPosts } from "@/app/(site)/data/blogPosts";
+import { getBlogNeighbours, groupBlogYears } from "@/app/(site)/data/blogPosts";
+import { sortByDate } from "@/app/(site)/data/content";
+import { renderMarkdown } from "@/app/(site)/data/markdown";
 
-const post = (slug: string, date: string) => ({ slug, date, title: slug, excerpt: "Excerpt", tags: [] });
+const post = (slug: string, date: string) => ({ slug, date, title: slug, excerpt: "Excerpt", tags: [], markdown: "" });
 
 test("sorts newest first and same-day posts by slug, whatever the file order", () => {
   const posts = [post("b", "2026-05-01"), post("old", "2025-01-01"), post("a", "2026-05-01"), post("new", "2026-06-01")];
-  const slugs = (list: typeof posts) => sortBlogPosts(list).map(({ slug }) => slug);
+  const slugs = (list: typeof posts) => sortByDate(list).map(({ slug }) => slug);
   expect(slugs(posts)).toEqual(["new", "a", "b", "old"]);
   expect(slugs([...posts].reverse())).toEqual(["new", "a", "b", "old"]);
   expect(posts[0].slug).toBe("b");
@@ -33,7 +35,7 @@ test("finds older and newer posts, with nothing past either end", () => {
 });
 
 test("makes code and tables focusable on the page, but not in the shared HTML", () => {
-  const html = renderBlogMarkdown("```js\nlet a = 1;\n```\n\n| A | B |\n| - | - |\n| 1 | 2 |");
+  const html = renderMarkdown("```js\nlet a = 1;\n```\n\n| A | B |\n| - | - |\n| 1 | 2 |");
   expect(html).not.toContain("tabindex");
   const page = decorateArticleHtml(html);
   expect(page).toContain('<pre tabindex="0" role="group" aria-label="Code"><code');
@@ -41,12 +43,12 @@ test("makes code and tables focusable on the page, but not in the shared HTML", 
 });
 
 test("authors cannot supply focus or ARIA attributes themselves", () => {
-  const page = decorateArticleHtml(renderBlogMarkdown('<p tabindex="5" role="alert" aria-label="x" onclick="x()">Hi</p>'));
+  const page = decorateArticleHtml(renderMarkdown('<p tabindex="5" role="alert" aria-label="x" onclick="x()">Hi</p>'));
   expect(page).toBe("<p>Hi</p>");
 });
 
 test("links images to the full-size file, once, and leaves linked images alone", () => {
-  const page = decorateArticleHtml(renderBlogMarkdown('![A "quoted" <b> alt](/images/blog/a.png)\n\n[![x](/images/blog/b.png)](https://example.com)\n\n![](/images/blog/c.png)'));
+  const page = decorateArticleHtml(renderMarkdown('![A "quoted" <b> alt](/images/blog/a.png)\n\n[![x](/images/blog/b.png)](https://example.com)\n\n![](/images/blog/c.png)'));
   expect(page.match(/class="blog-shot"/g)).toHaveLength(2);
   expect(page).toMatch(/<a class="blog-shot" href="\/images\/blog\/a\.png" target="_blank" rel="noopener noreferrer"><img/);
   expect(page).toContain('href="/images/blog/c.png"');
@@ -54,7 +56,7 @@ test("links images to the full-size file, once, and leaves linked images alone",
 });
 
 test("text that looks like tags is not decorated", () => {
-  const page = decorateArticleHtml(renderBlogMarkdown("Use `<pre>` and `<img src=\"x\">` here"));
+  const page = decorateArticleHtml(renderMarkdown("Use `<pre>` and `<img src=\"x\">` here"));
   expect(page).not.toContain("tabindex");
   expect(page).not.toContain("blog-shot");
 });

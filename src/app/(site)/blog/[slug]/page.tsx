@@ -4,7 +4,8 @@ import { cache } from "react";
 import { JsonLd } from "@/lib/jsonLd";
 import { SITE_NAME, SITE_URL, siteAlternates } from "@/lib/site";
 import { BlogDate } from "@/app/(site)/components/BlogDate";
-import { getAllBlogPosts, getBlogNeighbours, getBlogPost } from "@/app/(site)/data/blogPosts";
+import { getAllBlogPosts, getBlogNeighbours } from "@/app/(site)/data/blogPosts";
+import { renderMarkdown } from "@/app/(site)/data/markdown";
 import { ArticleActions } from "./ArticleActions";
 import { decorateArticleHtml } from "./articleHtml";
 import { blogImageSize } from "./imageSize";
@@ -13,7 +14,8 @@ interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }
 
-const getPost = cache(getBlogPost);
+// The metadata and the page share one read of the folder.
+const getPosts = cache(getAllBlogPosts);
 
 export const dynamicParams = false;
 
@@ -23,7 +25,7 @@ export function generateStaticParams(): { slug: string }[] {
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = getPosts().find((entry) => entry.slug === slug);
   if (!post) notFound();
 
   return {
@@ -43,9 +45,10 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const posts = getPosts();
+  const post = posts.find((entry) => entry.slug === slug);
   if (!post) notFound();
-  const { older, newer } = getBlogNeighbours(getAllBlogPosts(), post.slug);
+  const { older, newer } = getBlogNeighbours(posts, slug);
 
   return (
     <>
@@ -59,7 +62,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <article>
           <h1>{post.title}</h1>
           <p className="site-article-date"><BlogDate date={post.date} /></p>
-          <div className="blog-post-content" dangerouslySetInnerHTML={{ __html: decorateArticleHtml(post.content, blogImageSize) }} />
+          <div className="blog-post-content" dangerouslySetInnerHTML={{ __html: decorateArticleHtml(renderMarkdown(post.markdown), blogImageSize) }} />
         </article>
         <ArticleActions key={slug} post={post} older={older} newer={newer} />
       </main>

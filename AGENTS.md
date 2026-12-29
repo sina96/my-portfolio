@@ -57,7 +57,7 @@ src/
       blog/article.css        # article typography and code colours (`.blog-post-content`), also used by notes
       hooks/, types/          # useTheme; blog and note types
       utils/                  # hillScene.ts (pure, seeded generator), sanitizeHtml.ts
-      data/                   # blogPosts.ts, blogTags.ts, notes.ts, noteTypes.ts, pgpKey.ts, cv.ts, system.ts (server-side data)
+      data/                   # content.ts (files, frontmatter, dates) and markdown.ts, both shared by posts and notes; blogPosts.ts, blogTags.ts, notes.ts, noteTypes.ts, pgpKey.ts, cv.ts, system.ts (server-side data)
   content/blog/*.md           # posts (CMS writes here)
   content/notes/*.md          # notes (CMS writes here)
   content/pgp/                # public-key.asc, the only copy of Sina's public key
@@ -114,7 +114,7 @@ These cost time during the redesign. Don't regress them.
 **Blog** (`src/content/blog/*.md`, loader `data/blogPosts.ts`)
 - Frontmatter: `title`, `date` (`YYYY-MM-DD`), `excerpt` required, optional `tags` and `hidden: true`. Posts with an
   invalid date or `hidden: true` are excluded everywhere, and so is any `hidden` value that isn't a boolean (lists, routes, static params, RSS, sitemap).
-- Rendering goes through `renderBlogMarkdown()`: sanitized HTML, highlight.js, tables wrapped in
+- Rendering goes through `renderMarkdown()` (`data/markdown.ts`): sanitized HTML, highlight.js, tables wrapped in
   `.blog-table-scroll`, CMS spacer markers. Keep typography scoped to `.blog-post-content` (`article.css`).
 - `decorateArticleHtml()` adds focusable code and tables, full-size image links and image dimensions **after**
   sanitizing, on the page only. Don't allow those attributes in author content; RSS keeps the plain HTML.

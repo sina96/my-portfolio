@@ -255,8 +255,8 @@ Stay tuned!
 
 The blog system reads Markdown files at build time:
 
-1. **`getAllBlogPosts()`** - Scans `src/content/blog/`, validates frontmatter, returns metadata sorted by date (newest first)
-2. **`getBlogPost(slug)`** - Validates slug, reads file, validates frontmatter, skips hidden posts, converts Markdown to sanitized HTML
+1. **`getAllBlogPosts()`** - Scans `src/content/blog/`, validates frontmatter, leaves out hidden posts, returns them newest first with their Markdown
+2. **`renderMarkdown(markdown)`** - Converts Markdown to sanitized HTML, for the post page and the feed. Notes use it too
 
 **Processing pipeline:**
 1. Validate filename (letters, digits, hyphens, underscores and `~`)

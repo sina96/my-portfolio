@@ -6,4 +6,6 @@ export interface BlogPost {
   date: string;
   excerpt: string;
   tags: BlogTag[];
+  /** The text as written. Show it with `renderMarkdown()`, which also sanitizes it. */
+  markdown: string;
 }

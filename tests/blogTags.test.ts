@@ -9,7 +9,7 @@ beforeEach(() => { warn = vi.spyOn(console, "warn").mockImplementation(() => {})
 afterEach(() => { vi.unstubAllEnvs(); warn.mockRestore(); });
 
 const parse = (slug: string, tags: string) =>
-  parsePublicBlogPost(slug, `---\ntitle: T\ndate: 2026-02-28\nexcerpt: E\n${tags}\n---\nBody`)?.post;
+  parsePublicBlogPost(slug, `---\ntitle: T\ndate: 2026-02-28\nexcerpt: E\n${tags}\n---\nBody`);
 
 test("reads tags in a fixed order, without duplicates and whatever the case", () => {
   expect(readTags(["life", "AI", " ai "], "a.md")).toEqual(["ai", "life"]);

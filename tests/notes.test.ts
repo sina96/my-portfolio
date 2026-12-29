@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { parse as parseYaml } from "yaml";
 import { noteFeedItem } from "@/app/(site)/notes/noteFeedItem";
-import { isValidSlug, readMarkdownFolder, sortByDate } from "@/app/(site)/data/blogPosts";
+import { isValidSlug, readMarkdownFolder, sortByDate } from "@/app/(site)/data/content";
 import { notePath, parseNote } from "@/app/(site)/data/notes";
 import { NOTE_LABELS } from "@/app/(site)/data/noteTypes";
 import { buildRss } from "@/lib/rss";

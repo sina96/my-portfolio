@@ -321,9 +321,3 @@ src/
         ├── my-second-post.md     → /blog/my-second-post
         └── another-post.md       → /blog/another-post
 ```
-
----
-
-## Background
-
-The original plan for the CMS is in [CMS_PLAN.md](../archive/CMS_PLAN.md).

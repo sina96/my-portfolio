@@ -1,8 +1,6 @@
-# CodeRabbit review settings. Generated/archived/binary files are skipped so reviews focus on code.
+# CodeRabbit review settings. Generated/binary files are skipped so reviews focus on code.
 reviews:
   path_filters:
-    - "!docs/archive/**"
-    - "!docs/specs/**/sketch.html"
     - "!bun.lock"
     - "!**/*.pdf"
     - "!**/*.png"

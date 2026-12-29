@@ -1,7 +1,7 @@
 # Editorial hills: design spec
 
 The current design of the public site: a quiet editorial site under a strip of procedural pixel-art hills. It replaced the
-Windows XP desktop, whose spec and history are in [`docs/archive/xp-hills/`](../../archive/xp-hills/). `/anita` is a separate
+Windows XP desktop, whose spec is in the git history. `/anita` is a separate
 private page and not covered here. Code conventions and file locations are in `AGENTS.md`.
 
 The rule that holds it together: **every page uses the same frame, with pixel illustrations.** No windows, cards or dashboards.
@@ -66,7 +66,7 @@ The strip has green grass; nothing else is green except in illustrations. AA con
 
 - 144px on the homepage (96px on phones), 72px elsewhere (52px on phones).
 - Drawn by the seeded generator in `utils/hillScene.ts`, cropped at the crest, and dithered to transparent at the bottom so the page
-  colour shows through. The technique comes from [`sketch.html`](../../archive/xp-hills/sketch.html).
+  colour shows through.
 - Clouds, stars and glints move in steps. They pause off screen and in hidden tabs.
 - **Reduced motion** stops everything: the strip, the sunset, the System highlight and pixel Sina's wave.
 

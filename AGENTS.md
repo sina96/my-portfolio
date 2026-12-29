@@ -64,7 +64,7 @@ src/
   content/cv/                 # sina-cv.md (source) + sina-cv-pdf.pdf
 tests/                        # content, blogTags, notes, pgp, pgpTool (happy-dom), article, cv, hillScene, theme, basicAuth, cfAccess, system
 docs/specs/editorial/         # SPEC.md (current design)
-docs/howto/, docs/changelogs/, docs/archive/   # how-tos, dated change notes, history
+docs/howto/, docs/changelogs/ # how-tos, dated change notes
 infra/                        # OpenTofu: Cloudflare DNS, email, TLS, Access (state in R2; CI: .github/workflows/infra.yml)
 ```
 
@@ -200,7 +200,7 @@ screenshots. Stop only the server you started (by port). Don't kill other `next`
 ## Docs
 
 - `docs/specs/`: current design specs. `docs/howto/`: guides. `docs/changelogs/`: dated user-facing
-  change notes (compact list). `docs/archive/`: history (including the earlier XP Hills design).
+  change notes (compact list). Old plans and specs are deleted once they are done; git history keeps them.
 - Keep README links pointing at the active docs.
 
 <!-- BEGIN:nextjs-agent-rules -->

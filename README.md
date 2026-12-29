@@ -67,7 +67,8 @@ Project docs are organized by purpose:
 - [CMS access changelog](./docs/changelogs/2026-11-25-cms-access.md)
 - [Cloudflare as code changelog](./docs/changelogs/2026-11-25-infra-as-code.md)
 - [System Properties changelog](./docs/changelogs/2026-11-25-system-properties.md)
-- [Archive](./docs/archive/) - older plans, implementation notes, and the earlier XP Hills design
+
+Older plans and the Windows XP design are in the git history, under `docs/archive/` up to December 2026.
 
 ## Tech Stack
 

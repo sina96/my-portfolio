@@ -91,9 +91,11 @@ would answer "No" to messages signed before today. A test checks this. Then upda
    gpg --import the-revocation-file.rev
    ```
 
-2. Export the key again, as above, and deploy. The page then says the key is no longer valid. The test that expects a
-   valid key fails now, which is right: change `revoked` in `tests/pgp.test.ts` until the new key is in.
-3. Make a new key and replace the file, the fingerprint in `tests/pgp.test.ts` and here, and the one on GitHub.
+2. Export the key again, as above, and deploy. The page then says the key is no longer valid. Two tests in
+   `tests/pgp.test.ts` fail now, which is right. Until the new key is in, expect `revoked: true` in the first, and
+   `.rejects.toThrow()` instead of `.resolves.toBeDefined()` in "still accepts messages signed since the day it was made".
+3. Make a new key and replace the file, the fingerprint in `tests/pgp.test.ts` and here, and the one on GitHub. Undo the two
+   test changes and update the expiry date there.
 4. Keep the old private key if you still have it. Old messages open only with that one.
 
 ## In the code

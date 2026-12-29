@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { themeFrameAt } from "@/lib/theme";
+import { pickClouds } from "@/app/(site)/components/hillStripCanvas";
 import { generateHillScene, generateSun, getTwilightFrame, getViewportHillGrid } from "@/app/(site)/utils/hillScene";
 
 test("the seeded sun has a solid core and a transparent, dithered edge", () => {
@@ -130,4 +131,13 @@ test("a grid without a moon box gets the same box its own size and cell scale wo
   expect(full.cellPx).toBe(5);
   const scene = generateHillScene("night", 1987, { width: full.width, height: full.height });
   expect(scene.moonBox).toEqual(full.moonBox);
+});
+
+test("a day strip always has a cloud, and clouds that fit are used as before", () => {
+  const cloud = (height: number) => ({ width: 20, height, pixels: new Uint8ClampedArray(20 * height * 4) });
+  const [low, middle, tall] = [cloud(9), cloud(12), cloud(15)];
+  expect(pickClouds([tall, low, middle], 18, "light")).toEqual([low]);
+  expect(pickClouds([tall, low, middle], 18, "dark")).toEqual([]);
+  expect(pickClouds([tall, low, middle], 32, "light")).toEqual([low, middle]);
+  expect(pickClouds([cloud(0)], 18, "light")).toEqual([]);
 });

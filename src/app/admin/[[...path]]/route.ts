@@ -101,12 +101,23 @@ const ADMIN_EDITOR_COMPONENTS_JS = `(function () {
     ].concat(rows.map(normalizeRow)).join("\\n");
   }
 
+  // The same check as readHttpUrl() in data/notes.ts.
+  function isWebAddress(value) {
+    try {
+      return ["https:", "http:"].includes(new URL(value.trim()).protocol);
+    } catch (error) {
+      return false;
+    }
+  }
+
   // The site leaves incomplete notes out, so stop them here. An error thrown in preSave cancels the save and is shown.
   function checkNote(entry) {
     if (entry.get("collection") !== "notes") return;
     var type = entry.getIn(["data", "type"]);
-    var hasLink = Boolean(String(entry.getIn(["data", "url"]) || "").trim());
+    var link = String(entry.getIn(["data", "url"]) || "");
+    var hasLink = Boolean(link);
     var hasText = Boolean(String(entry.getIn(["data", "body"]) || "").trim());
+    if (hasLink && !isWebAddress(link)) throw new Error("Check the link. It must be a full address that starts with http:// or https://.");
     if ((type === "read" || type === "watch") && !hasLink) throw new Error("Add a link. Read and Watch notes need one.");
     if ((type === "learned" || type === "thought") && !hasText) throw new Error("Add some text. Learned and Thought notes need it.");
     if (!hasLink && !hasText) throw new Error("Add a link or some text.");

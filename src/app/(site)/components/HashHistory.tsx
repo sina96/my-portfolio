@@ -12,7 +12,8 @@ export function HashHistory() {
 
   useEffect(() => {
     function onHashChange() {
-      if (!window.history.state) router.replace(`${window.location.pathname}${window.location.hash}`, { scroll: false });
+      const { pathname, search, hash } = window.location;
+      if (!window.history.state) router.replace(`${pathname}${search}${hash}`, { scroll: false });
     }
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);

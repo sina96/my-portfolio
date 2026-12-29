@@ -24,9 +24,13 @@ export function absolutizeUrls(html: string, base: string): string {
   });
 }
 
+// The inline tags sanitizeHtml() allows. They can sit inside a word or before a comma, so they leave no space behind.
+const INLINE_TAG = /<\/?(?:a|b|code|em|i|span|strong|u)\b[^>]*>/g;
+
 /** Plain text from sanitized HTML, which only escapes these characters. Decode `&amp;` last, or `&amp;lt;` becomes `<`. */
 export function htmlToText(html: string): string {
   return html
+    .replace(INLINE_TAG, "")
     .replace(/<[^>]+>/g, " ")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")

@@ -27,12 +27,13 @@ export default function NotesPage() {
       </div>
       <p className="site-lede">{notes.length ? NOTES_LINE : "There are no notes yet."}</p>
       {notes.map(({ slug, title, date, type, url, html }) => (
-        <article key={slug} id={slug} className="site-note" aria-labelledby={`${slug}-title`}>
+        <article key={slug} id={slug} className="site-note" aria-labelledby={`${slug}:title`}>
           <Link className="site-note-date" href={notePath(slug)} aria-label={`Permalink to ${title}`}>
             <BlogDate date={date} className="site-date" />
           </Link>
           <div>
-            <h2 id={`${slug}-title`}>{title}</h2>
+            {/* A filename can't contain a colon, so this never equals another note's id. */}
+            <h2 id={`${slug}:title`}>{title}</h2>
             <p className="site-note-type">{NOTE_LABELS[type]}</p>
             {html && <div className="blog-post-content" dangerouslySetInnerHTML={{ __html: html }} />}
             <div className="site-note-actions">

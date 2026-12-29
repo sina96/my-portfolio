@@ -51,6 +51,16 @@ function skyline({ skyPath }: Scene): number[] {
 }
 
 /**
+ * The generated clouds that fit a strip of this many rows. By day the sky is never empty: if all are too tall, the
+ * lowest one is used, and its lower edge goes behind the hills.
+ */
+export function pickClouds(clouds: Raster[], height: number, theme: Theme): Raster[] {
+  const drawn = clouds.filter((cloud) => cloud.height > 0);
+  const small = drawn.filter((cloud) => cloud.height < height * (height >= TALL ? .36 : .45));
+  return small.length || theme === "dark" ? small : drawn.sort((a, b) => a.height - b.height).slice(0, 1);
+}
+
+/**
  * Compose a shallow strip from the shared generator. The relief is generated taller than the strip and
  * cropped at the crest, because shrinking the scene to this height would flatten the hills.
  */
@@ -78,10 +88,10 @@ export function buildStrip(width: number, height: number, theme: Theme): Strip {
     }
   });
 
-  // Only the smallest generated clouds fit. Repeat them if needed, so the sky is never empty by day.
-  const small = scene.clouds.filter(({ raster }) => raster.height > 0 && raster.height < height * (height >= TALL ? .36 : .45));
+  // Few generated clouds fit, so repeat them if needed.
+  const small = pickClouds(scene.clouds.map(({ raster }) => raster), height, theme);
   const count = height >= TALL && width >= 160 ? 4 : 2;
-  const clouds = small.length ? Array.from({ length: count }, (_, index) => small[index % small.length].raster) : [];
+  const clouds = small.length ? Array.from({ length: count }, (_, index) => small[index % small.length]) : [];
   const cloudSky = Math.max(1, height * .375);
   return {
     width, height, top, land, fade,

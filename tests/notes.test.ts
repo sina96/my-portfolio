@@ -102,20 +102,50 @@ test("an empty feed is still a complete feed", () => {
   expect(xml.endsWith("</rss>")).toBe(true);
 });
 
-test("the CMS offers exactly the types the site knows", async () => {
+async function readAdmin(file: string): Promise<string> {
   vi.stubEnv("ADMIN_HOST", "");
   vi.stubEnv("ADMIN_USERNAME", "tester");
   vi.stubEnv("ADMIN_PASSWORD", "a-long-test-password-123");
   const { GET } = await import("@/app/admin/[[...path]]/route");
   const { NextRequest } = await import("next/server");
-  const request = new NextRequest("http://localhost/admin/config.yml", {
+  const request = new NextRequest(`http://localhost/admin/${file}`, {
     headers: { authorization: `Basic ${Buffer.from("tester:a-long-test-password-123").toString("base64")}` },
   });
-  const response = await GET(request, { params: Promise.resolve({ path: ["config.yml"] }) });
+  const response = await GET(request, { params: Promise.resolve({ path: [file] }) });
   expect(response.status).toBe(200);
-  const config = parseYaml(await response.text());
+  return response.text();
+}
+
+test("the feed text keeps words whole and blocks apart", () => {
+  const text = (body: string) => noteFeedItem(parseNote("a", note({}, body))!).description;
+  expect(text("Type**Script** is *fun*, see [this](https://example.com).")).toBe("Learned: TypeScript is fun, see this.");
+  expect(text("One\n\nTwo<br>three\n\n- four\n- five")).toBe("Learned: One Two three four five");
+});
+
+test("the CMS offers exactly the types the site knows", async () => {
+  const config = parseYaml(await readAdmin("config.yml"));
   const notes = config.collections.find(({ name }: { name: string }) => name === "notes");
   expect(notes).toMatchObject({ folder: "src/content/notes", slug: "{{year}}-{{month}}-{{day}}-{{slug}}" });
   const type = notes.fields.find(({ name }: { name: string }) => name === "type");
   expect(type.options.map(({ value }: { value: string }) => value)).toEqual(Object.keys(NOTE_LABELS));
+});
+
+test("the CMS refuses the same links as the site", async () => {
+  const script = await readAdmin("editor-components.js");
+  let save: (event: { entry: unknown }) => void = () => {};
+  const window: { registerSveltiaEditorComponents?: (cms: object) => void } = {};
+  new Function("window", script)(window);
+  window.registerSveltiaEditorComponents!({ registerEventListener: ({ handler }: { handler: typeof save }) => { save = handler; }, registerEditorComponent: () => {} });
+  const accepts = (type: string, url: string, body: string) => {
+    const data: Record<string, string> = { type, url, body };
+    const entry = { get: () => "notes", getIn: ([, name]: string[]) => data[name] };
+    try { save({ entry }); return true; } catch { return false; }
+  };
+  for (const type of Object.keys(NOTE_LABELS)) {
+    for (const url of ["", " ", "https://example.com/x", " http://example.com ", "https://", "https://exa mple.com", "https://[", "ftp://example.com", "javascript:alert(1)"]) {
+      for (const body of ["", "Some text."]) {
+        expect(accepts(type, url, body), `${type} "${url}" "${body}"`).toBe(Boolean(parseNote("a", note({ type, url: JSON.stringify(url) }, body))));
+      }
+    }
+  }
 });

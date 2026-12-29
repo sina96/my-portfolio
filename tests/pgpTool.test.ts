@@ -77,3 +77,31 @@ test("an answer for text that changed in the meantime is dropped", async () => {
   await act(async () => finishCheck({ status: "invalid" }));
   expect(document.querySelector(".site-pgp-answer")?.textContent).toBe("");
 });
+
+test("an answer about copying never appears next to a newer result", async () => {
+  const copies: { done: () => void; fail: () => void }[] = [];
+  vi.spyOn(navigator.clipboard, "writeText").mockImplementation(() => new Promise((resolve, reject) => { copies.push({ done: resolve, fail: () => reject(new Error("denied")) }); }));
+  const encryptAgain = async (value: string) => {
+    vi.mocked(encryptText).mockClear();
+    await startEncrypting();
+    await act(async () => finishEncrypt(value));
+  };
+
+  await encryptAgain("FIRST");
+  await press("Copy");
+  await press("Copy");
+  await type("message", "");
+  await encryptAgain("SECOND");
+  await act(async () => { copies[0].done(); copies[1].fail(); });
+  expect(field("result")?.value).toBe("SECOND");
+  expect(document.body.textContent).not.toMatch(/Copied|Couldn’t copy/);
+  expect(document.activeElement).not.toBe(field("result"));
+
+  await press("Copy");
+  await act(async () => copies[2].done());
+  expect(document.body.textContent).toContain("Copied.");
+  await press("Encrypt");
+  await act(async () => finishEncrypt("THIRD"));
+  expect(field("result")?.value).toBe("THIRD");
+  expect(document.body.textContent).not.toContain("Copied.");
+});

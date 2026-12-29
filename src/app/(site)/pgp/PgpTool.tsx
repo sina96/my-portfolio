@@ -98,7 +98,7 @@ export function PgpTool({ armoredKey, expires, revoked, emailUrl }: Readonly<Pgp
   }
 
   async function encrypt(): Promise<void> {
-    setEncrypted("");
+    setEncrypted(""); setFeedback("");
     if (!message.trim()) return setProblem("Write a message first.");
     if (message.length > PGP_LIMIT) return setProblem(TOO_LONG);
     setProblem("");
@@ -108,10 +108,13 @@ export function PgpTool({ armoredKey, expires, revoked, emailUrl }: Readonly<Pgp
   }
 
   async function copy(): Promise<void> {
+    // The browser may ask for permission first. By then the result on screen can be another one.
+    const copied = messageVersion.current;
     try {
       await navigator.clipboard.writeText(encrypted);
-      setFeedback("Copied. Now paste it into an email.");
+      if (copied === messageVersion.current) setFeedback("Copied. Now paste it into an email.");
     } catch {
+      if (copied !== messageVersion.current) return;
       result.current?.focus();
       result.current?.select();
       setFeedback("Couldn’t copy. The text is selected, so press Ctrl+C or ⌘C.");

@@ -212,10 +212,13 @@ body:has(.site-frame) { margin: 0; }
 .site-article-actions :is(a, button) { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 .site-frame .site-text-button { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 
-.site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 40px; margin-top: 52px; padding-bottom: 32px; color: var(--muted); }
+.site-footer { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0 8px; margin-top: 52px; padding-bottom: 32px; color: var(--muted); }
 .site-footer p { margin: 0; }
 .site-footer ul { display: flex; flex-wrap: wrap; margin-inline: -12px; }
 .site-footer a { padding-inline: 12px; }
+.site-footer-about { margin-inline-start: auto; text-align: end; }
+.site-footer-about a { padding-inline: 0; }
+.site-frame:not(:has(.site-article)) .site-footer-home { display: none; }
 
 @media (width < 56.25rem) {
   .site-frame { --margin-column: 0px; }

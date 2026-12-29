@@ -12,7 +12,7 @@ The rule that holds it together: **every page uses the same frame, with pixel il
 - **Navigation:** Sina Bastani (`/`), Blog, Notes, CV, Contact and the theme toggle. The current page is
   underlined and has `aria-current="page"`.
 - **On phones:** name and an icon-only toggle on the first row, the links on the second. No menu button.
-- **Footer:** This website (`/system`), Contact, CV and the copyright line. RSS sits beside the Blog and Notes titles and under each post.
+- **Footer:** Contact and CV on the left, with Home before them on a blog post. On the right, About this website (`/system`) above the copyright line. RSS sits beside the Blog and Notes titles and under each post.
 - Links and buttons outside running text have a tap area of at least 44×44px. At 320px rows may wrap, but never clip or make the
   page scroll sideways.
 

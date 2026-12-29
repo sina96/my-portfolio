@@ -37,6 +37,8 @@ const cspHeader = dev ? "Content-Security-Policy-Report-Only" : "Content-Securit
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // Renovate handles updates. Without this, Next.js adds a block to AGENTS.md that tells agents to follow its upgrade messages.
+  experimental: { agentUpgrade: false },
   async redirects() {
     return [
       { source: "/availability", destination: "/contact", permanent: true },

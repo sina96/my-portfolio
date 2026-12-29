@@ -167,7 +167,7 @@ These cost time during the redesign. Don't regress them.
 - `/pgp` handles private text. It has its own CSP in `next.config.mjs` (this site only), and `PageSpeed` leaves Vercel's script out of a tab
   that opened there. A CSP and loaded scripts belong to the page load, so link to it with a plain `<a>`, never `next/link`. Nothing typed may reach
   the address, storage, logs or error messages. `openpgp` has an exact version and loads only when the tool is used.
-- Never add, ask for or read a private PGP key. Guide: `docs/howto/ENCRYPTED_MESSAGES.md`.
+- Never add, ask for or read a private PGP key. Guide: `docs/howto/ENCRYPTED_MESSAGES.md`. `.github/workflows/key-reminder.yml` opens an issue before the public key expires.
 - External links: `target="_blank" rel="noopener noreferrer"`.
 - Cloudflare changes go through `infra/` PRs, not the dashboard (weekly drift check). Never commit
   state, `*.tfvars` or tokens; private emails are `sensitive` variables.

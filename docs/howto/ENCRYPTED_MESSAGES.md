@@ -67,7 +67,9 @@ shows who wrote it and that nobody changed it.
   9C1B 2221 4197 3ACF 828E 354B A863 D671 75E2 BC5D
   ```
 
-### Extend it (before 27 December 2028)
+### Extend it
+
+**Before 27 December 2028.** A GitHub Action (`.github/workflows/key-reminder.yml`) opens an issue 60 days before.
 
 The fingerprint stays the same. After the expiry date the tool on `/pgp` switches itself off.
 

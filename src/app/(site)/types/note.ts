@@ -1,4 +1,4 @@
-export type NoteType = "read" | "watch" | "learned" | "liked" | "thought" | "tool" | "wish";
+import type { NoteType } from "@/app/(site)/data/noteTypes";
 
 export interface Note {
   slug: string;

@@ -2,7 +2,8 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { parse as parseYaml } from "yaml";
 import { noteFeedItem } from "@/app/(site)/notes/noteFeedItem";
 import { isValidSlug, readMarkdownFolder, sortByDate } from "@/app/(site)/data/blogPosts";
-import { NOTE_LABELS, notePath, parseNote } from "@/app/(site)/data/notes";
+import { notePath, parseNote } from "@/app/(site)/data/notes";
+import { NOTE_LABELS } from "@/app/(site)/data/noteTypes";
 import { buildRss } from "@/lib/rss";
 
 let warn: ReturnType<typeof vi.spyOn>;
@@ -127,7 +128,8 @@ test("the CMS offers exactly the types the site knows", async () => {
   const notes = config.collections.find(({ name }: { name: string }) => name === "notes");
   expect(notes).toMatchObject({ folder: "src/content/notes", slug: "{{year}}-{{month}}-{{day}}-{{slug}}" });
   const type = notes.fields.find(({ name }: { name: string }) => name === "type");
-  expect(type.options.map(({ value }: { value: string }) => value)).toEqual(Object.keys(NOTE_LABELS));
+  expect(type.options).toEqual(Object.entries(NOTE_LABELS).map(([value, label]) => ({ label, value })));
+  expect(Object.keys(NOTE_LABELS)).toContain(type.default);
 });
 
 test("the CMS refuses the same links as the site", async () => {

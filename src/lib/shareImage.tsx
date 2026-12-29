@@ -5,9 +5,8 @@ import { PNG } from "pngjs";
 import { SINA_FACE, SINA_LAPTOP } from "@/app/(site)/components/pixelSinaArt";
 import { generateHillScene, generateSun } from "@/app/(site)/utils/hillScene";
 import type { Raster } from "@/app/(site)/utils/hillScene";
+import { SHARE_IMAGE_SIZE } from "./pageMetadata";
 import { SITE_NAME, SITE_URL } from "./site";
-
-export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
 
 /** Image pixels per art pixel, and the size of the strip in art pixels. */
 const CELL = 6;

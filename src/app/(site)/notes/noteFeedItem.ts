@@ -1,4 +1,5 @@
-import { NOTE_LABELS, notePath } from "@/app/(site)/data/notes";
+import { notePath } from "@/app/(site)/data/notes";
+import { NOTE_LABELS } from "@/app/(site)/data/noteTypes";
 import type { Note } from "@/app/(site)/types/note";
 import type { FeedItem } from "@/lib/rss";
 import { escapeXml, htmlToText } from "@/lib/xml";

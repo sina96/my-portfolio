@@ -1,8 +1,8 @@
 import type { BlogPost } from "@/app/(site)/types/blog";
 
 /**
- * Every tag a post can have: the name in the address and in the post's frontmatter, then the label. Add a line to
- * add a tag, here and in the CMS config. Don't rename one that is in use, because its page would move.
+ * Every tag a post can have: the name in the address and in the post's frontmatter, then the label. The CMS
+ * offers the same list. Don't rename one that is in use, because its page would move.
  */
 export const BLOG_TAGS = {
   ai: "AI",

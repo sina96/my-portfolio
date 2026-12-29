@@ -61,8 +61,8 @@ hidden: false
 | `hidden` | Hide the post from the site while keeping it in the repo/CMS | `true` or `false` |
 
 **Tags:** tick them in Sveltia, or list them in the file. Each tag with a post gets a link on `/blog` and a page such as `/blog/tags/ai`.
-An unknown tag is ignored, and the build log says so. To add a tag, add a line to `BLOG_TAGS` in `src/app/(site)/data/blogTags.ts` and to the
-CMS config in `src/app/admin/[[...path]]/route.ts`; a test fails when they differ. Don't rename one that is in use, because its page would move.
+An unknown tag is ignored, and the build log says so. To add a tag, add a line to `BLOG_TAGS` in `src/app/(site)/data/blogTags.ts`;
+the CMS offers the same list. Don't rename one that is in use, because its page would move.
 
 Hidden posts are skipped everywhere:
 

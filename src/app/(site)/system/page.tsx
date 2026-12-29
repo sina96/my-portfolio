@@ -3,20 +3,17 @@ import type { ReactNode } from "react";
 import { PixelGlyph } from "@/app/(site)/components/PixelGlyph";
 import { AUTOMATION, getBuildInfo, SECURITY_CHECKS, SECURITY_SCANS, SYSTEM } from "@/app/(site)/data/system";
 import type { BuildInfo, IconItem, SecurityCheck } from "@/app/(site)/data/system";
-import { shareTags } from "@/lib/shareTags";
-import { SITE_NAME, siteAlternates } from "@/lib/site";
+import { pageMetadata } from "@/lib/pageMetadata";
 import { NetworkDiagram } from "./NetworkDiagram";
 import { SystemTabs } from "./SystemTabs";
 
 const title = "Sina’s website";
-const description = "How sinabastani.dev is built and run: Cloudflare, Zero Trust, OpenTofu and automated deploys.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title,
-  description,
-  alternates: siteAlternates("/system"),
-  ...shareTags({ path: "/system", title: `${title} - ${SITE_NAME}`, description }),
-};
+  description: "How sinabastani.dev is built and run: Cloudflare, Zero Trust, OpenTofu and automated deploys.",
+  path: "/system",
+});
 
 /** Draft copy. */
 const INTRO = "A small Next.js app that I run like a real product: the domain, email and login rules are code, and every change goes through GitHub.";

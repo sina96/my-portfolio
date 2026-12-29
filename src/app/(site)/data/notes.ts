@@ -1,19 +1,10 @@
 import path from "path";
-import type { Note, NoteType } from "../types/note";
+import type { Note } from "../types/note";
 import { isHidden, parseMarkdown, readDate, readMarkdownFolder, renderBlogMarkdown, sortByDate } from "./blogPosts";
+import { NOTE_LABELS } from "./noteTypes";
+import type { NoteType } from "./noteTypes";
 
 const notesDirectory = path.join(process.cwd(), "src/content/notes");
-
-/** What visitors see for each type. */
-export const NOTE_LABELS: Readonly<Record<NoteType, string>> = {
-  read: "Read",
-  watch: "Watch",
-  learned: "Learned",
-  liked: "Liked",
-  thought: "Thought",
-  tool: "Tool",
-  wish: "Wishlist",
-};
 
 function isNoteType(value: unknown): value is NoteType {
   return typeof value === "string" && Object.hasOwn(NOTE_LABELS, value);

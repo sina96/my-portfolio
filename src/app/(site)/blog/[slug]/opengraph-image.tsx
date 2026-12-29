@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { SITE_NAME } from "@/lib/site";
-import { SHARE_IMAGE_SIZE, shareImage } from "@/lib/shareImage";
+import { SHARE_IMAGE_SIZE } from "@/lib/pageMetadata";
+import { shareImage } from "@/lib/shareImage";
 import { formatPostDate } from "@/app/(site)/components/BlogDate";
 import { getAllBlogPosts, getBlogPost } from "@/app/(site)/data/blogPosts";
 

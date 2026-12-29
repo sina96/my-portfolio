@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { getAllBlogPosts } from "@/app/(site)/data/blogPosts";
 import { BLOG_TAGS, tagPath, usedTags } from "@/app/(site)/data/blogTags";
 import type { BlogTag } from "@/app/(site)/data/blogTags";
-import { shareTags } from "@/lib/shareTags";
-import { SITE_NAME, siteAlternates } from "@/lib/site";
+import { pageMetadata } from "@/lib/pageMetadata";
+import { SITE_NAME } from "@/lib/site";
 import { BlogArchive } from "../../BlogArchive";
 
 interface TagPageProps {
@@ -19,14 +19,7 @@ export function generateStaticParams(): { tag: BlogTag }[] {
 
 export async function generateMetadata({ params }: TagPageProps): Promise<Metadata> {
   const { tag } = await params;
-  const title = `Blog: ${BLOG_TAGS[tag]}`;
-  const description = `Posts by ${SITE_NAME} tagged ${BLOG_TAGS[tag]}.`;
-  return {
-    title,
-    description,
-    alternates: siteAlternates(tagPath(tag)),
-    ...shareTags({ path: tagPath(tag), title: `${title} - ${SITE_NAME}`, description }),
-  };
+  return pageMetadata({ title: `Blog: ${BLOG_TAGS[tag]}`, description: `Posts by ${SITE_NAME} tagged ${BLOG_TAGS[tag]}.`, path: tagPath(tag) });
 }
 
 export default async function TagPage({ params }: TagPageProps) {

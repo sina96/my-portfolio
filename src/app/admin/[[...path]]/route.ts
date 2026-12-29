@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { BLOG_TAGS } from "@/app/(site)/data/blogTags";
+import { NOTE_LABELS } from "@/app/(site)/data/noteTypes";
 import { adminAccessFailure } from "@/lib/adminAccess";
 
 const ADMIN_INDEX_HTML = `<!DOCTYPE html>
@@ -23,6 +25,11 @@ const ADMIN_INDEX_HTML = `<!DOCTYPE html>
   </body>
 </html>
 `;
+
+/** The choices of a select field in the CMS config. A JSON string is also valid YAML. */
+function selectOptions(labels: Readonly<Record<string, string>>): string {
+  return `[${Object.entries(labels).map(([value, label]) => `{ label: ${JSON.stringify(label)}, value: ${JSON.stringify(value)} }`).join(", ")}]`;
+}
 
 const ADMIN_CONFIG_YML = `backend:
   name: github
@@ -48,7 +55,7 @@ collections:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Publish Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
       - { label: "Excerpt", name: "excerpt", widget: "text" }
-      - { label: "Tags", name: "tags", widget: "select", multiple: true, required: false, options: [{ label: "AI", value: "ai" }, { label: "Engineering", value: "engineering" }, { label: "Career", value: "career" }, { label: "Life", value: "life" }, { label: "Rants", value: "rants" }] }
+      - { label: "Tags", name: "tags", widget: "select", multiple: true, required: false, options: ${selectOptions(BLOG_TAGS)} }
       - { label: "Hidden", name: "hidden", widget: "boolean", default: false, required: false }
       - { label: "Body", name: "body", widget: "markdown", editor_components: ["code-block", "image", "table-template"] }
   - name: "notes"
@@ -60,7 +67,7 @@ collections:
     summary: "{{date}}: {{title}}"
     fields:
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Type", name: "type", widget: "select", default: "read", options: [{ label: "Read", value: "read" }, { label: "Watch", value: "watch" }, { label: "Learned", value: "learned" }, { label: "Liked", value: "liked" }, { label: "Thought", value: "thought" }, { label: "Tool", value: "tool" }, { label: "Wishlist", value: "wish" }] }
+      - { label: "Type", name: "type", widget: "select", default: "read", options: ${selectOptions(NOTE_LABELS)} }
       - { label: "Link", name: "url", widget: "string", required: false, pattern: ["^https?://.+", "Must start with http:// or https://"], hint: "Needed for Read and Watch, optional for the rest." }
       - { label: "Text", name: "body", widget: "markdown", required: false, hint: "Needed for Learned and Thought, optional for the rest." }
       - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}" }

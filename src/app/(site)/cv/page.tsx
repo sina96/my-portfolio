@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { shareTags } from "@/lib/shareTags";
-import { SITE_NAME, siteAlternates } from "@/lib/site";
+import { pageMetadata } from "@/lib/pageMetadata";
 import { IconLinks } from "../components/IconLinks";
 import { CVActions } from "./CVActions";
 import { CV_INTRO, LATEST_EXPERIENCE, OFF_THE_CLOCK, PROJECTS } from "./cvPage";
 
-const DESCRIPTION = "Sina Bastani’s CV as PDF or Markdown, latest experience and personal projects.";
-
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "CV",
-  description: DESCRIPTION,
-  alternates: siteAlternates("/cv"),
-  ...shareTags({ type: "profile", path: "/cv", title: `CV - ${SITE_NAME}`, description: DESCRIPTION }),
-};
+  description: "Sina Bastani’s CV as PDF or Markdown, latest experience and personal projects.",
+  path: "/cv",
+  type: "profile",
+});
 
 export default function CVPage() {
   return (

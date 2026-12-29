@@ -3,17 +3,12 @@ import Link from "next/link";
 import { BlogDate } from "@/app/(site)/components/BlogDate";
 import { getAllBlogPosts } from "@/app/(site)/data/blogPosts";
 import { JsonLd } from "@/lib/jsonLd";
-import { shareTags } from "@/lib/shareTags";
-import { CONTACT_URL, currentNow, SITE_DESCRIPTION, SITE_NAME, SITE_NOW_UPDATED, SITE_ROLE_LINE, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS, siteAlternates } from "@/lib/site";
+import { pageMetadata } from "@/lib/pageMetadata";
+import { CONTACT_URL, currentNow, SITE_DESCRIPTION, SITE_NAME, SITE_NOW_UPDATED, SITE_ROLE_LINE, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 import { PixelSina } from "./components/PixelSina";
 import { HOME_GREETINGS, HOME_INTRO } from "./home";
 
-export const metadata: Metadata = {
-  title: { absolute: SITE_NAME },
-  description: SITE_DESCRIPTION,
-  alternates: siteAlternates("/"),
-  ...shareTags({ path: "/", title: SITE_NAME, description: SITE_DESCRIPTION }),
-};
+export const metadata: Metadata = pageMetadata({ description: SITE_DESCRIPTION, path: "/" });
 
 const NOW_MONTH = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${SITE_NOW_UPDATED}-01`));
 

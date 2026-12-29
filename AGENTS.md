@@ -36,7 +36,7 @@ src/
     cfAccess.ts               # Cloudflare Access JWT verification (Web Crypto, cached team keys)
     basicAuth.ts              # constant-time admin credential check
     PageSpeed.tsx             # Vercel Speed Insights, left out of tabs that opened on /pgp
-    jsonLd.tsx, shareImage.tsx, shareTags.ts (link previews; use it on every page), fonts/ (Charis, only for those pictures), xml.ts, rss.ts (buildRss, shared by both feeds)
+    jsonLd.tsx, shareImage.tsx, pageMetadata.ts (title, canonical and link previews; use it on every page but posts), fonts/ (Charis, only for those pictures), xml.ts, rss.ts (buildRss, shared by both feeds)
   app/
     layout.tsx                # root: font, pre-paint theme script, all CSS imports except anita's
     not-found.tsx             # editorial 404 with pixel Sina
@@ -57,7 +57,7 @@ src/
       blog/article.css        # article typography and code colours (`.blog-post-content`), also used by notes
       hooks/, types/          # useTheme; blog and note types
       utils/                  # hillScene.ts (pure, seeded generator), sanitizeHtml.ts
-      data/                   # blogPosts.ts, blogTags.ts, notes.ts, pgpKey.ts, cv.ts, system.ts (server-side data)
+      data/                   # blogPosts.ts, blogTags.ts, notes.ts, noteTypes.ts, pgpKey.ts, cv.ts, system.ts (server-side data)
   content/blog/*.md           # posts (CMS writes here)
   content/notes/*.md          # notes (CMS writes here)
   content/pgp/                # public-key.asc, the only copy of Sina's public key
@@ -119,7 +119,7 @@ These cost time during the redesign. Don't regress them.
 - `decorateArticleHtml()` adds focusable code and tables, full-size image links and image dimensions **after**
   sanitizing, on the page only. Don't allow those attributes in author content; RSS keeps the plain HTML.
 - Posts sort by date, then slug, so same-day posts have a stable order for older/newer links.
-- Tags come from `BLOG_TAGS` in `data/blogTags.ts` and are repeated in the CMS config (tested). An unknown one is skipped with a warning.
+- Tags come from `BLOG_TAGS` in `data/blogTags.ts` and the CMS config lists the same ones. An unknown one is skipped with a warning.
   `/blog` and `/blog/tags/<tag>` share `BlogArchive`; tags without a public post have no link and no page. On a post they sit after the article.
 - Posts and the `/blog` archive are static (`generateStaticParams`, `dynamicParams = false`) and need no
   JavaScript. `groupBlogYears()` groups published dates into years. RSS stays static.
@@ -131,7 +131,7 @@ These cost time during the redesign. Don't regress them.
   `read` and `watch`) and `hidden`. `learned` and `thought` need text, `liked`, `tool` and `wish` need one of the two. A note with a mistake is skipped with a warning and never fails the build.
 - The permalink and the feed ID are `/notes#<filename>`, so never rename a published file. A new title changes nothing.
 - `/notes` and `/notes/feed.xml` read `getAllNotes()`. `/feed.xml` has blog posts only. Notes are not on the homepage.
-- The types are also listed in the CMS config; `tests/notes.test.ts` fails when they differ. A `preSave` hook in the admin
+- The types come from `NOTE_LABELS` in `data/noteTypes.ts`, also in the CMS config. A `preSave` hook in the admin
   route repeats the link and text rules, so the CMS refuses an incomplete note. Guide: `docs/howto/ADDING_NOTES.md`.
 
 **CV** (`/cv`)

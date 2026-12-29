@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
-import { shareTags } from "@/lib/shareTags";
-import { CONTACT_URL, SITE_CONTACT_LINE, SITE_EMAIL, SITE_NAME, SOCIAL_LINKS, siteAlternates } from "@/lib/site";
+import { pageMetadata } from "@/lib/pageMetadata";
+import { CONTACT_URL, SITE_CONTACT_LINE, SITE_EMAIL, SOCIAL_LINKS } from "@/lib/site";
 import { IconLinks } from "../components/IconLinks";
 import type { IconLink } from "../components/IconLinks";
 import { PixelSina } from "../components/PixelSina";
 
-const DESCRIPTION = "Get in touch with Sina Bastani.";
-
-export const metadata: Metadata = {
-  title: "Contact",
-  description: DESCRIPTION,
-  alternates: siteAlternates("/contact"),
-  ...shareTags({ path: "/contact", title: `Contact - ${SITE_NAME}`, description: DESCRIPTION }),
-};
+export const metadata: Metadata = pageMetadata({ title: "Contact", description: "Get in touch with Sina Bastani.", path: "/contact" });
 
 const GREETINGS = ["hi!", "say hi →", "your move", "email me"];
 
